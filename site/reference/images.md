@@ -161,6 +161,10 @@ Besides the validation errors common to all list endpoints (see
 
 - Page-based pagination is capped at `page * limit ≤ 1000`; deep traversal
   requires `cursor`. See [Pagination](../guide/pagination).
+- `/images` has no text or prompt search. Parameters it does not list, such
+  as `query` and `tagName`, are ignored without an error, so the response is
+  the unfiltered feed. To filter by tag, pass the tag IDs as `tags`. A request
+  with `withTags=true` returns each image's tags as `{ id, name }`.
 - On Civitai's "green" domain or from restricted regions, results are
   filtered to SFW regardless of the `nsfw` / `browsingLevel` parameter.
 - Images of a model marked `minor` or `sfwOnly` (see [Models](./models)) are
