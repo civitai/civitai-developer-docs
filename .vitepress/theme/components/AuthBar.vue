@@ -1,9 +1,21 @@
 <script setup lang="ts">
-import { onMounted, onBeforeUnmount, ref } from 'vue';
+import { computed, onMounted, onBeforeUnmount, ref } from 'vue';
 import { useAuthToken } from '../composables/useAuthToken';
 import { useSessionUser } from '../composables/useSessionUser';
 
-const { hasToken, masked, setToken, clearToken, token } = useAuthToken();
+const { hasToken, masked, setToken, clearToken, token, expiresAt, expired, requestKey, requesting, keyError } = useAuthToken();
+
+const expiryLabel = computed(() => {
+  if (!expiresAt.value) return '';
+  const d = new Date(expiresAt.value);
+  return Number.isNaN(d.getTime())
+    ? ''
+    : d.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
+});
+
+async function getKey() {
+  if (await requestKey()) open.value = false;
+}
 const { isAuthenticated, displayName } = useSessionUser();
 
 const open = ref(false);
@@ -50,7 +62,7 @@ onBeforeUnmount(() => document.removeEventListener('click', onDocClick));
       @click.stop="toggle"
     >
       <span class="auth-bar__dot" />
-      Token: {{ masked }}
+      Token: {{ expired ? 'expired' : masked }}
     </button>
 
     <div v-if="open" class="auth-bar__popover" @click.stop>
@@ -61,6 +73,16 @@ onBeforeUnmount(() => document.removeEventListener('click', onDocClick));
         <template v-else>
           Not signed in to <code>civitai.com</code> in this browser.
         </template>
+      </p>
+      <div v-if="!hasToken" class="auth-bar__getkey">
+        <button type="button" class="auth-bar__btn auth-bar__btn--primary" :disabled="requesting" @click="getKey">
+          {{ requesting ? 'Getting a key…' : 'Get a key' }}
+        </button>
+        <span class="auth-bar__hint-inline">Creates a limited key for your signed-in <code>civitai.com</code> account, or paste your own below.</span>
+      </div>
+      <p v-if="keyError" class="auth-bar__error" role="alert">{{ keyError }}</p>
+      <p v-if="hasToken && expiryLabel" class="auth-bar__expiry" :class="{ 'auth-bar__expiry--expired': expired }">
+        {{ expired ? 'Key expired' : 'Key expires' }} {{ expiryLabel }}
       </p>
       <label class="auth-bar__label" for="auth-bar-input">Civitai API token</label>
       <input
@@ -75,8 +97,7 @@ onBeforeUnmount(() => document.removeEventListener('click', onDocClick));
         @keydown.escape="open = false"
       />
       <p class="auth-bar__hint">
-        Auto-filled when you're signed into <code>civitai.com</code> in this
-        browser. Stored only in this browser (localStorage), and sent only
+        Stored only in this browser (localStorage), and sent only
         with the requests you run from this site's interactive widgets, to the
         URL shown in that request.
       </p>
@@ -90,6 +111,12 @@ onBeforeUnmount(() => document.removeEventListener('click', onDocClick));
 </template>
 
 <style scoped>
+.auth-bar__getkey { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem; }
+.auth-bar__hint-inline { font-size: 0.72rem; color: var(--vp-c-text-2); }
+.auth-bar__error { margin: 0 0 0.5rem; font-size: 0.78rem; color: var(--vp-c-danger-1, #b91c1c); }
+.auth-bar__expiry { margin: 0 0 0.5rem; font-size: 0.72rem; color: var(--vp-c-text-2); }
+.auth-bar__expiry--expired { color: var(--vp-c-danger-1, #b91c1c); }
+.auth-bar__btn:disabled { opacity: 0.6; cursor: default; }
 .auth-bar { position: relative; display: inline-flex; align-items: center; margin-right: 0.5rem; }
 
 .auth-bar__pill {

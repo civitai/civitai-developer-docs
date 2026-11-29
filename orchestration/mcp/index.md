@@ -26,7 +26,7 @@ The MCP server uses the **same Civitai API key** as the [REST API](/orchestratio
 
 <McpConfigBlock kind="header" url="https://orchestration.civitai.com/mcp/v2" />
 
-The snippets on this page are pre-filled with the token you set in the navbar, or show a `YOUR_CIVITAI_API_KEY` placeholder. Requests without a valid token get `401`. Calls run as your account: Buzz is charged to it and workflows show up in `list_workflows`.
+The snippets on this page show a `<your API key>` placeholder. Get a key with the **Get a key** button in the navbar or use your own, then paste it in place of the placeholder. Requests without a valid token get `401`. Calls run as your account: Buzz is charged to it and workflows show up in `list_workflows`.
 
 ## Connecting
 

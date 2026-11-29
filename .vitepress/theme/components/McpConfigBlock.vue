@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
-import { useAuthToken } from '../composables/useAuthToken';
 
 const props = withDefaults(
   defineProps<{
@@ -18,10 +17,9 @@ const props = withDefaults(
   }
 );
 
-const PLACEHOLDER = 'YOUR_CIVITAI_API_KEY';
-
-const { token, hasToken } = useAuthToken();
-const tokenValue = computed(() => token.value || PLACEHOLDER);
+// Never filled from the stored key: these snippets get copied into config
+// files, so the reader pastes their own key.
+const tokenValue = computed(() => '<your API key>');
 
 const code = computed(() => {
   if (props.kind === 'json') {
@@ -85,19 +83,8 @@ async function copy() {
   <div class="mcp-config-block">
     <div class="mcp-config-block__bar">
       <span class="mcp-config-block__lang">{{ lang }}</span>
-      <span
-        v-if="hasToken"
-        class="mcp-config-block__badge mcp-config-block__badge--ok"
-        title="Filled with the token from your navbar — only visible to you in this browser"
-      >
-        ✓ filled with your token
-      </span>
-      <span
-        v-else
-        class="mcp-config-block__badge mcp-config-block__badge--muted"
-        title="Set your Civitai API token in the navbar to auto-fill these snippets"
-      >
-        set token in navbar to auto-fill
+      <span class="mcp-config-block__badge mcp-config-block__badge--muted">
+        paste your own API key in place of &lt;your API key&gt;
       </span>
       <button class="mcp-config-block__copy" type="button" @click="copy">
         {{ copied ? 'Copied' : 'Copy' }}
