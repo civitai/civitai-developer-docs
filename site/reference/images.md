@@ -45,8 +45,8 @@ still see the previous behaviour for a while.
 | `userId` | integer | — | Filter by uploader user ID. |
 | `period` | `AllTime`, `Year`, `Month`, `Week`, `Day` | `AllTime` | Time window for sort metrics. |
 | `sort` | `Most Reactions`, `Most Comments`, `Most Collected`, `Newest`, `Oldest`, `Random` | `Most Reactions` | |
-| `nsfw` | `None`, `Soft`, `Mature`, `X`, or a boolean | — | Legacy NSFW filter; prefer `browsingLevel`. |
-| `browsingLevel` | integer (bitmask) | — | Raw browsing-level bitmask. Takes precedence over `nsfw`. |
+| `nsfw` | `None`, `Soft`, `Mature`, `X`, or a boolean | — | Legacy NSFW filter; prefer `browsingLevel`. `None` is PG; `Soft` adds PG-13; `Mature` adds R; `X` is every level (PG through XXX). `true` is R, X and XXX only (no PG or PG-13); `false` is PG. |
+| `browsingLevel` | integer (bitmask) | `1` (PG) | Raw browsing-level bitmask. Takes precedence over `nsfw`. With neither parameter, only PG images are returned: pass `nsfw=X` (or the bitmask you want) for every level. |
 | `tags` | comma-separated integers | — | Tag IDs to require on each image. With several IDs, an image must carry **all** of them (not any one). |
 | `type` | `image`, `video`, `audio` | — | Media type. |
 | `baseModels` | comma-separated strings | — | Filter to outputs from specific base models. |
@@ -161,6 +161,10 @@ Besides the validation errors common to all list endpoints (see
 
 - Page-based pagination is capped at `page * limit ≤ 1000`; deep traversal
   requires `cursor`. See [Pagination](../guide/pagination).
+- `/images` has no text or prompt search. Parameters it does not list, such
+  as `query` and `tagName`, are ignored without an error, so the response is
+  the unfiltered feed. To filter by tag, pass the tag IDs as `tags`. A request
+  with `withTags=true` returns each image's tags as `{ id, name }`.
 - On Civitai's "green" domain or from restricted regions, results are
   filtered to SFW regardless of the `nsfw` / `browsingLevel` parameter.
 - Images of a model marked `minor` or `sfwOnly` (see [Models](./models)) are
