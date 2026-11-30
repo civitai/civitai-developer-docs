@@ -43,7 +43,7 @@ still see the previous behaviour for a while.
 | `imageId` | integer | — | Single-image lookup. |
 | `username` | string | — | Filter by uploader username. Auto-slugified. |
 | `userId` | integer | — | Filter by uploader user ID. |
-| `period` | `AllTime`, `Year`, `Month`, `Week`, `Day` | `AllTime` | Time window for sort metrics. |
+| `period` | `AllTime`, `Year`, `Month`, `Week`, `Day` | `AllTime` | Time window for sort metrics. Measured on the same time as `createdAt` (see [Field notes](#field-notes)). |
 | `sort` | `Most Reactions`, `Most Comments`, `Most Collected`, `Newest`, `Oldest`, `Random` | `Most Reactions` | |
 | `nsfw` | `None`, `Soft`, `Mature`, `X`, or a boolean | — | Legacy NSFW filter; prefer `browsingLevel`. `None` is PG; `Soft` adds PG-13; `Mature` adds R; `X` is every level (PG through XXX). `true` is R, X and XXX only (no PG or PG-13); `false` is PG. |
 | `browsingLevel` | integer (bitmask) | `1` (PG) | Raw browsing-level bitmask. Takes precedence over `nsfw`. With neither parameter, only PG images are returned: pass `nsfw=X` (or the bitmask you want) for every level. |
@@ -126,6 +126,12 @@ still see the previous behaviour for a while.
   [`GET /model-versions/{id}`](./model-versions).
 - `modelVersionIds` at the top level is a deduped list of every model
   version referenced in `meta.civitaiResources`.
+- `createdAt` is usually the image's sort time: the latest of when it was
+  uploaded, published and scanned. On a lookup by `imageId`, and on a
+  request by `modelId` without `modelVersionId`, it is the upload time
+  instead; on the `modelId` request, `period` filters on the upload time too. An image uploaded long before its post was published
+  can therefore fall outside a recent `period` on that request. Pass
+  `modelVersionId` as well to filter on the sort time.
 
 ### Cursors
 
