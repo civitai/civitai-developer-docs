@@ -3,6 +3,8 @@ title: Concepts
 description: The Civitai Apps mental model — block, install, slot, page apps vs slot apps, the iframe trust frame, and the host/block bridge.
 sources:
   - civitai:docs/features/app-blocks.md
+  - civitai:src/components/AppBlocks/sandbox.ts
+  - civitai:src/components/AppBlocks/versionedFrameSrc.ts
   - civitai:src/components/AppBlocks/hostHandlerParity.ts#INVENTORY
   - npm:@civitai/app-sdk@0.95.1/blocks#BlockInitPayload
   - npm:@civitai/blocks-react@0.87.0#README
@@ -51,7 +53,7 @@ context the host gives it, rather than assuming a fixed surface.
 
 Your block runs in a **sandboxed iframe**. The host page wraps that iframe in a
 trust frame — a visible "Civitai App" badge and menu — and enforces the iframe
-sandbox so your code can't reach the parent page, cookies, or same-origin
+sandbox so your code can't reach the parent page or Civitai's own cookies and
 storage. This isolation is the primary security boundary of the platform, and
 it's why the relationship between your block and the host is deliberately narrow:
 
@@ -65,6 +67,58 @@ it's why the relationship between your block and the host is deliberately narrow
   chrome *is* the consent control (publishing a post).
 - Your block **holds no long-lived secret**. The credential is short-lived and
   scoped, and the sandbox keeps it out of reach of the parent page.
+
+## Frame origin and browser storage {#frame-origin}
+
+A published app is framed at its own origin, `https://<slug>.civit.ai`, at the
+path of its current version: `https://<slug>.civit.ai/v/<sha>/`, where `<sha>`
+is the commit of the approved version. `self.origin` is
+`https://<slug>.civit.ai`, so the browser's storage works in your app:
+`localStorage`, `sessionStorage`, IndexedDB, Cache Storage, `BroadcastChannel`
+and `SharedWorker`.
+
+- **Scoped to your app.** Storage is keyed by your app's origin: every version
+  of your app shares it, and no other app (nor civitai.com) can read it.
+  Browsers also partition it by the top-level site, so it is separate from the
+  same app opened directly or embedded under another Civitai site.
+- **A cache, not a database.** Browsers may evict it (Safari clears
+  script-written storage after a period without a visit), and third-party
+  cookies are unreliable because the frame is cross-site to civitai.com. Use the
+  [document store](./storage) for anything that must persist.
+- **Existing builds work unchanged.** The root of your subdomain serves the
+  current version too, so absolute `/assets/...` URLs (Vite's default) still
+  resolve. An app that routes on `location.pathname` sees `/v/<sha>/...` instead
+  of `/`: use hash routing or a relative base.
+- **Service workers are confined to one version.** Register with a relative URL,
+  `navigator.serviceWorker.register('./sw.js')`. A worker script is served only
+  under the current version's path (with `Cache-Control: no-cache`), and
+  `Service-Worker-Allowed` is never sent, so a worker's scope is at most that
+  path; an absolute `'/sw.js'` gets a 404 and your app runs without a worker. A
+  new version is framed at its own path, outside the old worker's scope, and an
+  old version's path redirects to the current one. Do not rely on a worker to
+  unregister itself when your app is taken down: one that answers everything
+  from its own cache can outlive the takedown.
+- **Previews and model slots.** A dev or App Assistant preview runs at its own
+  per-session origin, with no version path, and its storage is gone when the
+  session ends. A model-slot frame loads the root of your subdomain, where no
+  service worker script is served.
+- **Some frames stay opaque.** An unverified app that declares
+  `apps:storage:shared:read` or `apps:storage:shared:write` (the retired
+  shared-storage scopes) is framed
+  at an opaque origin: `self.origin` is `'null'` and merely reading
+  `localStorage` throws a `SecurityError`. So is the frame a moderator reviews
+  your app in. Keep the storage shim in place so a dependency that touches
+  storage cannot take your app down there: `@civitai/blocks-react` installs it
+  for you, and with `@civitai/sdk` alone make `import '@civitai/sdk/safe-storage'`
+  the first import of your entry module.
+- **Render shared documents as text.** Documents in a shared collection are
+  written by other viewers and are not HTML-filtered, so use `textContent`,
+  never `innerHTML` or an equivalent, and check the scheme of any URL you take
+  from one. App review holds a version that passes a value into an HTML sink.
+- **No native dialogs.** An unverified app's `iframe.sandbox` may declare only
+  `allow-scripts` and `allow-forms`, so there is no `allow-modals`:
+  `window.confirm`, `alert` and `prompt` return at once without showing anything
+  (`confirm` returns `false`). Ask in your own UI.
 
 <!-- The auto-slug for this heading is `the-host-↔-block-bridge` (the `↔`
      survives slugification), which nothing links to and nobody types. Three
@@ -172,7 +226,7 @@ about it needs host chrome.
   The host mints your credential; a direct call that gets a 401 asks the host for
   a new one and retries.
 - **Frame chrome** — `navigate`, `resize`/`autoResize`, `download`, saving an
-  image, `reportError`. A sandboxed frame at an opaque origin cannot do these,
+  image, `reportError`. A sandboxed frame cannot do these,
   and should not.
 - **Publishing a post** (`CREATE_POST_FROM_APP`, `PUBLISH_GENERATION_OUTPUTS`).
   This one is a *policy* decision, not a backlog item: the server returns a
