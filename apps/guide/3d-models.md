@@ -294,10 +294,10 @@ in:
   version is pinned in what you submit and works offline in the mock
   harness. Some viewers fetch decoders or environment maps from a CDN by
   default; check your library's settings if you want everything bundled.
-- **The model URL.** An app runs in a sandboxed iframe at an **opaque
-  origin** (`allow-scripts allow-forms`), and a glTF loader fetches the model
-  with `fetch` or XHR, so the request carries `Origin: null` and succeeds only
-  if the response allows that origin. **Not yet confirmed:** we have not loaded
+- **The model URL.** A glTF loader fetches the model with `fetch` or XHR, so
+  the request carries your frame's origin, `https://<slug>.civit.ai` (or
+  `Origin: null` in an [opaque frame](./concepts#frame-origin)), and succeeds
+  only if the response allows that origin. **Not yet confirmed:** we have not loaded
   a real generated model URL this way end to end. Civitai's own media route sets
   `Access-Control-Allow-Origin: *`, and the orchestration API answered an
   unauthenticated request carrying `Origin: null` with
