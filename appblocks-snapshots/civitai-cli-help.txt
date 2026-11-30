@@ -1,6 +1,6 @@
 civitai CLI help snapshot (the WHOLE command tree)
 Captured from: civitai/cli (repo civitai/cli, origin/main) via the installed binary.
-Binary version: civitai 0.1.156
+Binary version: civitai 0.1.158
 Regenerate: scripts/gen-appblocks-cli.mjs auto-captures from a `civitai` binary when present,
 else parses this committed snapshot. To refresh: run
 node scripts/gen-appblocks-cli.mjs --write-snapshot (with a civitai binary on PATH).
@@ -168,22 +168,23 @@ Examples:
   civitai app elements civitai-text-input
 
 Available Commands:
-  create      Create a ready-to-build App (web components by default)
-  dev-token   Mint a short-lived dev block token for `npm run dev:live`
-  dev-tunnel  Preview your LOCAL dev server inside the real Civitai host via a hardened tunnel
-  doctor      Diagnose what is incomplete or blocked on your App store listings
-  elements    Look up a <civitai-*> element's attributes, events and slots
-  feedback    Your app's inbox: read what YOUR APP'S USERS wrote (to report a platform problem: civitai feedback)
-  init        Scaffold a ready-to-build App project
-  list        Discover published Apps in the store (GET /api/v1/apps)
-  listing     Manage your App store-listing media (icon, cover, screenshots)
-  metrics     Show your App's install / run / Buzz / engagement analytics
-  pull        Clone or sync your app's repository from Civitai
-  status      Check the review/deploy status of your App submissions
-  submit      Package and submit an App for review
-  validate    Validate block.manifest.json against the App schema
-  view        Show one App's detail (GET /api/v1/apps/{slug})
-  withdraw    Withdraw your own pending App submission
+  create           Create a ready-to-build App (web components by default)
+  dev-token        Mint a short-lived dev block token for `npm run dev:live`
+  dev-tunnel       Preview your LOCAL dev server inside the real Civitai host via a hardened tunnel
+  doctor           Diagnose what is incomplete or blocked on your App store listings
+  elements         Look up a <civitai-*> element's attributes, events and slots
+  feedback         Your app's inbox: read what YOUR APP'S USERS wrote (to report a platform problem: civitai feedback)
+  init             Scaffold a ready-to-build App project
+  list             Discover published Apps in the store (GET /api/v1/apps)
+  listing          Manage your App store-listing media (icon, cover, screenshots)
+  metrics          Show your App's install / run / Buzz / engagement analytics
+  platform-updates Apply pending platform updates from Civitai staff to your app
+  pull             Clone or sync your app's repository from Civitai
+  status           Check the review/deploy status of your App submissions
+  submit           Package and submit an App for review
+  validate         Validate block.manifest.json against the App schema
+  view             Show one App's detail (GET /api/v1/apps/{slug})
+  withdraw         Withdraw your own pending App submission
 
 Flags:
   -h, --help   help for app
@@ -205,6 +206,7 @@ init	Scaffold a ready-to-build App project
 list	Discover published Apps in the store (GET /api/v1/apps)
 listing	Manage your App store-listing media (icon, cover, screenshots)
 metrics	Show your App's install / run / Buzz / engagement analytics
+platform-updates	Apply pending platform updates from Civitai staff to your app
 pull	Clone or sync your app's repository from Civitai
 status	Check the review/deploy status of your App submissions
 submit	Package and submit an App for review
@@ -1660,12 +1662,13 @@ merged: the merge is aborted, the command prints how to merge that commit by
 hand, and it exits non-zero; every later pull retries it, and reports it merged
 once it applies or once you have merged that commit by hand and committed. A
 merge git stops without a conflict (a failing commit signer or hook) is aborted
-and reported as that. An app directory with uncommitted changes is never merged
-into; commit or discard them and pull again (changes elsewhere in a larger
-repository do not count unless the merge would touch them). A checkout of the
-build repository, or of any history the source repository does not share, is
-not merged into: the command prints the git fetch + cherry-pick that applies
-the commit there. On a detached HEAD the update is merged but not reported
+and reported as that. An app directory with uncommitted changes, and a checkout
+of the build repository or of any history the source repository does not
+share, is never git-merged into: the update is applied to the working tree
+with a 3-way merge per file instead (your edits to the same files are kept),
+committed on its own unless you have uncommitted changes to one of its files,
+and announced in one line; a conflict there prints each file's conflicting
+hunk and the update's own change to it, and exits non-zero. On a detached HEAD the update is merged but not reported
 merged: the merge commit is on no branch until you push or branch it. A server
 without platform updates prints nothing.
 
@@ -1962,6 +1965,50 @@ Global Flags:
       --no-color          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
       --no-update-check   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
 ===CMD complete app feedback set-status===
+:0
+===CMD app platform-updates===
+Apply the app's pending platform updates from Civitai staff to the app in
+[dir] (default: the current directory), exactly as `civitai app submit` and
+`civitai app pull` do before anything else, without submitting.
+
+A checkout of the app's source repository gets a git merge of each update's
+recorded commit. Anything else — your own repository with its own history (an
+app whose source is on GitHub), a directory that is not a git checkout, a tree
+with uncommitted changes — gets the update applied to the working tree with a
+3-way merge per file: your own edits to the same files are kept. In a git
+checkout the files the update wrote are committed on their own, unless you
+have uncommitted changes to one of them; once a commit holds the update,
+Civitai is told it was merged. A CRLF working copy stays CRLF. A pnpm-lock.yaml
+that cannot be merged is left alone and the command asks for `pnpm install`;
+it counts as applied once it resolves the update's versions.
+
+On a conflict nothing of that update is written, and the command exits non-zero
+naming the update, its reason and sender, each conflicting file with the hunk,
+and the update's own change to the file. Edit the file to carry that change and
+run the command (or `civitai app submit`) again: a file that already holds the
+update's change is left alone.
+
+--json prints one JSON document on stdout: {slug, status ("ok" | "conflict" |
+"error"), applied, alreadyApplied, conflicts[{id, reason, by, commitSha,
+files[{path, kind, hunks, updateDiff}], resolve}]}. The human report goes to
+stderr.
+
+Usage:
+  civitai app platform-updates [dir] [flags]
+
+Examples:
+  civitai app platform-updates
+  civitai app platform-updates ./my-app --json
+
+Flags:
+  -h, --help   help for platform-updates
+      --json   print the outcome as one JSON document on stdout (the human report goes to stderr)
+
+Global Flags:
+      --color             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
+      --no-color          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
+      --no-update-check   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
+===CMD complete app platform-updates===
 :0
 ===CMD agent-setup===
 Configure the coding agent you are using so it can build Civitai Apps.

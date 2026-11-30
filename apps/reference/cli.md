@@ -132,7 +132,7 @@ documented here; run `civitai completion --help` for it.
 <ReferenceIndex kind="cli">
 <!-- BEGIN GENERATED: cli-index — markdown fallback for the .md/LLM channel. Do not edit by hand; run `npm run gen:appblocks:md`. -->
 
-65 commands across 5 pages. Each link goes to the page that documents the command; fetch that page's `.md` for the full entry.
+66 commands across 5 pages. Each link goes to the page that documents the command; fetch that page's `.md` for the full entry.
 
 **[civitai app — authoring commands](./cli/app)** — Scaffold, validate, submit and operate an App: every `civitai app` command except the listing group.
 
@@ -154,6 +154,7 @@ documented here; run `civitai completion --help` for it.
 - [`civitai app feedback`](./cli/app#cli-app-feedback) — Your app's inbox: read what YOUR APP'S USERS wrote (to report a platform problem: civitai feedback)
 - [`civitai app feedback flag`](./cli/app#cli-app-feedback-flag) — Flag a feedback row as abusive, for moderator review
 - [`civitai app feedback set-status`](./cli/app#cli-app-feedback-set-status) — Mark a feedback row acknowledged, resolved or wont_fix
+- [`civitai app platform-updates`](./cli/app#cli-app-platform-updates) — Apply pending platform updates from Civitai staff to your app
 
 **[civitai app listing — store listing commands](./cli/app-listing)** — Edit an App's store listing: icon, cover, screenshots, text, source repo and revisions.
 

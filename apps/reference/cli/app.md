@@ -10,7 +10,7 @@ outline: [2, 4]
 
 Scaffold, validate, submit and operate an App: every `civitai app` command except the listing group.
 
-This page documents 18 of the 65 commands in the [CLI reference](../cli), which indexes every command by name. Generated from the `civitai` binary's own help output.
+This page documents 19 of the 66 commands in the [CLI reference](../cli), which indexes every command by name. Generated from the `civitai` binary's own help output.
 
 Other pages: [civitai app listing — store listing commands](./app-listing) · [Catalog and download commands](./catalog) · [Generation commands](./generation) · [Account, setup and utility commands](./account-and-setup)
 
@@ -979,12 +979,13 @@ merged: the merge is aborted, the command prints how to merge that commit by
 hand, and it exits non-zero; every later pull retries it, and reports it merged
 once it applies or once you have merged that commit by hand and committed. A
 merge git stops without a conflict (a failing commit signer or hook) is aborted
-and reported as that. An app directory with uncommitted changes is never merged
-into; commit or discard them and pull again (changes elsewhere in a larger
-repository do not count unless the merge would touch them). A checkout of the
-build repository, or of any history the source repository does not share, is
-not merged into: the command prints the git fetch + cherry-pick that applies
-the commit there. On a detached HEAD the update is merged but not reported
+and reported as that. An app directory with uncommitted changes, and a checkout
+of the build repository or of any history the source repository does not
+share, is never git-merged into: the update is applied to the working tree
+with a 3-way merge per file instead (your edits to the same files are kept),
+committed on its own unless you have uncommitted changes to one of its files,
+and announced in one line; a conflict there prints each file's conflicting
+hunk and the update's own change to it, and exits non-zero. On a detached HEAD the update is merged but not reported
 merged: the merge commit is on no branch until you push or branch it. A server
 without platform updates prints nothing.
 ```
@@ -1246,6 +1247,47 @@ since hidden, looks like.
 | Flag | Description | Default |
 |---|---|---|
 | `--expect string` | the status the row is in now (new, acknowledged, resolved or wont_fix); skips reading it first | — |
+
+**`civitai app platform-updates [dir]`**
+
+Apply pending platform updates from Civitai staff to your app
+
+```text
+Apply the app's pending platform updates from Civitai staff to the app in
+[dir] (default: the current directory), exactly as `civitai app submit` and
+`civitai app pull` do before anything else, without submitting.
+
+A checkout of the app's source repository gets a git merge of each update's
+recorded commit. Anything else — your own repository with its own history (an
+app whose source is on GitHub), a directory that is not a git checkout, a tree
+with uncommitted changes — gets the update applied to the working tree with a
+3-way merge per file: your own edits to the same files are kept. In a git
+checkout the files the update wrote are committed on their own, unless you
+have uncommitted changes to one of them; once a commit holds the update,
+Civitai is told it was merged. A CRLF working copy stays CRLF. A pnpm-lock.yaml
+that cannot be merged is left alone and the command asks for `pnpm install`;
+it counts as applied once it resolves the update's versions.
+
+On a conflict nothing of that update is written, and the command exits non-zero
+naming the update, its reason and sender, each conflicting file with the hunk,
+and the update's own change to the file. Edit the file to carry that change and
+run the command (or `civitai app submit`) again: a file that already holds the
+update's change is left alone.
+
+--json prints one JSON document on stdout: {slug, status ("ok" | "conflict" |
+"error"), applied, alreadyApplied, conflicts[{id, reason, by, commitSha,
+files[{path, kind, hunks, updateDiff}], resolve}]}. The human report goes to
+stderr.
+```
+
+```bash
+  civitai app platform-updates
+  civitai app platform-updates ./my-app --json
+```
+
+| Flag | Description | Default |
+|---|---|---|
+| `--json` | print the outcome as one JSON document on stdout (the human report goes to stderr) | — |
 
 <!-- END GENERATED: cli/app -->
 </CliReference>
