@@ -111,12 +111,9 @@ and `SharedWorker`.
   for you, and with `@civitai/sdk` alone make `import '@civitai/sdk/safe-storage'`
   the first import of your entry module.
 - **Render shared documents as text.** Documents in a shared collection are
-  written by other viewers and are not HTML-filtered, so put them in the page
-  with `textContent`, never `innerHTML` or an equivalent. App review holds a
-  version whose source passes a value into an HTML sink until a moderator clears
-  it. That check cannot see script that runs without one, such as a
-  `javascript:` URL in an `href`, so check the scheme of any URL taken from a
-  shared document.
+  written by other viewers and are not HTML-filtered, so use `textContent`,
+  never `innerHTML` or an equivalent, and check the scheme of any URL you take
+  from one. App review holds a version that passes a value into an HTML sink.
 - **No native dialogs.** An app's `iframe.sandbox` may declare only
   `allow-scripts` and `allow-forms`, so there is no `allow-modals`:
   `window.confirm`, `alert` and `prompt` return at once without showing anything
