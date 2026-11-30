@@ -304,7 +304,8 @@ in:
   `Access-Control-Allow-Origin: null`, but a signed model URL can redirect to
   storage whose CORS headers we did not check.
   Try it with [`dev:live`](./local-dev) before you ship, and look for a CORS
-  error in the console.
+  error in the console. A dev preview runs at its own origin, not your
+  published one, so a server that allowlists origins can still differ.
 - **Babylon.js environment files.** The packager drops every file ending in
   `.env`, which includes Babylon's `environment.env` texture. Rename it (for
   example `environment.envmap`); see [What goes in the bundle](./packaging).

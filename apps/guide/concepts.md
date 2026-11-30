@@ -102,8 +102,9 @@ and `SharedWorker`.
   per-session origin, with no version path, and its storage is gone when the
   session ends. A model-slot frame loads the root of your subdomain, where no
   service worker script is served.
-- **Some frames stay opaque.** An app that declares `apps:storage:shared:read`
-  or `apps:storage:shared:write` (the retired shared-storage scopes) is framed
+- **Some frames stay opaque.** An unverified app that declares
+  `apps:storage:shared:read` or `apps:storage:shared:write` (the retired
+  shared-storage scopes) is framed
   at an opaque origin: `self.origin` is `'null'` and merely reading
   `localStorage` throws a `SecurityError`. So is the frame a moderator reviews
   your app in. Keep the storage shim in place so a dependency that touches
@@ -114,7 +115,7 @@ and `SharedWorker`.
   written by other viewers and are not HTML-filtered, so use `textContent`,
   never `innerHTML` or an equivalent, and check the scheme of any URL you take
   from one. App review holds a version that passes a value into an HTML sink.
-- **No native dialogs.** An app's `iframe.sandbox` may declare only
+- **No native dialogs.** An unverified app's `iframe.sandbox` may declare only
   `allow-scripts` and `allow-forms`, so there is no `allow-modals`:
   `window.confirm`, `alert` and `prompt` return at once without showing anything
   (`confirm` returns `false`). Ask in your own UI.
