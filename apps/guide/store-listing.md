@@ -149,8 +149,8 @@ shown.
 
 **Only the cover can be a video.** A short MP4 or WebM loop, **at most 10
 seconds** and 8 MiB. It is held to the same aspect and width bounds as an image
-cover, and it is content-scanned as a video, every frame. The platform measures
-its length and dimensions from the uploaded file. The store card shows its
+cover, and it is content-scanned as a video. The platform measures its length
+and dimensions from the uploaded file. The store card shows its
 still and plays it on hover or focus; the app page plays it as a muted loop.
 Both show the still to a viewer who has turned off autoplay or asked for reduced
 motion. An animated GIF, WebP or PNG is refused for every slot: for a moving
