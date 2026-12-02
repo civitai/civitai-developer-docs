@@ -98,7 +98,7 @@ and **byte size** — nothing else.
 | kind | how many | format | byte cap (the file you pass) |
 | --- | --- | --- | --- |
 | **icon** | 1, required | png / jpeg / webp | ≤ 2 MiB |
-| **cover** | 1, required | png / jpeg / webp | ≤ 4 MiB |
+| **cover** | 1, required | png / jpeg / webp, **or** an mp4 / webm video | ≤ 4 MiB (image) · ≤ 8 MiB (video) |
 | **screenshot** | up to 8, optional | png / jpeg / webp | ≤ 2 MiB |
 
 It prints the decoded dimensions, which every server-side bound depends on, on
@@ -107,6 +107,10 @@ the upload line:
 ```
 Uploading icon (37.3 KiB, 1024×1024)…
 ```
+
+A cover video is recognised by its content (an MP4 or WebM container), not its
+extension. Its dimensions are not read locally, so its upload line shows the
+type instead (`Uploading cover (3.1 MiB, video/mp4)…`).
 
 **The platform checks, when the image is attached:** dimensions and aspect
 ratio. The CLI does not reproduce these, so the table below is **guidance, not
@@ -142,6 +146,15 @@ plenty, since that is what the server re-encodes to.
 
 **Covers and screenshots are not rescaled.** Ship them at the size you want
 shown.
+
+**Only the cover can be a video.** A short MP4 or WebM loop, **at most 10
+seconds** and 8 MiB. It is held to the same aspect and width bounds as an image
+cover, and it is content-scanned as a video, every frame. The platform measures
+its length and dimensions from the uploaded file. The store card shows its
+still and plays it on hover or focus; the app page plays it as a muted loop.
+Both show the still to a viewer who has turned off autoplay or asked for reduced
+motion. An animated GIF, WebP or PNG is refused for every slot: for a moving
+cover, upload a video.
 
 **A wrong image is rejected fast.** The CLI attaches *before* waiting on the
 content scan, so a shape rejection arrives in seconds rather than after a scan
