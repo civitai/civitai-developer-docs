@@ -10,7 +10,7 @@ outline: [2, 4]
 
 Edit an App's store listing: icon, cover, screenshots, text, source repo and revisions.
 
-This page documents 11 of the 66 commands in the [CLI reference](../cli), which indexes every command by name. Generated from the `civitai` binary's own help output.
+This page documents 11 of the 67 commands in the [CLI reference](../cli), which indexes every command by name. Generated from the `civitai` binary's own help output.
 
 Other pages: [civitai app — authoring commands](./app) · [Catalog and download commands](./catalog) · [Generation commands](./generation) · [Account, setup and utility commands](./account-and-setup)
 
@@ -22,14 +22,12 @@ Other pages: [civitai app — authoring commands](./app) · [Catalog and downloa
 Manage your App store-listing media (icon, cover, screenshots)
 
 ```text
-Manage your App store listing's MEDIA — the icon, cover, and screenshots
-a listing needs before it can publish.
-
-A store listing must have an ICON and a COVER before it can go live; screenshots
-are optional. These commands ingest a local image, attach it to your listing,
-and then wait for the content scan — the same pipeline the web submit form
-uses. The platform validates dimensions, aspect and format at the ATTACH step,
-so a wrongly-shaped image is refused in seconds rather than after the scan.
+Manage your App store listing's MEDIA. A listing must have an ICON and a
+COVER before it can go live; screenshots are optional. These commands ingest a
+local file, attach it to your listing, and then wait for the content scan — the
+same pipeline the web submit form uses. The platform validates dimensions,
+aspect and format at the ATTACH step, so a wrongly-shaped image is refused in
+seconds rather than after the scan.
 
 For a listing that is already LIVE (approved), attaching media opens a REVISION
 that goes back to moderator review (the live listing is untouched until the
@@ -43,7 +41,8 @@ the listing and everything on it, and a rejection can too.
 Do not hand-caption a set you may withdraw.
 
 Source files are checked locally BEFORE any upload — png, jpeg or webp, at most
-2.0 MiB for an icon, 4.0 MiB for a cover, 2.0 MiB for a screenshot.
+2.0 MiB for an icon, 4.0 MiB for a cover, 2.0 MiB for a screenshot;
+a cover may instead be a short mp4 or webm video, at most 8.0 MiB.
 That reads the SOURCE FILE only: an icon is re-encoded server-side and the
 platform caps the image IT made — it can pass here and be refused at attach.
 ```
@@ -109,14 +108,17 @@ Run `civitai app listing status` to see what the publish floor still needs.
 
 **`civitai app listing set-cover <file>`**
 
-Set the listing cover (png, jpeg or webp, at most 4.0 MiB)
+Set the listing cover (png, jpeg or webp, at most 4.0 MiB; or a short mp4 or webm video, at most 8.0 MiB)
 
 ```text
 Set your store listing's COVER — the wide image at the top of the listing
 page. A cover is MANDATORY: a listing cannot publish without one.
 
-The source file is validated locally first (png, jpeg or webp, at most 4.0 MiB),
-then ingested and attached, and the content scan is waited on afterwards.
+The source file is validated locally first:
+  an image: png, jpeg or webp, at most 4.0 MiB;
+  or a short mp4 or webm video, at most 8.0 MiB — shown as a muted
+  loop; the platform measures its length and dimensions.
+It is then ingested and attached, and the content scan is waited on afterwards.
 Nothing is uploaded if the local check fails. The platform validates the
 image's dimensions and aspect at the ATTACH step, so a wrongly-shaped image is
 refused in seconds rather than after the scan.

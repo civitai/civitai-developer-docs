@@ -10,7 +10,7 @@ outline: [2, 4]
 
 Scaffold, validate, submit and operate an App: every `civitai app` command except the listing group.
 
-This page documents 19 of the 66 commands in the [CLI reference](../cli), which indexes every command by name. Generated from the `civitai` binary's own help output.
+This page documents 20 of the 67 commands in the [CLI reference](../cli), which indexes every command by name. Generated from the `civitai` binary's own help output.
 
 Other pages: [civitai app listing — store listing commands](./app-listing) · [Catalog and download commands](./catalog) · [Generation commands](./generation) · [Account, setup and utility commands](./account-and-setup)
 
@@ -24,8 +24,9 @@ Browse, author, and ship Civitai Apps
 ```text
 Browse, author, and ship Civitai Apps.
 
-Browse the published App store with "civitai app list" (filter-based discovery)
-and inspect one App with "civitai app view <slug>".
+Browse the published App store with "civitai app list" (filter-based discovery),
+search it by name with "civitai app search <query>", and inspect one App with
+"civitai app view <slug>".
 
 An App is a sandboxed static web app served in an iframe. The platform
 owns the build and the runtime; the only mandatory file is block.manifest.json.
@@ -38,6 +39,7 @@ default to the page-elements template (web components, no UI framework).
 
 ```bash
   civitai app list
+  civitai app search panorama
   civitai app view my-block
   civitai app create my-block
   civitai app validate ./my-block
@@ -264,6 +266,21 @@ plus the ported semantic rules and structural checks:
     that cannot be read (or is implausibly large) is left alone rather than
     reported.
 
+When those checks pass it runs the BUILD CHECK: the platform build's own
+install for that package manager, in a temp copy of the bundle app submit
+uploads (your tree and node_modules are not touched). By default it checks
+that the lockfile matches package.json without installing:
+  npm   npm ci --dry-run --ignore-scripts
+  pnpm  pnpm install --frozen-lockfile --lockfile-only --ignore-scripts
+  yarn  the build's own install: yarn 1 --frozen-lockfile, yarn 2+ --immutable
+A failure fails validation and quotes the tool's error lines; for a lockfile
+that is out of sync, run the install (npm install, pnpm install, yarn install)
+and commit the lockfile it writes. --build also runs the full install and the
+buildCommand, and checks the output directory has an index.html. When node or
+the package manager is not installed, the registry cannot be reached, or the
+check times out, it is skipped with a warning: the server builds the app
+either way. --skip-build-check skips it.
+
 It also emits non-fatal WARNINGS the schema can't catch as hard errors:
   - money-path footguns (e.g. a budgeted page with no page.buzzBudgetPerGen)
   - a "page" app whose source never posts BLOCK_READY. The host will not reveal
@@ -320,11 +337,14 @@ Defaults to the current directory.
   civitai app validate ./my-block
   civitai app validate --strict   # treat warnings as failures
   civitai app validate --json     # raw JSON result (scriptable)
+  civitai app validate --build    # also run the platform's install + build locally
 ```
 
 | Flag | Description | Default |
 |---|---|---|
+| `--build` | also run the platform's full install and buildCommand, in a temp copy of the bundle | — |
 | `--json` | emit the validation result as JSON (scriptable) | — |
+| `--skip-build-check` | skip the build check (the lockfile/install check; the server still verifies the build) | — |
 | `--strict` | treat warnings as failures (non-zero exit) | — |
 
 **`civitai app submit [dir]`**
@@ -495,6 +515,20 @@ Platform updates from Civitai staff:
   sent with the submission and recorded for the moderator who reviews it.
   A server without platform updates prints nothing.
 
+Build check:
+  Before anything is uploaded, submit runs the same BUILD CHECK as
+  `civitai app validate`: the platform build's own install for the package
+  manager buildCommand selects, in a temp copy of the bundle (npm: npm ci
+  --dry-run --ignore-scripts; pnpm: pnpm install --frozen-lockfile
+  --lockfile-only --ignore-scripts; yarn: the build's frozen/immutable
+  install). When it fails, submit REFUSES and quotes the tool's error — for an
+  out-of-sync lockfile, run the install and commit the lockfile it writes.
+  --build also runs the full install and buildCommand first. With node or the
+  package manager missing, the registry unreachable, or a timeout, it warns and
+  continues. --skip-build-check submits without it; the server still builds
+  the app and reports a failure. It runs again after a platform update is
+  merged. Not run under --package-only.
+
 Storage migration notes:
   An app that declares App Storage collections is checked by the SERVER
   against the previous approved version. An accepted submit prints the
@@ -516,6 +550,8 @@ Defaults to the current directory.
   civitai app submit --allow-incomplete-listing  # submit before the store listing is finished
   civitai app submit --allow-outdated-sdk        # submit on an SDK below the platform minimum
   civitai app submit --allow-unmerged-platform-update  # submit without a pending staff update
+  civitai app submit --build            # run the platform's full install + build locally first
+  civitai app submit --skip-build-check # submit without the local build check (the server still builds it)
   civitai app submit -o my-block.zip ./my-block
 ```
 
@@ -527,8 +563,10 @@ Defaults to the current directory.
 | `--allow-outdated-sdk` | submit even when the lockfile installs @civitai/sdk or @civitai/blocks-react below the platform minimum (the override is shown to the moderator); does not apply to apps that declare storage, which need @civitai/sdk 0.33.0 or later | — |
 | `--allow-oversize` | submit even when the body exceeds the size the server is expected to accept | — |
 | `--allow-unmerged-platform-update` | submit without merging pending platform updates from Civitai staff (the bundle will not contain them; the override is recorded for the moderator) | — |
+| `--build` | run the platform's full install and buildCommand locally (in a temp copy of the bundle) before submitting | — |
 | `-o, --out string` | output .zip path (default: \<blockId>-\<version>.zip) | — |
 | `--package-only` | only write the .zip; do not attempt submission | — |
+| `--skip-build-check` | submit without the local build check (the server still verifies the build) | — |
 | `--skip-validate` | skip manifest validation before packaging | — |
 | `-y, --yes` | skip the confirmation prompt and submit (for scripts/CI) | — |
 
@@ -670,8 +708,8 @@ Discover published Apps in the store (GET /api/v1/apps)
 List published Apps from the Civitai store via GET /api/v1/apps.
 
 This is filter-based discovery — filter by --kind / --category, order by --sort,
-and page with --cursor. There is no free-text search yet (the store service
-doesn't support it), so there is no `app search` command.
+and page with --cursor. The store endpoint has no free-text query; for search by
+name use `civitai app search <query>`.
 
 Login is required (`civitai login`): the endpoint keys the visible catalog
 off your identity, so an anonymous call would see nothing. Pagination is keyset
@@ -1292,6 +1330,43 @@ stderr.
 | Flag | Description | Default |
 |---|---|---|
 | `--json` | print the outcome as one JSON document on stdout (the human report goes to stderr) | — |
+
+**`civitai app search [query...]`**
+
+Search published Apps by name, slug, tagline or creator
+
+```text
+Search published Civitai Apps by name, slug, tagline or creator. Every word
+of the query must be the start of a word of one of those fields; with no query,
+every app is listed by name. SFW apps only. No login is needed and no credential
+is sent.
+
+The search service's endpoint is DISCOVERED from the public Civitai registry
+(registry.civitai.com, service urn:apps.civitai.com:service/app-search@1) and cached
+for 24h. Discovery is bounded (3s) and never fails the command: on any failure,
+or when the advertised endpoint is not an https civitai.com URL, it uses
+https://apps.civitai.com/search. If the discovered endpoint gives no HTTP answer or
+a 5xx, the search is retried once there. --verbose prints which endpoint was
+used and why.
+
+Environment: CIVITAI_REGISTRY_URL points discovery at another registry;
+CIVITAI_NO_REGISTRY=1 turns discovery off.
+```
+
+```bash
+  civitai app search panorama
+  civitai app search gen --kind onsite --limit 5
+  civitai app search --category generation --json
+  civitai app search zacx --verbose
+```
+
+| Flag | Description | Default |
+|---|---|---|
+| `--category string` | only apps of this marketplace category (generation, games, utility, discovery, moderation, analytics, other) | — |
+| `--json` | print the raw service JSON response (for scripting) | — |
+| `--kind string` | only apps of this kind (onsite, offsite); both unless given | — |
+| `--limit int` | results at most (1-50); 20 unless given | — |
+| `--verbose` | print the endpoint used, and whether it came from the registry, the cache or the fallback, to stderr | — |
 
 <!-- END GENERATED: cli/app -->
 </CliReference>

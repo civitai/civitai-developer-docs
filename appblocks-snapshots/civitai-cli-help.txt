@@ -1,6 +1,6 @@
 civitai CLI help snapshot (the WHOLE command tree)
 Captured from: civitai/cli (repo civitai/cli, origin/main) via the installed binary.
-Binary version: civitai 0.1.159
+Binary version: civitai 0.1.161
 Regenerate: scripts/gen-appblocks-cli.mjs auto-captures from a `civitai` binary when present,
 else parses this committed snapshot. To refresh: run
 node scripts/gen-appblocks-cli.mjs --write-snapshot (with a civitai binary on PATH).
@@ -138,8 +138,9 @@ workflows	List, inspect and cancel generation workflows
 ===CMD app===
 Browse, author, and ship Civitai Apps.
 
-Browse the published App store with "civitai app list" (filter-based discovery)
-and inspect one App with "civitai app view <slug>".
+Browse the published App store with "civitai app list" (filter-based discovery),
+search it by name with "civitai app search <query>", and inspect one App with
+"civitai app view <slug>".
 
 An App is a sandboxed static web app served in an iframe. The platform
 owns the build and the runtime; the only mandatory file is block.manifest.json.
@@ -155,6 +156,7 @@ Usage:
 
 Examples:
   civitai app list
+  civitai app search panorama
   civitai app view my-block
   civitai app create my-block
   civitai app validate ./my-block
@@ -180,6 +182,7 @@ Available Commands:
   metrics          Show your App's install / run / Buzz / engagement analytics
   platform-updates Apply pending platform updates from Civitai staff to your app
   pull             Clone or sync your app's repository from Civitai
+  search           Search published Apps by name, slug, tagline or creator
   status           Check the review/deploy status of your App submissions
   submit           Package and submit an App for review
   validate         Validate block.manifest.json against the App schema
@@ -208,6 +211,7 @@ listing	Manage your App store-listing media (icon, cover, screenshots)
 metrics	Show your App's install / run / Buzz / engagement analytics
 platform-updates	Apply pending platform updates from Civitai staff to your app
 pull	Clone or sync your app's repository from Civitai
+search	Search published Apps by name, slug, tagline or creator
 status	Check the review/deploy status of your App submissions
 submit	Package and submit an App for review
 validate	Validate block.manifest.json against the App schema
@@ -429,6 +433,21 @@ plus the ported semantic rules and structural checks:
     that cannot be read (or is implausibly large) is left alone rather than
     reported.
 
+When those checks pass it runs the BUILD CHECK: the platform build's own
+install for that package manager, in a temp copy of the bundle app submit
+uploads (your tree and node_modules are not touched). By default it checks
+that the lockfile matches package.json without installing:
+  npm   npm ci --dry-run --ignore-scripts
+  pnpm  pnpm install --frozen-lockfile --lockfile-only --ignore-scripts
+  yarn  the build's own install: yarn 1 --frozen-lockfile, yarn 2+ --immutable
+A failure fails validation and quotes the tool's error lines; for a lockfile
+that is out of sync, run the install (npm install, pnpm install, yarn install)
+and commit the lockfile it writes. --build also runs the full install and the
+buildCommand, and checks the output directory has an index.html. When node or
+the package manager is not installed, the registry cannot be reached, or the
+check times out, it is skipped with a warning: the server builds the app
+either way. --skip-build-check skips it.
+
 It also emits non-fatal WARNINGS the schema can't catch as hard errors:
   - money-path footguns (e.g. a budgeted page with no page.buzzBudgetPerGen)
   - a "page" app whose source never posts BLOCK_READY. The host will not reveal
@@ -487,11 +506,14 @@ Examples:
   civitai app validate ./my-block
   civitai app validate --strict   # treat warnings as failures
   civitai app validate --json     # raw JSON result (scriptable)
+  civitai app validate --build    # also run the platform's install + build locally
 
 Flags:
-  -h, --help     help for validate
-      --json     emit the validation result as JSON (scriptable)
-      --strict   treat warnings as failures (non-zero exit)
+      --build              also run the platform's full install and buildCommand, in a temp copy of the bundle
+  -h, --help               help for validate
+      --json               emit the validation result as JSON (scriptable)
+      --skip-build-check   skip the build check (the lockfile/install check; the server still verifies the build)
+      --strict             treat warnings as failures (non-zero exit)
 
 Global Flags:
       --color             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
@@ -663,6 +685,20 @@ Platform updates from Civitai staff:
   sent with the submission and recorded for the moderator who reviews it.
   A server without platform updates prints nothing.
 
+Build check:
+  Before anything is uploaded, submit runs the same BUILD CHECK as
+  `civitai app validate`: the platform build's own install for the package
+  manager buildCommand selects, in a temp copy of the bundle (npm: npm ci
+  --dry-run --ignore-scripts; pnpm: pnpm install --frozen-lockfile
+  --lockfile-only --ignore-scripts; yarn: the build's frozen/immutable
+  install). When it fails, submit REFUSES and quotes the tool's error — for an
+  out-of-sync lockfile, run the install and commit the lockfile it writes.
+  --build also runs the full install and buildCommand first. With node or the
+  package manager missing, the registry unreachable, or a timeout, it warns and
+  continues. --skip-build-check submits without it; the server still builds
+  the app and reports a failure. It runs again after a platform update is
+  merged. Not run under --package-only.
+
 Storage migration notes:
   An app that declares App Storage collections is checked by the SERVER
   against the previous approved version. An accepted submit prints the
@@ -686,6 +722,8 @@ Examples:
   civitai app submit --allow-incomplete-listing  # submit before the store listing is finished
   civitai app submit --allow-outdated-sdk        # submit on an SDK below the platform minimum
   civitai app submit --allow-unmerged-platform-update  # submit without a pending staff update
+  civitai app submit --build            # run the platform's full install + build locally first
+  civitai app submit --skip-build-check # submit without the local build check (the server still builds it)
   civitai app submit -o my-block.zip ./my-block
 
 Flags:
@@ -695,9 +733,11 @@ Flags:
       --allow-outdated-sdk               submit even when the lockfile installs @civitai/sdk or @civitai/blocks-react below the platform minimum (the override is shown to the moderator); does not apply to apps that declare storage, which need @civitai/sdk 0.33.0 or later
       --allow-oversize                   submit even when the body exceeds the size the server is expected to accept
       --allow-unmerged-platform-update   submit without merging pending platform updates from Civitai staff (the bundle will not contain them; the override is recorded for the moderator)
+      --build                            run the platform's full install and buildCommand locally (in a temp copy of the bundle) before submitting
   -h, --help                             help for submit
   -o, --out string                       output .zip path (default: <blockId>-<version>.zip)
       --package-only                     only write the .zip; do not attempt submission
+      --skip-build-check                 submit without the local build check (the server still verifies the build)
       --skip-validate                    skip manifest validation before packaging
   -y, --yes                              skip the confirmation prompt and submit (for scripts/CI)
 
@@ -844,14 +884,12 @@ Global Flags:
 ===CMD complete app withdraw===
 :0
 ===CMD app listing===
-Manage your App store listing's MEDIA — the icon, cover, and screenshots
-a listing needs before it can publish.
-
-A store listing must have an ICON and a COVER before it can go live; screenshots
-are optional. These commands ingest a local image, attach it to your listing,
-and then wait for the content scan — the same pipeline the web submit form
-uses. The platform validates dimensions, aspect and format at the ATTACH step,
-so a wrongly-shaped image is refused in seconds rather than after the scan.
+Manage your App store listing's MEDIA. A listing must have an ICON and a
+COVER before it can go live; screenshots are optional. These commands ingest a
+local file, attach it to your listing, and then wait for the content scan — the
+same pipeline the web submit form uses. The platform validates dimensions,
+aspect and format at the ATTACH step, so a wrongly-shaped image is refused in
+seconds rather than after the scan.
 
 For a listing that is already LIVE (approved), attaching media opens a REVISION
 that goes back to moderator review (the live listing is untouched until the
@@ -865,7 +903,8 @@ the listing and everything on it, and a rejection can too.
 Do not hand-caption a set you may withdraw.
 
 Source files are checked locally BEFORE any upload — png, jpeg or webp, at most
-2.0 MiB for an icon, 4.0 MiB for a cover, 2.0 MiB for a screenshot.
+2.0 MiB for an icon, 4.0 MiB for a cover, 2.0 MiB for a screenshot;
+a cover may instead be a short mp4 or webm video, at most 8.0 MiB.
 That reads the SOURCE FILE only: an icon is re-encoded server-side and the
 platform caps the image IT made — it can pass here and be refused at attach.
 
@@ -889,7 +928,7 @@ Available Commands:
   clear-red       Remove the civitai.red-only icon or cover override
   reorder         Reorder screenshots (pass ALL current screenshot ids in the new order)
   rm-screenshot   Remove a screenshot by its id (see `app listing status`)
-  set-cover       Set the listing cover (png, jpeg or webp, at most 4.0 MiB)
+  set-cover       Set the listing cover (png, jpeg or webp, at most 4.0 MiB; or a short mp4 or webm video, at most 8.0 MiB)
   set-icon        Set the listing icon (png, jpeg or webp, at most 2.0 MiB)
   set-source-repo Set (or clear) the public source-repository link on your listing
   set-text        Set your listing's tagline, description or category
@@ -910,7 +949,7 @@ add-screenshot	Add a screenshot (up to 8) with an optional caption
 clear-red	Remove the civitai.red-only icon or cover override
 reorder	Reorder screenshots (pass ALL current screenshot ids in the new order)
 rm-screenshot	Remove a screenshot by its id (see `app listing status`)
-set-cover	Set the listing cover (png, jpeg or webp, at most 4.0 MiB)
+set-cover	Set the listing cover (png, jpeg or webp, at most 4.0 MiB; or a short mp4 or webm video, at most 8.0 MiB)
 set-icon	Set the listing icon (png, jpeg or webp, at most 2.0 MiB)
 set-source-repo	Set (or clear) the public source-repository link on your listing
 set-text	Set your listing's tagline, description or category
@@ -971,8 +1010,11 @@ Global Flags:
 Set your store listing's COVER — the wide image at the top of the listing
 page. A cover is MANDATORY: a listing cannot publish without one.
 
-The source file is validated locally first (png, jpeg or webp, at most 4.0 MiB),
-then ingested and attached, and the content scan is waited on afterwards.
+The source file is validated locally first:
+  an image: png, jpeg or webp, at most 4.0 MiB;
+  or a short mp4 or webm video, at most 8.0 MiB — shown as a muted
+  loop; the platform measures its length and dimensions.
+It is then ingested and attached, and the content scan is waited on afterwards.
 Nothing is uploaded if the local check fails. The platform validates the
 image's dimensions and aspect at the ATTACH step, so a wrongly-shaped image is
 refused in seconds rather than after the scan.
@@ -1338,8 +1380,8 @@ Global Flags:
 List published Apps from the Civitai store via GET /api/v1/apps.
 
 This is filter-based discovery — filter by --kind / --category, order by --sort,
-and page with --cursor. There is no free-text search yet (the store service
-doesn't support it), so there is no `app search` command.
+and page with --cursor. The store endpoint has no free-text query; for search by
+name use `civitai app search <query>`.
 
 Login is required (`civitai login`): the endpoint keys the visible catalog
 off your identity, so an anonymous call would see nothing. Pagination is keyset
@@ -2013,6 +2055,46 @@ Global Flags:
       --no-color          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
       --no-update-check   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
 ===CMD complete app platform-updates===
+:0
+===CMD app search===
+Search published Civitai Apps by name, slug, tagline or creator. Every word
+of the query must be the start of a word of one of those fields; with no query,
+every app is listed by name. SFW apps only. No login is needed and no credential
+is sent.
+
+The search service's endpoint is DISCOVERED from the public Civitai registry
+(registry.civitai.com, service urn:apps.civitai.com:service/app-search@1) and cached
+for 24h. Discovery is bounded (3s) and never fails the command: on any failure,
+or when the advertised endpoint is not an https civitai.com URL, it uses
+https://apps.civitai.com/search. If the discovered endpoint gives no HTTP answer or
+a 5xx, the search is retried once there. --verbose prints which endpoint was
+used and why.
+
+Environment: CIVITAI_REGISTRY_URL points discovery at another registry;
+CIVITAI_NO_REGISTRY=1 turns discovery off.
+
+Usage:
+  civitai app search [query...] [flags]
+
+Examples:
+  civitai app search panorama
+  civitai app search gen --kind onsite --limit 5
+  civitai app search --category generation --json
+  civitai app search zacx --verbose
+
+Flags:
+      --category string   only apps of this marketplace category (generation, games, utility, discovery, moderation, analytics, other)
+  -h, --help              help for search
+      --json              print the raw service JSON response (for scripting)
+      --kind string       only apps of this kind (onsite, offsite); both unless given
+      --limit int         results at most (1-50); 20 unless given
+      --verbose           print the endpoint used, and whether it came from the registry, the cache or the fallback, to stderr
+
+Global Flags:
+      --color             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
+      --no-color          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
+      --no-update-check   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
+===CMD complete app search===
 :0
 ===CMD agent-setup===
 Configure the coding agent you are using so it can build Civitai Apps.
