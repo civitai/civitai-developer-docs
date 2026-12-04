@@ -418,6 +418,13 @@ Version guard:
   deployment on approval, which is what a repo that is behind what was last
   released produces naturally. Pass --allow-downgrade for a deliberate rollback.
 
+Version-in-review guard:
+  When your own version of the app is still waiting for review, a submit that
+  would really upload REPLACES it (the store listing and media are kept). The
+  submit names the version it replaces and, on a terminal without --yes, asks
+  first; a manifest declaring the SAME version as the one in review is refused
+  with the exact version to set.
+
 Dirty-tree guard:
   When the packaged directory is inside a git work tree, a submit that would
   really upload REFUSES while files that go into the bundle are uncommitted —
@@ -628,6 +635,12 @@ repositories only), the detail view says "Submitted by a GitHub Actions run of
 names the run that SUBMITTED; it does not show the bundle was built from that
 commit.
 
+A PENDING submission's detail view shows its review build (every version is
+built before a moderator reviews it): the server's state (checking, passed or
+failed), headline and guidance and, when the app's own build failed, the failed
+step, the build output and the next step. --json carries the server's
+"reviewBuild" value unchanged (null when the submission is not pending).
+
 Note: a submission's <blockId>.civit.ai surface only serves AFTER it is approved
 and deployed (deployState 'live').
 ```
@@ -651,8 +664,9 @@ and deployed (deployState 'live').
 Withdraw your own pending App submission
 
 ```text
-Withdraw your own pending App submission so you can resubmit a new bundle
-for the same slug.
+Withdraw your own pending App submission. To UPDATE a version that is still in
+review, do not withdraw it: raise the version and run civitai app submit again,
+which replaces the version in review and keeps its store listing.
 
 🔴 THIS IS NOT A FREE REPAIR —
 withdrawing a FIRST-VERSION submission also DELETES that app's store listing
