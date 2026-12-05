@@ -265,14 +265,17 @@ caller can generate** with it. Skips heavy fields like `images[]`,
 | Name | Type | Description |
 |------|------|-------------|
 | `epoch` | integer | For `Private` training-result versions, request a specific epoch's file. Falls back to the last epoch if omitted. |
+| `modelFileId` | integer | Describe this file of the version instead of its default file: the download URL, hashes, size and AIR (with `+<fileId>`) are that file's. Returns `404` if the file isn't in the version or the caller can't see it. |
 
 ### Response
 
 ```json
 {
   "air": "urn:air:sdxl:checkpoint:civitai:827184@2514310",
+  "defaultFileId": 2402203,
   "versionName": "v16.0",
   "modelName": "WAI-illustrious-SDXL",
+  "userId": 31176,
   "baseModel": "Illustrious",
   "availability": "Public",
   "publishedAt": "2025-12-18T09:16:12.062Z",
@@ -289,15 +292,30 @@ caller can generate** with it. Skips heavy fields like `images[]`,
   },
   "downloadUrls": ["https://civitai.com/api/download/models/2514310"],
   "format": "SafeTensor",
+  "precision": "fp16",
   "canGenerate": true,
   "isFeatured": false,
+  "isPromoted": true,
+  "evictable": false,
   "requireAuth": false,
   "checkPermission": false,
   "earlyAccessEndsAt": null,
   "freeTrialLimit": null,
   "additionalResourceCharge": false,
   "minor": false,
-  "sfwOnly": false
+  "sfwOnly": false,
+  "fees": [
+    {
+      "role": "version",
+      "amount": 0.1,
+      "type": "perImageBuzz",
+      "settlementCurrency": "buzz",
+      "recipientModelVersionId": 2514310,
+      "recipientUserId": 31176
+    }
+  ],
+  "payoutEnabled": false,
+  "tipsEnabled": true
 }
 ```
 
@@ -305,12 +323,20 @@ caller can generate** with it. Skips heavy fields like `images[]`,
 
 | Field | Description |
 |-------|-------------|
+| `defaultFileId` | The ID of the file generation uses for this version. |
+| `userId` | The model owner's user ID. |
+| `precision` | The weights' precision: `bf16`, `fp16`, `fp32`, `fp8` or `int8`. It's the dtype holding most of the weight bytes; an all-in-one checkpoint is judged by its diffusion model alone, not its text encoders or VAE. Only safetensors checkpoint, UNet and diffusion-model files have one. It's `null` for other files, for a file not read yet or that couldn't be read, when the dominant dtype names no precision (such as a 4-bit format), and for an epoch download. |
 | `canGenerate` | `true` when the resource can be used in an Orchestration workflow for the calling user. Combines coverage, availability, and permission checks. |
+| `isPromoted` | `true` while this version is one of the generator's promoted checkpoints: a featured-auction winner or a top weekly earner. |
+| `evictable` | `false` when generation workers should keep this resource loaded rather than evict it: a promoted version, or one Civitai has pinned. |
 | `checkPermission` | `true` when the resource is gated (early-access window active, or `Private`). Pair with [`/permissions/check`](./permissions) for an explicit yes/no. |
 | `requireAuth` | When `true`, the `downloadUrls` require a token (passed as `Authorization: Bearer` or `?token=`). |
 | `earlyAccessEndsAt` | Only present when `checkPermission` is `true`. ISO timestamp when the early-access window ends. |
 | `freeTrialLimit` | Number of free generations allowed during early access, when configured. |
 | `additionalResourceCharge` | `true` when generating with this resource costs extra Buzz beyond the base workflow cost. |
+| `fees` | Licensing fees charged per generation with this resource. Each entry has a `role` (`baseModel` for the fee owed to the licensor of the model it derives from, `version` for the creator's own fee), an `amount`, its `type` and `settlementCurrency`, and the version and user it's paid to. Empty when there is none. |
+| `payoutEnabled` | `true` when the creator earns from generations with this resource. `false` when the creator charges a licensing fee instead, or earnings are off for its base model or the creator. |
+| `tipsEnabled` | `true` when the creator can receive a share of creator tips. `false` for Civitai's own accounts, a creator with payouts off, or a base model whose creator earnings are off. |
 
 Returns `404` if the version doesn't exist, isn't published, the primary
 file is missing, or (for private training results) the requested `epoch`
