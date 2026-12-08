@@ -67,7 +67,7 @@ API reference pages are generated at build time from the OpenAPI spec via VitePr
 | `ResultViewer` | Renders workflow output (media, JSON) inside RecipeRun |
 
 Two composables support these:
-- `useAuthToken` — shared singleton ref backed by localStorage, syncs across tabs via `storage` event
+- `useAuthToken` — shared singleton ref backed by localStorage, syncs across tabs via `storage` event. Nothing is fetched on page load: `requestKey()` (the navbar **Get a key** button, and **Renew key** after a 401 in `ApiTry` / `RecipeRun`) POSTs to `civitai.com/api/user/orchestrator-key` with the civitai.com cookie and stores `{ key, expiresAt }`. `McpConfigBlock` never fills the stored key into its snippets (placeholder only). Tested by `npm run test:auth-token`.
 - `useWorkflow` — orchestration API client: `previewCost()` (whatif), `submit()` + polling with backoff, error handling
 
 The auth token is shared between AuthBar and the vitepress-openapi playground (both use the same `civitai-developer-docs` storage prefix).

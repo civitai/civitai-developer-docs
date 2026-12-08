@@ -35,6 +35,7 @@
     "bump:appblocks-pins": "node scripts/bump-appblocks-pins.mjs",
     "test:bump-appblocks-pins": "node scripts/test-bump-appblocks-pins.mjs",
     "test:copy-spec": "node scripts/test-copy-spec.mjs",
+    "test:auth-token": "node scripts/test-auth-token.mjs",
     "check:spec-scrub": "node scripts/check-spec-scrub.mjs",
     "check:agent-setup": "node scripts/check-agent-setup.mjs",
     "check:example-apps": "node scripts/check-example-apps.mjs",

@@ -17,7 +17,12 @@ const props = withDefaults(defineProps<Props>(), {
   wait: 90,
 });
 
-const { token, hasToken } = useAuthToken();
+const { token, hasToken, clearToken, requestKey, requesting, keyError } = useAuthToken();
+
+async function renewKey() {
+  clearToken();
+  await requestKey();
+}
 const wf = useWorkflow();
 
 const showBody = ref(false);
@@ -210,6 +215,12 @@ function accountLabel(a: string): string {
     <div v-if="wf.error.value" class="recipe-run__panel recipe-run__panel--error">
       <div class="recipe-run__panel-title">Error <span v-if="wf.error.value.status">({{ wf.error.value.status }})</span></div>
       <p>{{ wf.error.value.message }}</p>
+      <p v-if="wf.error.value.status === 401">
+        <button type="button" class="recipe-run__btn" :disabled="requesting" @click="renewKey">
+          {{ requesting ? 'Renewing…' : 'Renew key' }}
+        </button>
+        <span v-if="keyError" class="recipe-run__muted"> {{ keyError }}</span>
+      </p>
       <div v-if="wf.error.value.problem?.errors" class="recipe-run__errors">
         <div v-for="(messages, field) in wf.error.value.problem.errors" :key="field">
           <code>{{ field }}</code>

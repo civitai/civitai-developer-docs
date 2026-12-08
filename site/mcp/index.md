@@ -27,7 +27,7 @@ The MCP server uses the **same Civitai API key** as the [Site API](/site/guide/a
 
 <McpConfigBlock kind="header" url="https://mcp.civitai.com/mcp" serverName="civitai" />
 
-If you've set your Civitai token in the navbar (top-right), the snippets on this page are pre-filled with it — copy and paste into your MCP client config. Otherwise they show a `YOUR_CIVITAI_API_KEY` placeholder.
+The snippets on this page show a `<your API key>` placeholder. Get a key with the **Get a key** button in the navbar (top-right) or use your own, then paste it in place of the placeholder in your MCP client config.
 
 **Browse tools are anonymous.** `search_models`, `get_model`, `search_images`, `search_creators`, and the other read tools work without a key. Everything that writes — posting, commenting, reacting, messaging, moderation — requires the token, and is performed *as the user that owns the key*. Brand-new accounts must finish onboarding (`complete_onboarding_step`) before guarded writes succeed.
 
@@ -41,7 +41,7 @@ The supported setup is [`civitai agent-setup`](/apps/reference/cli/account-and-s
 
 ```bash
 claude mcp add --transport http civitai https://mcp.civitai.com/mcp \
-  --header "Authorization: Bearer YOUR_CIVITAI_API_KEY"
+  --header "Authorization: Bearer <your API key>"
 ```
 
 ### Cursor
@@ -68,7 +68,7 @@ A zero-dependency Node CLI (Node ≥ 18) is published from the server for shell 
 
 ```bash
 curl -fsSL https://mcp.civitai.com/cli -o mcp-cli.mjs
-export CIVITAI_API_KEY=YOUR_CIVITAI_API_KEY
+export CIVITAI_API_KEY=<your API key>
 
 node mcp-cli.mjs list
 node mcp-cli.mjs call search_models '{"query":"anime","type":"Checkpoint"}'

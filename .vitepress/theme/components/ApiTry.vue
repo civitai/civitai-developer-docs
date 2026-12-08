@@ -34,7 +34,12 @@ const props = withDefaults(defineProps<Props>(), {
   base: 'https://civitai.com',
 });
 
-const { token, hasToken } = useAuthToken();
+const { token, hasToken, clearToken, requestKey, requesting, keyError } = useAuthToken();
+
+async function renewKey() {
+  clearToken();
+  await requestKey();
+}
 
 const withAuth = ref(props.auth || props.requireAuth);
 
@@ -217,6 +222,14 @@ const statusColor = computed(() => {
         <span v-if="result.status" class="api-try__status" :data-kind="statusColor">{{ result.status }}</span>
         <span v-if="result.ms !== undefined" class="api-try__muted">{{ result.ms }}ms</span>
         <span class="api-try__err-msg">{{ result.message }}</span>
+        <button
+          v-if="result.status === 401 && withAuth"
+          type="button"
+          class="api-try__btn"
+          :disabled="requesting"
+          @click="renewKey"
+        >{{ requesting ? 'Renewing…' : 'Renew key' }}</button>
+        <span v-if="keyError" class="api-try__muted">{{ keyError }}</span>
         <button v-if="result.bodyText" type="button" class="api-try__btn api-try__btn--ghost" @click="copyResponse">
           {{ copyFeedback ?? 'Copy' }}
         </button>
