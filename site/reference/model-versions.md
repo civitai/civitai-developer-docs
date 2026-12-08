@@ -293,6 +293,7 @@ caller can generate** with it. Skips heavy fields like `images[]`,
   "downloadUrls": ["https://civitai.com/api/download/models/2514310"],
   "format": "SafeTensor",
   "precision": "fp16",
+  "upscalerArchitecture": null,
   "canGenerate": true,
   "isFeatured": false,
   "isPromoted": true,
@@ -325,7 +326,8 @@ caller can generate** with it. Skips heavy fields like `images[]`,
 |-------|-------------|
 | `defaultFileId` | The ID of the file generation uses for this version. |
 | `userId` | The model owner's user ID. |
-| `precision` | The weights' precision: `bf16`, `fp16`, `fp32`, `fp8` or `int8`. It's the dtype holding most of the weight bytes; an all-in-one checkpoint is judged by its diffusion model alone, not its text encoders or VAE. Only safetensors checkpoint, UNet and diffusion-model files have one. It's `null` for other files, for a file not read yet or that couldn't be read, when the dominant dtype names no precision (such as a 4-bit format), and for an epoch download. |
+| `precision` | The weights' precision: `bf16`, `fp16`, `fp32`, `fp8` or `int8`. It's the dtype holding most of the weight bytes; an all-in-one checkpoint is judged by its diffusion model alone, not its text encoders or VAE. Only safetensors checkpoint, UNet, diffusion-model and upscaler files have one. It's `null` for other files, for a file not read yet or that couldn't be read, when the dominant dtype names no precision (such as a 4-bit format), and for an epoch download. |
+| `upscalerArchitecture` | The network an upscaler file holds, under the name ComfyUI's upscale model loader (spandrel) gives it: `Compact`, `DAT`, `ESRGAN`, `HAT`, `MMRealSR`, `PLKSR` (which includes RealPLKSR), `SPAN`, `Swin2SR` or `SwinIR`. It's read from the file's tensor names, and only safetensors upscaler files have one. It's `null` for other files, for an upscaler whose network isn't one of those, for a file not read yet or that couldn't be read, and for an epoch download. |
 | `canGenerate` | `true` when the resource can be used in an Orchestration workflow for the calling user. Combines coverage, availability, and permission checks. |
 | `isPromoted` | `true` while this version is one of the generator's promoted checkpoints: a featured-auction winner or a top weekly earner. |
 | `evictable` | `false` when generation workers should keep this resource loaded rather than evict it: a promoted version, or one Civitai has pinned. |
