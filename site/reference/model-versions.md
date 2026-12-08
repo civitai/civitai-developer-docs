@@ -339,8 +339,8 @@ caller can generate** with it. Skips heavy fields like `images[]`,
 | `tipsEnabled` | `true` when the creator can receive a share of creator tips. `false` for Civitai's own accounts, a creator with payouts off, or a base model whose creator earnings are off. |
 
 Returns `404` if the version doesn't exist, isn't published, the primary
-file is missing, or (for private training results) the requested `epoch`
-isn't found.
+file is missing, (for private training results) the requested `epoch`
+isn't found, or the caller has no access to the version.
 
 ### Example
 
