@@ -536,6 +536,16 @@ Build check:
   the app and reports a failure. It runs again after a platform update is
   merged. Not run under --package-only.
 
+What's new:
+  --changelog "<text>" sends optional notes on what changed in this version
+  with the submit; --changelog-file <path> reads them from a file instead,
+  for multi-line notes. Pass at most one. Surrounding whitespace is trimmed,
+  and notes that end up empty are not sent. The limit is 2000 characters
+  (counted as the server counts them: a character outside the Basic
+  Multilingual Plane, such as most emoji, counts as two); longer notes are
+  refused before anything is packaged. The notes are stored with the
+  submission; --package-only and a run with no token send nothing.
+
 Storage migration notes:
   An app that declares App Storage collections is checked by the SERVER
   against the previous approved version. An accepted submit prints the
@@ -557,6 +567,8 @@ Defaults to the current directory.
   civitai app submit --allow-incomplete-listing  # submit before the store listing is finished
   civitai app submit --allow-outdated-sdk        # submit on an SDK below the platform minimum
   civitai app submit --allow-unmerged-platform-update  # submit without a pending staff update
+  civitai app submit --changelog "Adds dark mode"   # say what's new in this version
+  civitai app submit --changelog-file NOTES.md      # multi-line notes from a file
   civitai app submit --build            # run the platform's full install + build locally first
   civitai app submit --skip-build-check # submit without the local build check (the server still builds it)
   civitai app submit -o my-block.zip ./my-block
@@ -571,6 +583,8 @@ Defaults to the current directory.
 | `--allow-oversize` | submit even when the body exceeds the size the server is expected to accept | — |
 | `--allow-unmerged-platform-update` | submit without merging pending platform updates from Civitai staff (the bundle will not contain them; the override is recorded for the moderator) | — |
 | `--build` | run the platform's full install and buildCommand locally (in a temp copy of the bundle) before submitting | — |
+| `--changelog string` | what's new in this version, sent with the submit (at most 2000 characters) | — |
+| `--changelog-file string` | read the what's-new notes from a file (for multi-line notes) | — |
 | `-o, --out string` | output .zip path (default: \<blockId>-\<version>.zip) | — |
 | `--package-only` | only write the .zip; do not attempt submission | — |
 | `--skip-build-check` | submit without the local build check (the server still verifies the build) | — |
