@@ -1,6 +1,6 @@
 ---
 title: Permissions
-description: Check whether a caller (or another user) is allowed to generate from a given resource.
+description: Check whether a caller (or another user) is allowed to generate from, download or quantize a given resource.
 ---
 
 # Permissions
@@ -8,9 +8,10 @@ description: Check whether a caller (or another user) is allowed to generate fro
 Some Civitai resources are gated — most commonly by the **early-access** window
 on a model version. This endpoint lets you check, in bulk, whether a user is
 allowed to use a given resource for generation before you submit it to the
-[Orchestration API](/orchestration/).
+[Orchestration API](/orchestration/), or whether you may download or
+quantize it.
 
-## Check generation permission
+## Check a permission
 
 ```
 GET /api/v1/permissions/check
@@ -27,7 +28,7 @@ for a specific user.
 |------|------|---------|-------------|
 | `entityIds` | comma-separated integers | — | The IDs to check. Required. |
 | `entityType` | `ModelVersion` | `ModelVersion` | The kind of entity. Currently only model versions are supported. |
-| `permission` | `Generate` | `Generate` | Which permission to check. Currently only `Generate` is supported. |
+| `permission` | `Generate` \| `Download` \| `Quantize` | `Generate` | Which permission to check. See [Download and Quantize](#download-and-quantize). |
 | `userId` | integer | — | Run the check for this user (anonymous when omitted). Useful for partner integrations that broker requests for many users. |
 
 ### Response
@@ -48,12 +49,29 @@ the owner).
 
 When `entityIds` is empty, the response is an empty array (`[]`).
 
+### Download and Quantize
+
+`Download` answers whether the user may download the version's files: the
+same rules the download link applies (early access, private versions,
+purchases). `Quantize` answers whether the user may make a quantized copy of
+the version in Quant Studio: they must be able to download it, and Quant
+Studio must be available to them. Signed-out users may not quantize.
+
+Both answers are about one user, so they differ from `Generate`:
+
+- `entityIds` takes at most **10** ids.
+- The answer is for the user named by `userId`, and only when you
+  authenticate as that user (an API key or session). Without `userId`, or
+  with another account's id, the check runs as anonymous, and anonymous
+  users may not quantize.
+- Responses are sent with `Cache-Control: private, no-store`.
+
 ### Errors
 
 | Status | Body | Cause |
 |--------|------|-------|
-| `400` | `{"error":"Could not parse provided model versions array."}` | Missing or malformed `entityIds`. |
-| `400` | `{"error":"Invalid permission"}` | `permission` not recognised. |
+| `400` | `{"error":"Could not parse provided model versions array."}` | Missing or malformed `entityIds`, or an unknown `permission`. |
+| `400` | `{"error":"At most 10 entityIds"}` | More than 10 ids with `permission=Download` or `Quantize`. |
 | `500` | `{"message":"An unexpected error occurred", "error": ...}` | Internal failure. |
 
 ### Example
@@ -64,6 +82,10 @@ curl "https://civitai.com/api/v1/permissions/check?entityIds=2514310,2402203"
 
 # Check on behalf of a specific user
 curl "https://civitai.com/api/v1/permissions/check?entityIds=2514310&userId=12345"
+
+# May I quantize this version? (your own user id, with your own key)
+curl -H "Authorization: Bearer $CIVITAI_API_KEY" \
+  "https://civitai.com/api/v1/permissions/check?entityIds=2514310&permission=Quantize&userId=12345"
 ```
 
 <ApiTry path="/api/v1/permissions/check" :query="{ entityIds: '2514310' }" />
