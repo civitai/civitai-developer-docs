@@ -95,6 +95,7 @@ bypass the published check).
 - Some images are left out of public API responses for safety reasons, including images flagged as possibly depicting a minor. When all of them are left out, `images` is an empty array, never missing or `null`. This applies to the by-hash lookups below too.
 - `files[]` only contains public files. Private / archived files are omitted.
 - `model.mode` appears as `Archived` or `TakenDown` when the parent model has been moderated. When archived, `files[]` and `downloadUrl` are dropped; when taken down, `images` is empty. The field is omitted entirely on healthy models.
+- A version whose weights are withheld lists no files: `files[]` is empty and `downloadUrl` is dropped.
 - `stats` has only `downloadCount` and `thumbsUpCount` here — model-version-level metrics. Use [`GET /models/{id}`](./models#get-a-model) if you need the full set including comments and tipping.
 
 ### Example
@@ -129,7 +130,7 @@ hash is matched case-insensitively.
 Same shape as `GET /model-versions/{id}`.
 
 Returns `404` if no matching file is found, or the file belongs to an
-unpublished version.
+unpublished version or to a version whose weights are withheld.
 
 ### Example
 
@@ -170,7 +171,7 @@ full SHA256.
 
 An array of model version objects, same shape as `GET /model-versions/{id}`.
 Hashes that don't match any file are silently dropped — the response can
-have fewer entries than the request.
+have fewer entries than the request. A hash of a version whose weights are withheld matches nothing.
 
 ```json
 [
@@ -229,7 +230,7 @@ bulk.
 ]
 ```
 
-Unmatched hashes are silently dropped.
+Unmatched hashes are silently dropped. A hash of a version whose weights are withheld matches nothing.
 
 ### Example
 
@@ -331,6 +332,7 @@ caller can generate** with it. Skips heavy fields like `images[]`,
 | `evictable` | `false` when generation workers should keep this resource loaded rather than evict it: a promoted version, or one Civitai has pinned. |
 | `checkPermission` | `true` when the resource is gated (early-access window active, or `Private`). Pair with [`/permissions/check`](./permissions) for an explicit yes/no. |
 | `requireAuth` | When `true`, the `downloadUrls` require a token (passed as `Authorization: Bearer` or `?token=`). |
+| `fileName`, `size`, `hashes` | `null`, with `downloadUrls` empty, for a version whose weights are withheld. |
 | `earlyAccessEndsAt` | Only present when `checkPermission` is `true`. ISO timestamp when the early-access window ends. |
 | `freeTrialLimit` | Number of free generations allowed during early access, when configured. |
 | `additionalResourceCharge` | `true` when generating with this resource costs extra Buzz beyond the base workflow cost. |
