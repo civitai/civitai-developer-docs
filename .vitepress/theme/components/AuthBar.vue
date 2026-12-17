@@ -4,7 +4,7 @@ import { useAuthToken } from '../composables/useAuthToken';
 import { useSessionUser } from '../composables/useSessionUser';
 
 const { hasToken, masked, setToken, clearToken, token } = useAuthToken();
-const { isAuthenticated, displayName } = useSessionUser();
+const { isAuthenticated, displayName, signIn, signOut } = useSessionUser();
 
 const open = ref(false);
 const draft = ref('');
@@ -56,10 +56,11 @@ onBeforeUnmount(() => document.removeEventListener('click', onDocClick));
     <div v-if="open" class="auth-bar__popover" @click.stop>
       <p class="auth-bar__session">
         <template v-if="isAuthenticated">
-          Signed in as <strong>{{ displayName }}</strong> on <code>civitai.com</code>
+          Signed in as <strong>{{ displayName }}</strong>
+          <button type="button" class="auth-bar__link" @click="signOut">Sign out</button>
         </template>
         <template v-else>
-          Not signed in to <code>civitai.com</code> in this browser.
+          <button type="button" class="auth-bar__btn" @click="signIn">Sign in with Civitai</button>
         </template>
       </p>
       <label class="auth-bar__label" for="auth-bar-input">Civitai API token</label>
@@ -133,6 +134,15 @@ onBeforeUnmount(() => document.removeEventListener('click', onDocClick));
   overflow-wrap: anywhere;
 }
 .auth-bar__session strong { color: var(--vp-c-text-1); }
+.auth-bar__link {
+  margin-left: 0.4rem;
+  padding: 0;
+  border: none;
+  background: none;
+  font-size: 0.78rem;
+  color: var(--vp-c-brand-1);
+  cursor: pointer;
+}
 .auth-bar__session code { font-size: 0.72rem; }
 
 .auth-bar__label {
