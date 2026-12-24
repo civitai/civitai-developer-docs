@@ -26,6 +26,23 @@ GET /api/v1/creators
 Pagination is page-based only — there is no `cursor` parameter on this
 endpoint.
 
+### Pagination depth limit
+
+Paging stops at 10,000 results: a request whose offset, `(page - 1) × limit`,
+is 10,000 or more returns `400` and runs no query. The last page you can
+request is `ceil(10000 / limit)`. That is page 500 at the default `limit=20`,
+and page 50 at `limit=200`.
+
+```json
+{
+  "message": "Page 501 is past the maximum pagination depth of 10000 results. With limit=20 the last page you can request is 500. Narrow your query (for example with the query parameter) to reach other results."
+}
+```
+
+At the limit, `metadata.nextPage` is omitted and `metadata.totalPages` stops
+at the last page you can request. To reach creators past it, narrow the set
+with `query` (see Notes below).
+
 ### Response
 
 ```json
@@ -42,7 +59,7 @@ endpoint.
     "totalItems": 84916,
     "currentPage": 1,
     "pageSize": 1,
-    "totalPages": 84916,
+    "totalPages": 10000,
     "nextPage": "https://civitai.com/api/v1/creators?limit=1&page=2"
   }
 }

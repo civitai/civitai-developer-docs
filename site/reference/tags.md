@@ -28,6 +28,21 @@ GET /api/v1/tags
 This endpoint is scoped to model tags (`entityType=Model`) — you cannot
 fetch image-level tags through it.
 
+### Pagination depth limit
+
+Paging stops at 10,000 results: a request whose offset, `(page - 1) × limit`,
+is 10,000 or more returns `400` and runs no query. The last page you can
+request is `ceil(10000 / limit)`. That is page 500 at the default `limit=20`,
+and page 50 at `limit=200`.
+
+```json
+{
+  "message": "Page 501 is past the maximum pagination depth of 10000 results. With limit=20 the last page you can request is 500. Narrow your query (for example with the query parameter) to reach other results."
+}
+```
+
+To reach tags past it, narrow the set with `query`.
+
 ### Response
 
 ```json
