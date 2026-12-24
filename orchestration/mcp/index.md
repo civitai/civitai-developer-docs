@@ -118,7 +118,7 @@ Results carry `structuredContent` alongside the text, so clients don't have to p
 
 Clients on MCP protocol revision `2026-07-28` also get:
 
-- **Buzz confirmation.** Before a run that costs Buzz, the server prices it and asks the user to approve, for example "Spend 12 Buzz to run imageGen?". If the user declines, nothing is spent. `whatif` calls and free runs skip the prompt.
+- **Buzz confirmation.** Before a run that costs Buzz, the server prices it and asks the user to approve, for example "Spend 12 Buzz to run imageGen?". If the user declines, nothing is spent. `whatif` calls and free runs skip the prompt. To skip it for cheap runs too, send the `X-Civitai-Auto-Approve-Buzz` header with a whole number of Buzz: with `100`, a run that costs up to 100 Buzz goes ahead without asking. The limit applies to each run separately, not to the total spent.
 - **Tasks.** A client that opts into the `io.modelcontextprotocol/tasks` extension gets a task back from the tools that run workflows instead of waiting for the result. The task ID is the workflow ID; poll it with `tasks/get` and stop it with `tasks/cancel`. Tasks don't depend on the connection, so a long video or training run can't time out the tool call.
 - **Cached lists.** The tool and prompt lists may be cached for an hour.
 
