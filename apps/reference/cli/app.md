@@ -10,7 +10,7 @@ outline: [2, 4]
 
 Scaffold, validate, submit and operate an App: every `civitai app` command except the listing group.
 
-This page documents 18 of the 65 commands in the [CLI reference](../cli), which indexes every command by name. Generated from the `civitai` binary's own help output.
+This page documents 20 of the 67 commands in the [CLI reference](../cli), which indexes every command by name. Generated from the `civitai` binary's own help output.
 
 Other pages: [civitai app listing — store listing commands](./app-listing) · [Catalog and download commands](./catalog) · [Generation commands](./generation) · [Account, setup and utility commands](./account-and-setup)
 
@@ -24,8 +24,9 @@ Browse, author, and ship Civitai Apps
 ```text
 Browse, author, and ship Civitai Apps.
 
-Browse the published App store with "civitai app list" (filter-based discovery)
-and inspect one App with "civitai app view <slug>".
+Browse the published App store with "civitai app list" (filter-based discovery),
+search it by name with "civitai app search <query>", and inspect one App with
+"civitai app view <slug>".
 
 An App is a sandboxed static web app served in an iframe. The platform
 owns the build and the runtime; the only mandatory file is block.manifest.json.
@@ -38,6 +39,7 @@ default to the page-elements template (web components, no UI framework).
 
 ```bash
   civitai app list
+  civitai app search panorama
   civitai app view my-block
   civitai app create my-block
   civitai app validate ./my-block
@@ -264,6 +266,21 @@ plus the ported semantic rules and structural checks:
     that cannot be read (or is implausibly large) is left alone rather than
     reported.
 
+When those checks pass it runs the BUILD CHECK: the platform build's own
+install for that package manager, in a temp copy of the bundle app submit
+uploads (your tree and node_modules are not touched). By default it checks
+that the lockfile matches package.json without installing:
+  npm   npm ci --dry-run --ignore-scripts
+  pnpm  pnpm install --frozen-lockfile --lockfile-only --ignore-scripts
+  yarn  the build's own install: yarn 1 --frozen-lockfile, yarn 2+ --immutable
+A failure fails validation and quotes the tool's error lines; for a lockfile
+that is out of sync, run the install (npm install, pnpm install, yarn install)
+and commit the lockfile it writes. --build also runs the full install and the
+buildCommand, and checks the output directory has an index.html. When node or
+the package manager is not installed, the registry cannot be reached, or the
+check times out, it is skipped with a warning: the server builds the app
+either way. --skip-build-check skips it.
+
 It also emits non-fatal WARNINGS the schema can't catch as hard errors:
   - money-path footguns (e.g. a budgeted page with no page.buzzBudgetPerGen)
   - a "page" app whose source never posts BLOCK_READY. The host will not reveal
@@ -320,11 +337,14 @@ Defaults to the current directory.
   civitai app validate ./my-block
   civitai app validate --strict   # treat warnings as failures
   civitai app validate --json     # raw JSON result (scriptable)
+  civitai app validate --build    # also run the platform's install + build locally
 ```
 
 | Flag | Description | Default |
 |---|---|---|
+| `--build` | also run the platform's full install and buildCommand, in a temp copy of the bundle | — |
 | `--json` | emit the validation result as JSON (scriptable) | — |
+| `--skip-build-check` | skip the build check (the lockfile/install check; the server still verifies the build) | — |
 | `--strict` | treat warnings as failures (non-zero exit) | — |
 
 **`civitai app submit [dir]`**
@@ -398,6 +418,13 @@ Version guard:
   deployment on approval, which is what a repo that is behind what was last
   released produces naturally. Pass --allow-downgrade for a deliberate rollback.
 
+Version-in-review guard:
+  When your own version of the app is still waiting for review, a submit that
+  would really upload REPLACES it (the store listing and media are kept). The
+  submit names the version it replaces and, on a terminal without --yes, asks
+  first; a manifest declaring the SAME version as the one in review is refused
+  with the exact version to set.
+
 Dirty-tree guard:
   When the packaged directory is inside a git work tree, a submit that would
   really upload REFUSES while files that go into the bundle are uncommitted —
@@ -416,6 +443,20 @@ Build provenance:
   the guard does — no repo, no git, or a repo with no commits sends nothing at
   all rather than a guess — and --allow-dirty still stamps, marking the
   submission dirty, because that is the case worth being able to look up.
+
+Outdated-SDK guard:
+  A submit that would really upload also reads the platform's published SDK
+  minimum and REFUSES while the lockfile installs @civitai/sdk or
+  @civitai/blocks-react below it, naming the upgrade command. The version
+  judged is the INSTALLED one from the lockfile, not package.json's range; an
+  app that depends on neither is not checked. Pass --allow-outdated-sdk to
+  submit anyway: the override and the versions are recorded with the
+  submission and shown to the moderator who reviews it. A server that
+  publishes no minimum gets a one-line note and no refusal.
+  An app whose manifest declares storage is refused while its lockfile
+  installs @civitai/sdk below 0.33.0, and --allow-outdated-sdk does NOT apply:
+  the server refuses it at submit and at approve whatever the flag says. An
+  installed version that cannot be read is not refused.
 
 Listing-completeness gate:
   A submit that would really upload also checks the app's STORE LISTING and
@@ -456,6 +497,55 @@ GitHub Actions:
   the error says why. It is read from the environment only (there is no flag,
   so it never appears on the command line) and is never printed.
 
+Platform updates from Civitai staff:
+  Civitai staff can push an update to your app (a platform update: an SDK
+  bump, say) as one commit in the app's source repository. A submit that would
+  really upload first asks the server for open ones (pending, or not yet
+  merged after a conflict) and merges each into
+  this checkout with `git merge --no-ff <commit>` — the commit Civitai
+  recorded, never whatever its branch now points at. Each is printed with who
+  made it and why (the server names a verified staff update "CivitaiOfficial
+  (App Assistant)"); one the server does not confirm says it could not be
+  verified, and an update that changes the manifest or a storage
+  hook says it changes what the app is allowed to do. The bundle then includes
+  it, and the merge is yours to push.
+  Submit REFUSES while one is unmerged — it conflicts (the merge is aborted
+  and the hand-merge command is printed), the app directory has uncommitted
+  changes, the directory is not a git checkout, or the checkout shares no
+  history with the source repository (a build-repository checkout: the
+  cherry-pick that applies it is printed) — because a bundle built without it
+  would drop it. From a detached HEAD the update is merged into the bundle,
+  but the merge commit is on no branch, so push or branch it afterwards.
+  The SERVER checks the bundle too, and refuses one missing a staff update
+  that no approved version has shipped (the CLI lists what it names).
+  Pass --allow-unmerged-platform-update to submit without it: the override is
+  sent with the submission and recorded for the moderator who reviews it.
+  A server without platform updates prints nothing.
+
+Build check:
+  Before anything is uploaded, submit runs the same BUILD CHECK as
+  `civitai app validate`: the platform build's own install for the package
+  manager buildCommand selects, in a temp copy of the bundle (npm: npm ci
+  --dry-run --ignore-scripts; pnpm: pnpm install --frozen-lockfile
+  --lockfile-only --ignore-scripts; yarn: the build's frozen/immutable
+  install). When it fails, submit REFUSES and quotes the tool's error — for an
+  out-of-sync lockfile, run the install and commit the lockfile it writes.
+  --build also runs the full install and buildCommand first. With node or the
+  package manager missing, the registry unreachable, or a timeout, it warns and
+  continues. --skip-build-check submits without it; the server still builds
+  the app and reports a failure. It runs again after a platform update is
+  merged. Not run under --package-only.
+
+What's new:
+  --changelog "<text>" sends optional notes on what changed in this version
+  with the submit; --changelog-file <path> reads them from a file instead,
+  for multi-line notes. Pass at most one. Surrounding whitespace is trimmed,
+  and notes that end up empty are not sent. The limit is 2000 characters
+  (counted as the server counts them: a character outside the Basic
+  Multilingual Plane, such as most emoji, counts as two); longer notes are
+  refused before anything is packaged. The notes are stored with the
+  submission; --package-only and a run with no token send nothing.
+
 Storage migration notes:
   An app that declares App Storage collections is checked by the SERVER
   against the previous approved version. An accepted submit prints the
@@ -475,6 +565,12 @@ Defaults to the current directory.
   civitai app submit --allow-dirty      # submit uncommitted working-tree changes on purpose
   civitai app submit --allow-oversize   # submit past the vendored body-size ceiling
   civitai app submit --allow-incomplete-listing  # submit before the store listing is finished
+  civitai app submit --allow-outdated-sdk        # submit on an SDK below the platform minimum
+  civitai app submit --allow-unmerged-platform-update  # submit without a pending staff update
+  civitai app submit --changelog "Adds dark mode"   # say what's new in this version
+  civitai app submit --changelog-file NOTES.md      # multi-line notes from a file
+  civitai app submit --build            # run the platform's full install + build locally first
+  civitai app submit --skip-build-check # submit without the local build check (the server still builds it)
   civitai app submit -o my-block.zip ./my-block
 ```
 
@@ -483,9 +579,15 @@ Defaults to the current directory.
 | `--allow-dirty` | submit even when the packaged directory has uncommitted git changes | — |
 | `--allow-downgrade` | submit even when the version is not above the highest approved one (deliberate rollback) | — |
 | `--allow-incomplete-listing` | submit even when the app's store listing is missing media or copy (--yes does NOT waive that gate) | — |
+| `--allow-outdated-sdk` | submit even when the lockfile installs @civitai/sdk or @civitai/blocks-react below the platform minimum (the override is shown to the moderator); does not apply to apps that declare storage, which need @civitai/sdk 0.33.0 or later | — |
 | `--allow-oversize` | submit even when the body exceeds the size the server is expected to accept | — |
+| `--allow-unmerged-platform-update` | submit without merging pending platform updates from Civitai staff (the bundle will not contain them; the override is recorded for the moderator) | — |
+| `--build` | run the platform's full install and buildCommand locally (in a temp copy of the bundle) before submitting | — |
+| `--changelog string` | what's new in this version, sent with the submit (at most 2000 characters) | — |
+| `--changelog-file string` | read the what's-new notes from a file (for multi-line notes) | — |
 | `-o, --out string` | output .zip path (default: \<blockId>-\<version>.zip) | — |
 | `--package-only` | only write the .zip; do not attempt submission | — |
+| `--skip-build-check` | submit without the local build check (the server still verifies the build) | — |
 | `--skip-validate` | skip manifest validation before packaging | — |
 | `-y, --yes` | skip the confirmation prompt and submit (for scripts/CI) | — |
 
@@ -547,6 +649,12 @@ repositories only), the detail view says "Submitted by a GitHub Actions run of
 names the run that SUBMITTED; it does not show the bundle was built from that
 commit.
 
+A PENDING submission's detail view shows its review build (every version is
+built before a moderator reviews it): the server's state (checking, passed or
+failed), headline and guidance and, when the app's own build failed, the failed
+step, the build output and the next step. --json carries the server's
+"reviewBuild" value unchanged (null when the submission is not pending).
+
 Note: a submission's <blockId>.civit.ai surface only serves AFTER it is approved
 and deployed (deployState 'live').
 ```
@@ -570,8 +678,9 @@ and deployed (deployState 'live').
 Withdraw your own pending App submission
 
 ```text
-Withdraw your own pending App submission so you can resubmit a new bundle
-for the same slug.
+Withdraw your own pending App submission. To UPDATE a version that is still in
+review, do not withdraw it: raise the version and run civitai app submit again,
+which replaces the version in review and keeps its store listing.
 
 🔴 THIS IS NOT A FREE REPAIR —
 withdrawing a FIRST-VERSION submission also DELETES that app's store listing
@@ -627,8 +736,8 @@ Discover published Apps in the store (GET /api/v1/apps)
 List published Apps from the Civitai store via GET /api/v1/apps.
 
 This is filter-based discovery — filter by --kind / --category, order by --sort,
-and page with --cursor. There is no free-text search yet (the store service
-doesn't support it), so there is no `app search` command.
+and page with --cursor. The store endpoint has no free-text query; for search by
+name use `civitai app search <query>`.
 
 Login is required (`civitai login`): the endpoint keys the visible catalog
 off your identity, so an anonymous call would see nothing. Pagination is keyset
@@ -922,6 +1031,33 @@ rotated by this.
 An app with no source repository has a build repository only once its FIRST
 version has been submitted as a ZIP and approved; before then the command tells
 you so instead of failing obscurely.
+
+PLATFORM UPDATES: Civitai staff can push an update to your app (an SDK bump,
+say) as one commit in its source repository. After syncing, this command asks
+for open ones (pending, or not yet merged after a conflict) and merges each
+into the checkout, oldest first, with
+`git merge --no-ff <commit>` — the exact commit Civitai recorded, fetched
+from the source repository by URL (no remote is added), never the branch tip.
+Each merge prints who made it and why: "CivitaiOfficial (App Assistant)
+updated your app: <reason>" — the name the server gives a verified staff
+update — and, when the server does not confirm the commit, a note that it
+could not be verified. It also lists
+the files it changes, and says so when it changes the manifest or a storage
+hook, which decide what your app is allowed to do. A branch with extra commits
+on top has them left out, and you are told. An update that conflicts is not
+merged: the merge is aborted, the command prints how to merge that commit by
+hand, and it exits non-zero; every later pull retries it, and reports it merged
+once it applies or once you have merged that commit by hand and committed. A
+merge git stops without a conflict (a failing commit signer or hook) is aborted
+and reported as that. An app directory with uncommitted changes, and a checkout
+of the build repository or of any history the source repository does not
+share, is never git-merged into: the update is applied to the working tree
+with a 3-way merge per file instead (your edits to the same files are kept),
+committed on its own unless you have uncommitted changes to one of its files,
+and announced in one line; a conflict there prints each file's conflicting
+hunk and the update's own change to it, and exits non-zero. On a detached HEAD the update is merged but not reported
+merged: the merge commit is on no branch until you push or branch it. A server
+without platform updates prints nothing.
 ```
 
 ```bash
@@ -1181,6 +1317,84 @@ since hidden, looks like.
 | Flag | Description | Default |
 |---|---|---|
 | `--expect string` | the status the row is in now (new, acknowledged, resolved or wont_fix); skips reading it first | — |
+
+**`civitai app platform-updates [dir]`**
+
+Apply pending platform updates from Civitai staff to your app
+
+```text
+Apply the app's pending platform updates from Civitai staff to the app in
+[dir] (default: the current directory), exactly as `civitai app submit` and
+`civitai app pull` do before anything else, without submitting.
+
+A checkout of the app's source repository gets a git merge of each update's
+recorded commit. Anything else — your own repository with its own history (an
+app whose source is on GitHub), a directory that is not a git checkout, a tree
+with uncommitted changes — gets the update applied to the working tree with a
+3-way merge per file: your own edits to the same files are kept. In a git
+checkout the files the update wrote are committed on their own, unless you
+have uncommitted changes to one of them; once a commit holds the update,
+Civitai is told it was merged. A CRLF working copy stays CRLF. A pnpm-lock.yaml
+that cannot be merged is left alone and the command asks for `pnpm install`;
+it counts as applied once it resolves the update's versions.
+
+On a conflict nothing of that update is written, and the command exits non-zero
+naming the update, its reason and sender, each conflicting file with the hunk,
+and the update's own change to the file. Edit the file to carry that change and
+run the command (or `civitai app submit`) again: a file that already holds the
+update's change is left alone.
+
+--json prints one JSON document on stdout: {slug, status ("ok" | "conflict" |
+"error"), applied, alreadyApplied, conflicts[{id, reason, by, commitSha,
+files[{path, kind, hunks, updateDiff}], resolve}]}. The human report goes to
+stderr.
+```
+
+```bash
+  civitai app platform-updates
+  civitai app platform-updates ./my-app --json
+```
+
+| Flag | Description | Default |
+|---|---|---|
+| `--json` | print the outcome as one JSON document on stdout (the human report goes to stderr) | — |
+
+**`civitai app search [query...]`**
+
+Search published Apps by name, slug, tagline or creator
+
+```text
+Search published Civitai Apps by name, slug, tagline or creator. Every word
+of the query must be the start of a word of one of those fields; with no query,
+every app is listed by name. SFW apps only. No login is needed and no credential
+is sent.
+
+The search service's endpoint is DISCOVERED from the public Civitai registry
+(registry.civitai.com, service urn:apps.civitai.com:service/app-search@1) and cached
+for 24h. Discovery is bounded (3s) and never fails the command: on any failure,
+or when the advertised endpoint is not an https civitai.com URL, it uses
+https://apps.civitai.com/search. If the discovered endpoint gives no HTTP answer or
+a 5xx, the search is retried once there. --verbose prints which endpoint was
+used and why.
+
+Environment: CIVITAI_REGISTRY_URL points discovery at another registry;
+CIVITAI_NO_REGISTRY=1 turns discovery off.
+```
+
+```bash
+  civitai app search panorama
+  civitai app search gen --kind onsite --limit 5
+  civitai app search --category generation --json
+  civitai app search zacx --verbose
+```
+
+| Flag | Description | Default |
+|---|---|---|
+| `--category string` | only apps of this marketplace category (generation, games, utility, discovery, moderation, analytics, other) | — |
+| `--json` | print the raw service JSON response (for scripting) | — |
+| `--kind string` | only apps of this kind (onsite, offsite); both unless given | — |
+| `--limit int` | results at most (1-50); 20 unless given | — |
+| `--verbose` | print the endpoint used, and whether it came from the registry, the cache or the fallback, to stderr | — |
 
 <!-- END GENERATED: cli/app -->
 </CliReference>
