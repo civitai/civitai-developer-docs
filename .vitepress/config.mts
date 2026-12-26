@@ -359,6 +359,7 @@ const sidebar: DefaultTheme.Sidebar = {
         { text: 'Comics', link: '/site/reference/comics' },
         { text: 'Creators', link: '/site/reference/creators' },
         { text: 'Creator engagement', link: '/site/reference/creator-engagement' },
+        { text: 'Creator collection followers', link: '/site/reference/creator-collection-followers' },
         { text: 'Tags', link: '/site/reference/tags' },
         { text: 'Users', link: '/site/reference/users' },
         { text: 'Permissions', link: '/site/reference/permissions' },

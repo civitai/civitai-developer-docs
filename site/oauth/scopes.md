@@ -50,9 +50,10 @@ scope = UserRead | AIServicesRead | AIServicesWrite | BuzzRead
 | 28 | 268 435 456 | `AppStoreCatalogWrite` | Publish items to the app's App Store listing — see [catalog sync](/apps/guide/catalog-sync) _(opt-in; `client_credentials` grant only)_ |
 | 29 | 536 870 912 | `WorkerRegister` | _Internal_ — orchestrator worker registration; not available to third-party clients |
 | 30 | 1 073 741 824 | `DownloadLink` | Create short, single-file download links for a named user (`POST /api/v1/download-links`) _(opt-in; `client_credentials` grant only)_ |
+| 38 | 274 877 906 944 | `CreatorCollectionFollowersRead` | Read the [follower count and visible followers of your collections](../reference/creator-collection-followers) _(opt-in)_ |
 | — | 33 554 431 | `Full` | Bits 0–24 |
 
-Bits 25–28 and 30 are **opt-in** scopes. They are not part of `Full`, and a client can
+Bits 25–28, 30 and 38 are **opt-in** scopes. They are not part of `Full`, and a client can
 obtain one only if it is registered with it in its allowed scopes (the
 first-party `civitai` CLI requests bits 25 and 26 by default).
 `AppStoreCatalogWrite` and `DownloadLink` are issued only through the
@@ -104,7 +105,7 @@ target them from the `scope` URL parameter directly:
 
 | Preset | Decimal | Scopes |
 |---|---:|---|
-| **Read Only** | 10 701 093 | All `*Read` scopes |
+| **Read Only** | 10 701 093 | Standard read scopes. Request `CreatorCollectionFollowersRead` separately. |
 | **Creator** | 11 492 205 | Read Only + Models / Media / Articles / Bounties / Collections Write + SocialWrite |
 | **AI Services** | 114 689 | `UserRead` \| `AIServicesRead` \| `AIServicesWrite` \| `BuzzRead` |
 | **Full Access** | 33 554 431 | Every scope in bits 0–24 (not the opt-in bits) |
