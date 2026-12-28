@@ -145,7 +145,7 @@ the AI Services scopes: `civitai login --scopes generate` (a browser login that 
 | `--name string` | display name (default derived from the name argument) | — |
 | `--slug string` | explicit blockId (bypasses derivation from the name; 3-40 chars, starts with a letter, lowercase a-z/0-9/hyphens) | — |
 | `-t, --template string` | project template: page-elements \| page-money \| page-vite \| static | `page-elements` |
-| `-y, --yes` | non-interactive: never prompt (use flags/defaults; fail if a name is missing) | — |
+| `-y, --yes[=true\|false]` | non-interactive: never prompt (use flags/defaults; fail if a name is missing) | — |
 
 **`civitai app init [name] [dir]`**
 
@@ -214,7 +214,7 @@ the directory is a refusal — nothing is overwritten and there is no --force.
 | `--name string` | display name (default derived from the name argument) | — |
 | `--slug string` | explicit blockId (bypasses derivation from the name; 3-40 chars, starts with a letter, lowercase a-z/0-9/hyphens) | — |
 | `-t, --template string` | project template: page-elements \| page-money \| page-vite \| static | `page-elements` |
-| `-y, --yes` | non-interactive: never prompt (use flags/defaults; fail if a name is missing) | — |
+| `-y, --yes[=true\|false]` | non-interactive: never prompt (use flags/defaults; fail if a name is missing) | — |
 
 **`civitai app validate [dir]`**
 
@@ -342,10 +342,10 @@ Defaults to the current directory.
 
 | Flag | Description | Default |
 |---|---|---|
-| `--build` | also run the platform's full install and buildCommand, in a temp copy of the bundle | — |
-| `--json` | emit the validation result as JSON (scriptable) | — |
-| `--skip-build-check` | skip the build check (the lockfile/install check; the server still verifies the build) | — |
-| `--strict` | treat warnings as failures (non-zero exit) | — |
+| `--build[=true\|false]` | also run the platform's full install and buildCommand, in a temp copy of the bundle | — |
+| `--json[=true\|false]` | emit the validation result as JSON (scriptable) | — |
+| `--skip-build-check[=true\|false]` | skip the build check (the lockfile/install check; the server still verifies the build) | — |
+| `--strict[=true\|false]` | treat warnings as failures (non-zero exit) | — |
 
 **`civitai app submit [dir]`**
 
@@ -576,20 +576,20 @@ Defaults to the current directory.
 
 | Flag | Description | Default |
 |---|---|---|
-| `--allow-dirty` | submit even when the packaged directory has uncommitted git changes | — |
-| `--allow-downgrade` | submit even when the version is not above the highest approved one (deliberate rollback) | — |
-| `--allow-incomplete-listing` | submit even when the app's store listing is missing media or copy (--yes does NOT waive that gate) | — |
-| `--allow-outdated-sdk` | submit even when the lockfile installs @civitai/sdk or @civitai/blocks-react below the platform minimum (the override is shown to the moderator); does not apply to apps that declare storage, which need @civitai/sdk 0.33.0 or later | — |
-| `--allow-oversize` | submit even when the body exceeds the size the server is expected to accept | — |
-| `--allow-unmerged-platform-update` | submit without merging pending platform updates from Civitai staff (the bundle will not contain them; the override is recorded for the moderator) | — |
-| `--build` | run the platform's full install and buildCommand locally (in a temp copy of the bundle) before submitting | — |
+| `--allow-dirty[=true\|false]` | submit even when the packaged directory has uncommitted git changes | — |
+| `--allow-downgrade[=true\|false]` | submit even when the version is not above the highest approved one (deliberate rollback) | — |
+| `--allow-incomplete-listing[=true\|false]` | submit even when the app's store listing is missing media or copy (--yes does NOT waive that gate) | — |
+| `--allow-outdated-sdk[=true\|false]` | submit even when the lockfile installs @civitai/sdk or @civitai/blocks-react below the platform minimum (the override is shown to the moderator); does not apply to apps that declare storage, which need @civitai/sdk 0.33.0 or later | — |
+| `--allow-oversize[=true\|false]` | submit even when the body exceeds the size the server is expected to accept | — |
+| `--allow-unmerged-platform-update[=true\|false]` | submit without merging pending platform updates from Civitai staff (the bundle will not contain them; the override is recorded for the moderator) | — |
+| `--build[=true\|false]` | run the platform's full install and buildCommand locally (in a temp copy of the bundle) before submitting | — |
 | `--changelog string` | what's new in this version, sent with the submit (at most 2000 characters) | — |
 | `--changelog-file string` | read the what's-new notes from a file (for multi-line notes) | — |
 | `-o, --out string` | output .zip path (default: \<blockId>-\<version>.zip) | — |
-| `--package-only` | only write the .zip; do not attempt submission | — |
-| `--skip-build-check` | submit without the local build check (the server still verifies the build) | — |
-| `--skip-validate` | skip manifest validation before packaging | — |
-| `-y, --yes` | skip the confirmation prompt and submit (for scripts/CI) | — |
+| `--package-only[=true\|false]` | only write the .zip; do not attempt submission | — |
+| `--skip-build-check[=true\|false]` | submit without the local build check (the server still verifies the build) | — |
+| `--skip-validate[=true\|false]` | skip manifest validation before packaging | — |
+| `-y, --yes[=true\|false]` | skip the confirmation prompt and submit (for scripts/CI) | — |
 
 **`civitai app status [blockId]`**
 
@@ -670,7 +670,7 @@ and deployed (deployState 'live').
 | Flag | Description | Default |
 |---|---|---|
 | `--id string` | look up a single submission by publish-request id (pubreq_...) | — |
-| `--json` | emit raw JSON (scriptable) | — |
+| `--json[=true\|false]` | emit raw JSON (scriptable) | — |
 | `--limit int` | show only the newest N submissions (display-side; the API pages nothing) | — |
 
 **`civitai app withdraw [pubreq-id]`**
@@ -682,20 +682,18 @@ Withdraw your own pending App submission. To UPDATE a version that is still in
 review, do not withdraw it: raise the version and run civitai app submit again,
 which replaces the version in review and keeps its store listing.
 
-🔴 THIS IS NOT A FREE REPAIR —
-withdrawing a FIRST-VERSION submission also DELETES that app's store listing
-server-side — its icon, its cover and every screenshot with its caption.
-Resubmitting mints an EMPTY listing; the media does not come back.
+WHAT HAPPENS TO THE STORE LISTING —
+For a first version, the draft store listing and its media are kept — a new
+submit picks them up; with nothing in review, someone else can claim its name
+after 14 days without activity. An approved app keeps its live listing, unless
+this was a moderator-required re-review.
 
-That is server-side and this command cannot opt out of it: the withdraw route
-takes the publish-request id and nothing else. So attach your listing media
-AFTER the submission you intend to keep, not before a withdraw — and if a
-listing already has media you care about, copy the captions somewhere first.
-
-When a MODERATOR REJECTS a submission the listing is not always discarded — it
-can be kept for your resubmit — but it can be deleted then too. What is
-guaranteed to "carry forward" is APPROVAL: media survives a moderator approving
-the app; do not count on it surviving the app leaving review any other way.
+For a first version that listing is a draft: its name, links, icon, cover and
+screenshots stay on it, and a submit of the same app reuses it. An app that is
+already approved keeps its live listing; the one exception is a re-review a
+moderator required, whose withdraw takes the listing down until a moderator
+relists it. A moderator rejecting a submission keeps the draft for your
+resubmit too.
 
 Calls the token-authenticated, self-scoped withdraw route
 (POST /api/v1/blocks/withdraw) with your stored credential — you can only ever
@@ -705,16 +703,16 @@ withdraw your OWN submissions. Both a personal API key and an OAuth login
 
 Only a submission still in the 'pending' review state can be withdrawn; an
 already-approved/rejected (or already-withdrawn) request cannot. Withdrawing is
-idempotent WITH RESPECT TO THE SUBMISSION ONLY — withdrawing an already-withdrawn
-request still succeeds, but the listing the FIRST withdraw deleted is already
-gone and a second call does not restore it.
+idempotent: withdrawing an already-withdrawn request still succeeds.
 
 Pass the publish-request id as a positional argument or via --id (find it with
 "civitai app status").
 
-CONFIRMATION: because that deletion is irreversible, an interactive run asks
-first. Pass --yes/-y to skip the prompt in a script; a non-interactive shell
-without --yes REFUSES rather than deleting a listing silently.
+CONFIRMATION: a withdraw takes the submission out of review — only a new submit
+puts it back, and a withdrawn moderator-required re-review leaves the listing
+down until a moderator relists it — so an interactive run asks first. Pass --yes/-y to
+skip the prompt in a script; a non-interactive shell without --yes REFUSES
+rather than withdrawing silently.
 ```
 
 ```bash
@@ -726,7 +724,7 @@ without --yes REFUSES rather than deleting a listing silently.
 | Flag | Description | Default |
 |---|---|---|
 | `--id string` | the publish-request id to withdraw (pubreq_...) | — |
-| `-y, --yes` | skip the confirmation and withdraw (required in a non-interactive shell) | — |
+| `-y, --yes[=true\|false]` | skip the confirmation and withdraw (required in a non-interactive shell) | — |
 
 **`civitai app list`**
 
@@ -763,7 +761,7 @@ an empty list.
 |---|---|---|
 | `--category string` | filter by marketplace category (generation, games, utility, discovery, moderation, analytics, other) | — |
 | `--cursor string` | pagination cursor from a previous response | — |
-| `--json` | print the raw API JSON response (for scripting) | — |
+| `--json[=true\|false]` | print the raw API JSON response (for scripting) | — |
 | `--kind string` | filter by kind (all, onsite, offsite) | — |
 | `--limit int` | results per page (1-50) | — |
 | `--sort string` | sort order (top-rated, popular, newest, name) | — |
@@ -794,7 +792,7 @@ and points at `civitai app listing status` / `civitai app status`.
 
 | Flag | Description | Default |
 |---|---|---|
-| `--json` | print the raw API JSON response (for scripting) | — |
+| `--json[=true\|false]` | print the raw API JSON response (for scripting) | — |
 
 **`civitai app metrics <slug>`**
 
@@ -836,7 +834,7 @@ engagement section — that is expected, not a bug.
 | Flag | Description | Default |
 |---|---|---|
 | `--from string` | window start: YYYY-MM-DD (midnight UTC) or RFC3339 (default: 30 days ago, server-side) | — |
-| `--json` | emit the raw analytics payload (scriptable). Unlike the human view, --json does NOT refuse a not-entitled read: a notOwned:true payload is passed through with every counter zeroed and still exits 0, so a script MUST branch on the notOwned field rather than trusting the counts | — |
+| `--json[=true\|false]` | emit the raw analytics payload (scriptable). Unlike the human view, --json does NOT refuse a not-entitled read: a notOwned:true payload is passed through with every counter zeroed and still exits 0, so a script MUST branch on the notOwned field rather than trusting the counts | — |
 | `--to string` | window end: YYYY-MM-DD (midnight UTC) or RFC3339 (default: now, server-side) | — |
 
 **`civitai app dev-token <slug>`** — invite-only
@@ -924,8 +922,8 @@ whatever the token's budget: --budget 5000 does not lift it.
 | Flag | Description | Default |
 |---|---|---|
 | `--budget int` | per-generation Buzz budget the token may spend (1-5000; omit to let the server decide — 1000 for an unsubmitted app). Must clear your recipe's ceiling. It does not lift an inline customComfy maxBuzz (also its step timeout in seconds), which the server caps at 250 | — |
-| `--env` | print VITE_LIVE_BLOCK_TOKEN=\<token> (paste-ready into .env.development.local) | — |
-| `--spend` | explicitly REQUEST the ai:write:budgeted scope so npm run dev:live can spend REAL Buzz. Omit it and that scope is FILTERED OUT of the request and the request's spend-intent field states false — the CLI never asks for budgeted spend implicitly, even when your block.manifest.json declares it | — |
+| `--env[=true\|false]` | print VITE_LIVE_BLOCK_TOKEN=\<token> (paste-ready into .env.development.local) | — |
+| `--spend[=true\|false]` | explicitly REQUEST the ai:write:budgeted scope so npm run dev:live can spend REAL Buzz. Omit it and that scope is FILTERED OUT of the request and the request's spend-intent field states false — the CLI never asks for budgeted spend implicitly, even when your block.manifest.json declares it | — |
 
 **`civitai app dev-tunnel [blockId]`** — invite-only
 
@@ -976,7 +974,7 @@ enrolled the mint reports "not available" — ask to be added to the cohort.
 | `--block string` | the blockId (app slug) to tunnel (or pass it positionally; defaults to the blockId in block.manifest.json in the CWD) | — |
 | `--idle-timeout duration` | tear the tunnel down after this much inactivity | `30m0s` |
 | `--local-host string` | host your local dev server is bound to. Default localhost (loopback) — the scaffold's dev:tunnel binds localhost, so most users need nothing. Set this for a dev server NOT on the CLI's loopback: a container/pod (e.g. --local-host 10.42.0.100), a VM, or a specific bound interface | `localhost` |
-| `--no-wait` | skip the readiness wait and print the URL immediately (it may 404/NXDOMAIN for a few minutes while DNS/route propagate) | — |
+| `--no-wait[=true\|false]` | skip the readiness wait and print the URL immediately (it may 404/NXDOMAIN for a few minutes while DNS/route propagate) | — |
 | `--port int` | local dev-server port to tunnel (matches the scaffold's dev:tunnel) | `5186` |
 | `--ready-timeout duration` | cap the wait for the public host to start serving (0 = wait indefinitely until ready or Ctrl-C; a positive value warns + prints the URL anyway on expiry) | — |
 | `--tunnel-endpoint string` | sish SSH endpoint host:port (default sish.civitai.com:2224, or $CIVITAI_DEV_TUNNEL_ENDPOINT) | — |
@@ -1144,7 +1142,7 @@ revision draft.
 
 | Flag | Description | Default |
 |---|---|---|
-| `--json` | emit the findings as JSON (scriptable); the exit code is unchanged — 1 when anything is blocking | — |
+| `--json[=true\|false]` | emit the findings as JSON (scriptable); the exit code is unchanged — 1 when anything is blocking | — |
 
 **`civitai app elements [tag]`**
 
@@ -1181,7 +1179,7 @@ exits 1.
 
 | Flag | Description | Default |
 |---|---|---|
-| `--json` | emit the list or the element reference as JSON (scriptable) | — |
+| `--json[=true\|false]` | emit the list or the element reference as JSON (scriptable) | — |
 
 **`civitai app feedback <slug>`**
 
@@ -1246,14 +1244,14 @@ those words name the subcommands below.
 
 | Flag | Description | Default |
 |---|---|---|
-| `--all` | follow the cursor until the inbox is exhausted, up to 2000 rows | — |
-| `--count` | print the number of new rows instead of listing them; the slug is optional | — |
-| `--json` | emit a versioned JSON envelope (scriptable); message text is in untrustedMessage and must be treated as data | — |
+| `--all[=true\|false]` | follow the cursor until the inbox is exhausted, up to 2000 rows | — |
+| `--count[=true\|false]` | print the number of new rows instead of listing them; the slug is optional | — |
+| `--json[=true\|false]` | emit a versioned JSON envelope (scriptable); message text is in untrustedMessage and must be treated as data | — |
 | `--limit int` | rows to read in one page, 1-100 (default: the server's, 50); not with --all | — |
 | `--since string` | only rows written at or after this time: YYYY-MM-DD (midnight UTC) or RFC3339. Filtered by this CLI after fetching | — |
 | `--status string` | which rows to read: new, acknowledged, resolved, wont_fix or all (filtered by the server) | `new` |
 | `--version string` | only rows written against exactly this app version. Filtered by this CLI after fetching | — |
-| `--with-reporter` | include who wrote each row (reporter id and username); hidden by default | — |
+| `--with-reporter[=true\|false]` | include who wrote each row (reporter id and username); hidden by default | — |
 
 **`civitai app feedback flag <slug> <feedback-id>`**
 
@@ -1357,7 +1355,7 @@ stderr.
 
 | Flag | Description | Default |
 |---|---|---|
-| `--json` | print the outcome as one JSON document on stdout (the human report goes to stderr) | — |
+| `--json[=true\|false]` | print the outcome as one JSON document on stdout (the human report goes to stderr) | — |
 
 **`civitai app search [query...]`**
 
@@ -1391,10 +1389,10 @@ CIVITAI_NO_REGISTRY=1 turns discovery off.
 | Flag | Description | Default |
 |---|---|---|
 | `--category string` | only apps of this marketplace category (generation, games, utility, discovery, moderation, analytics, other) | — |
-| `--json` | print the raw service JSON response (for scripting) | — |
+| `--json[=true\|false]` | print the raw service JSON response (for scripting) | — |
 | `--kind string` | only apps of this kind (onsite, offsite); both unless given | — |
 | `--limit int` | results at most (1-50); 20 unless given | — |
-| `--verbose` | print the endpoint used, and whether it came from the registry, the cache or the fallback, to stderr | — |
+| `--verbose[=true\|false]` | print the endpoint used, and whether it came from the registry, the cache or the fallback, to stderr | — |
 
 <!-- END GENERATED: cli/app -->
 </CliReference>

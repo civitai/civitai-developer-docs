@@ -1,6 +1,6 @@
 civitai CLI help snapshot (the WHOLE command tree)
 Captured from: civitai/cli (repo civitai/cli, origin/main) via the installed binary.
-Binary version: civitai 0.1.167
+Binary version: civitai 0.1.168
 Regenerate: scripts/gen-appblocks-cli.mjs auto-captures from a `civitai` binary when present,
 else parses this committed snapshot. To refresh: run
 node scripts/gen-appblocks-cli.mjs --write-snapshot (with a civitai binary on PATH).
@@ -84,11 +84,11 @@ Available Commands:
   workflows      List, inspect and cancel generation workflows
 
 Flags:
-      --color             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
-  -h, --help              help for civitai
-      --no-color          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
-      --no-update-check   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
-  -v, --version           version for civitai
+      --color[=true|false]             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
+  -h, --help[=true|false]              help for civitai
+      --no-color[=true|false]          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
+      --no-update-check[=true|false]   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
+  -v, --version[=true|false]           version for civitai
 
 Use "civitai [command] --help" for more information about a command.
 
@@ -190,12 +190,12 @@ Available Commands:
   withdraw         Withdraw your own pending App submission
 
 Flags:
-  -h, --help   help for app
+  -h, --help[=true|false]   help for app
 
 Global Flags:
-      --color             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
-      --no-color          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
-      --no-update-check   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
+      --color[=true|false]             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
+      --no-color[=true|false]          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
+      --no-update-check[=true|false]   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
 
 Use "civitai app [command] --help" for more information about a command.
 ===CMD complete app===
@@ -302,17 +302,17 @@ Examples:
   civitai app create "Café Del Mar" --slug cafe-del-mar
 
 Flags:
-      --dir string        output directory (default ./<slug>)
-  -h, --help              help for create
-      --name string       display name (default derived from the name argument)
-      --slug string       explicit blockId (bypasses derivation from the name; 3-40 chars, starts with a letter, lowercase a-z/0-9/hyphens)
-  -t, --template string   project template: page-elements | page-money | page-vite | static (default "page-elements")
-  -y, --yes               non-interactive: never prompt (use flags/defaults; fail if a name is missing)
+      --dir string          output directory (default ./<slug>)
+  -h, --help[=true|false]   help for create
+      --name string         display name (default derived from the name argument)
+      --slug string         explicit blockId (bypasses derivation from the name; 3-40 chars, starts with a letter, lowercase a-z/0-9/hyphens)
+  -t, --template string     project template: page-elements | page-money | page-vite | static (default "page-elements")
+  -y, --yes[=true|false]    non-interactive: never prompt (use flags/defaults; fail if a name is missing)
 
 Global Flags:
-      --color             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
-      --no-color          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
-      --no-update-check   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
+      --color[=true|false]             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
+      --no-color[=true|false]          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
+      --no-update-check[=true|false]   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
 ===CMD complete app create===
 :0
 ===CMD app init===
@@ -374,17 +374,17 @@ Examples:
   civitai app init my-block ./apps/foo --name "My Block"
 
 Flags:
-      --dir string        output directory (default ./<slug>)
-  -h, --help              help for init
-      --name string       display name (default derived from the name argument)
-      --slug string       explicit blockId (bypasses derivation from the name; 3-40 chars, starts with a letter, lowercase a-z/0-9/hyphens)
-  -t, --template string   project template: page-elements | page-money | page-vite | static (default "page-elements")
-  -y, --yes               non-interactive: never prompt (use flags/defaults; fail if a name is missing)
+      --dir string          output directory (default ./<slug>)
+  -h, --help[=true|false]   help for init
+      --name string         display name (default derived from the name argument)
+      --slug string         explicit blockId (bypasses derivation from the name; 3-40 chars, starts with a letter, lowercase a-z/0-9/hyphens)
+  -t, --template string     project template: page-elements | page-money | page-vite | static (default "page-elements")
+  -y, --yes[=true|false]    non-interactive: never prompt (use flags/defaults; fail if a name is missing)
 
 Global Flags:
-      --color             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
-      --no-color          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
-      --no-update-check   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
+      --color[=true|false]             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
+      --no-color[=true|false]          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
+      --no-update-check[=true|false]   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
 ===CMD complete app init===
 :0
 ===CMD app validate===
@@ -509,16 +509,16 @@ Examples:
   civitai app validate --build    # also run the platform's install + build locally
 
 Flags:
-      --build              also run the platform's full install and buildCommand, in a temp copy of the bundle
-  -h, --help               help for validate
-      --json               emit the validation result as JSON (scriptable)
-      --skip-build-check   skip the build check (the lockfile/install check; the server still verifies the build)
-      --strict             treat warnings as failures (non-zero exit)
+      --build[=true|false]              also run the platform's full install and buildCommand, in a temp copy of the bundle
+  -h, --help[=true|false]               help for validate
+      --json[=true|false]               emit the validation result as JSON (scriptable)
+      --skip-build-check[=true|false]   skip the build check (the lockfile/install check; the server still verifies the build)
+      --strict[=true|false]             treat warnings as failures (non-zero exit)
 
 Global Flags:
-      --color             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
-      --no-color          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
-      --no-update-check   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
+      --color[=true|false]             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
+      --no-color[=true|false]          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
+      --no-update-check[=true|false]   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
 ===CMD complete app validate===
 :0
 ===CMD app submit===
@@ -746,26 +746,26 @@ Examples:
   civitai app submit -o my-block.zip ./my-block
 
 Flags:
-      --allow-dirty                      submit even when the packaged directory has uncommitted git changes
-      --allow-downgrade                  submit even when the version is not above the highest approved one (deliberate rollback)
-      --allow-incomplete-listing         submit even when the app's store listing is missing media or copy (--yes does NOT waive that gate)
-      --allow-outdated-sdk               submit even when the lockfile installs @civitai/sdk or @civitai/blocks-react below the platform minimum (the override is shown to the moderator); does not apply to apps that declare storage, which need @civitai/sdk 0.33.0 or later
-      --allow-oversize                   submit even when the body exceeds the size the server is expected to accept
-      --allow-unmerged-platform-update   submit without merging pending platform updates from Civitai staff (the bundle will not contain them; the override is recorded for the moderator)
-      --build                            run the platform's full install and buildCommand locally (in a temp copy of the bundle) before submitting
-      --changelog string                 what's new in this version, sent with the submit (at most 2000 characters)
-      --changelog-file string            read the what's-new notes from a file (for multi-line notes)
-  -h, --help                             help for submit
-  -o, --out string                       output .zip path (default: <blockId>-<version>.zip)
-      --package-only                     only write the .zip; do not attempt submission
-      --skip-build-check                 submit without the local build check (the server still verifies the build)
-      --skip-validate                    skip manifest validation before packaging
-  -y, --yes                              skip the confirmation prompt and submit (for scripts/CI)
+      --allow-dirty[=true|false]                      submit even when the packaged directory has uncommitted git changes
+      --allow-downgrade[=true|false]                  submit even when the version is not above the highest approved one (deliberate rollback)
+      --allow-incomplete-listing[=true|false]         submit even when the app's store listing is missing media or copy (--yes does NOT waive that gate)
+      --allow-outdated-sdk[=true|false]               submit even when the lockfile installs @civitai/sdk or @civitai/blocks-react below the platform minimum (the override is shown to the moderator); does not apply to apps that declare storage, which need @civitai/sdk 0.33.0 or later
+      --allow-oversize[=true|false]                   submit even when the body exceeds the size the server is expected to accept
+      --allow-unmerged-platform-update[=true|false]   submit without merging pending platform updates from Civitai staff (the bundle will not contain them; the override is recorded for the moderator)
+      --build[=true|false]                            run the platform's full install and buildCommand locally (in a temp copy of the bundle) before submitting
+      --changelog string                              what's new in this version, sent with the submit (at most 2000 characters)
+      --changelog-file string                         read the what's-new notes from a file (for multi-line notes)
+  -h, --help[=true|false]                             help for submit
+  -o, --out string                                    output .zip path (default: <blockId>-<version>.zip)
+      --package-only[=true|false]                     only write the .zip; do not attempt submission
+      --skip-build-check[=true|false]                 submit without the local build check (the server still verifies the build)
+      --skip-validate[=true|false]                    skip manifest validation before packaging
+  -y, --yes[=true|false]                              skip the confirmation prompt and submit (for scripts/CI)
 
 Global Flags:
-      --color             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
-      --no-color          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
-      --no-update-check   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
+      --color[=true|false]             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
+      --no-color[=true|false]          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
+      --no-update-check[=true|false]   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
 ===CMD complete app submit===
 :0
 ===CMD app status===
@@ -842,15 +842,15 @@ Examples:
   civitai app status --json          # raw JSON (scriptable)
 
 Flags:
-  -h, --help        help for status
-      --id string   look up a single submission by publish-request id (pubreq_...)
-      --json        emit raw JSON (scriptable)
-      --limit int   show only the newest N submissions (display-side; the API pages nothing)
+  -h, --help[=true|false]   help for status
+      --id string           look up a single submission by publish-request id (pubreq_...)
+      --json[=true|false]   emit raw JSON (scriptable)
+      --limit int           show only the newest N submissions (display-side; the API pages nothing)
 
 Global Flags:
-      --color             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
-      --no-color          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
-      --no-update-check   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
+      --color[=true|false]             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
+      --no-color[=true|false]          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
+      --no-update-check[=true|false]   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
 ===CMD complete app status===
 :0
 ===CMD app withdraw===
@@ -858,20 +858,18 @@ Withdraw your own pending App submission. To UPDATE a version that is still in
 review, do not withdraw it: raise the version and run civitai app submit again,
 which replaces the version in review and keeps its store listing.
 
-🔴 THIS IS NOT A FREE REPAIR —
-withdrawing a FIRST-VERSION submission also DELETES that app's store listing
-server-side — its icon, its cover and every screenshot with its caption.
-Resubmitting mints an EMPTY listing; the media does not come back.
+WHAT HAPPENS TO THE STORE LISTING —
+For a first version, the draft store listing and its media are kept — a new
+submit picks them up; with nothing in review, someone else can claim its name
+after 14 days without activity. An approved app keeps its live listing, unless
+this was a moderator-required re-review.
 
-That is server-side and this command cannot opt out of it: the withdraw route
-takes the publish-request id and nothing else. So attach your listing media
-AFTER the submission you intend to keep, not before a withdraw — and if a
-listing already has media you care about, copy the captions somewhere first.
-
-When a MODERATOR REJECTS a submission the listing is not always discarded — it
-can be kept for your resubmit — but it can be deleted then too. What is
-guaranteed to "carry forward" is APPROVAL: media survives a moderator approving
-the app; do not count on it surviving the app leaving review any other way.
+For a first version that listing is a draft: its name, links, icon, cover and
+screenshots stay on it, and a submit of the same app reuses it. An app that is
+already approved keeps its live listing; the one exception is a re-review a
+moderator required, whose withdraw takes the listing down until a moderator
+relists it. A moderator rejecting a submission keeps the draft for your
+resubmit too.
 
 Calls the token-authenticated, self-scoped withdraw route
 (POST /api/v1/blocks/withdraw) with your stored credential — you can only ever
@@ -881,16 +879,16 @@ withdraw your OWN submissions. Both a personal API key and an OAuth login
 
 Only a submission still in the 'pending' review state can be withdrawn; an
 already-approved/rejected (or already-withdrawn) request cannot. Withdrawing is
-idempotent WITH RESPECT TO THE SUBMISSION ONLY — withdrawing an already-withdrawn
-request still succeeds, but the listing the FIRST withdraw deleted is already
-gone and a second call does not restore it.
+idempotent: withdrawing an already-withdrawn request still succeeds.
 
 Pass the publish-request id as a positional argument or via --id (find it with
 "civitai app status").
 
-CONFIRMATION: because that deletion is irreversible, an interactive run asks
-first. Pass --yes/-y to skip the prompt in a script; a non-interactive shell
-without --yes REFUSES rather than deleting a listing silently.
+CONFIRMATION: a withdraw takes the submission out of review — only a new submit
+puts it back, and a withdrawn moderator-required re-review leaves the listing
+down until a moderator relists it — so an interactive run asks first. Pass --yes/-y to
+skip the prompt in a script; a non-interactive shell without --yes REFUSES
+rather than withdrawing silently.
 
 Usage:
   civitai app withdraw [pubreq-id] [flags]
@@ -901,14 +899,14 @@ Examples:
   civitai app withdraw pubreq_01H --yes  # skip the prompt (scripts/CI)
 
 Flags:
-  -h, --help        help for withdraw
-      --id string   the publish-request id to withdraw (pubreq_...)
-  -y, --yes         skip the confirmation and withdraw (required in a non-interactive shell)
+  -h, --help[=true|false]   help for withdraw
+      --id string           the publish-request id to withdraw (pubreq_...)
+  -y, --yes[=true|false]    skip the confirmation and withdraw (required in a non-interactive shell)
 
 Global Flags:
-      --color             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
-      --no-color          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
-      --no-update-check   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
+      --color[=true|false]             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
+      --no-color[=true|false]          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
+      --no-update-check[=true|false]   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
 ===CMD complete app withdraw===
 :0
 ===CMD app listing===
@@ -926,9 +924,9 @@ revision is approved); pass --changelog to describe the change.
 The app is resolved from block.manifest.json in the current directory (or pass
 --slug). `civitai app submit` mints your listing as a DRAFT, so its media is
 settable while pending review. It will
-carry forward once the app is APPROVED — withdrawing the submission deletes
-the listing and everything on it, and a rejection can too.
-Do not hand-caption a set you may withdraw.
+carry forward on approval and stay on the draft for your next submit if it is
+withdrawn or rejected (with nothing in review, someone else can claim its name
+after 14 days without activity).
 
 Source files are checked locally BEFORE any upload — png, jpeg or webp, at most
 2.0 MiB for an icon, 4.0 MiB for a cover, 2.0 MiB for a screenshot;
@@ -964,12 +962,12 @@ Available Commands:
   submit-revision Submit your live listing's open revision for moderator review
 
 Flags:
-  -h, --help   help for listing
+  -h, --help[=true|false]   help for listing
 
 Global Flags:
-      --color             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
-      --no-color          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
-      --no-update-check   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
+      --color[=true|false]             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
+      --no-color[=true|false]          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
+      --no-update-check[=true|false]   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
 
 Use "civitai app listing [command] --help" for more information about a command.
 ===CMD complete app listing===
@@ -1021,17 +1019,17 @@ Examples:
   civitai app listing set-icon ./icon-red.png --red
 
 Flags:
-      --changelog string   changelog for the moderator review (used only when the listing is already live)
-      --dir string         app directory holding block.manifest.json (when --slug is not given) (default ".")
-  -h, --help               help for set-icon
-      --red                set the civitai.red-only icon override instead of the listing's own icon
-      --slug string        app slug (defaults to block.manifest.json's blockId)
-  -y, --yes                skip the live-listing revision confirmation
+      --changelog string    changelog for the moderator review (used only when the listing is already live)
+      --dir string          app directory holding block.manifest.json (when --slug is not given) (default ".")
+  -h, --help[=true|false]   help for set-icon
+      --red[=true|false]    set the civitai.red-only icon override instead of the listing's own icon
+      --slug string         app slug (defaults to block.manifest.json's blockId)
+  -y, --yes[=true|false]    skip the live-listing revision confirmation
 
 Global Flags:
-      --color             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
-      --no-color          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
-      --no-update-check   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
+      --color[=true|false]             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
+      --no-color[=true|false]          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
+      --no-update-check[=true|false]   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
 ===CMD complete app listing set-icon===
 :0
 ===CMD app listing set-cover===
@@ -1069,17 +1067,17 @@ Examples:
   civitai app listing set-cover ./cover-red.png --red
 
 Flags:
-      --changelog string   changelog for the moderator review (used only when the listing is already live)
-      --dir string         app directory holding block.manifest.json (when --slug is not given) (default ".")
-  -h, --help               help for set-cover
-      --red                set the civitai.red-only cover override instead of the listing's own cover
-      --slug string        app slug (defaults to block.manifest.json's blockId)
-  -y, --yes                skip the live-listing revision confirmation
+      --changelog string    changelog for the moderator review (used only when the listing is already live)
+      --dir string          app directory holding block.manifest.json (when --slug is not given) (default ".")
+  -h, --help[=true|false]   help for set-cover
+      --red[=true|false]    set the civitai.red-only cover override instead of the listing's own cover
+      --slug string         app slug (defaults to block.manifest.json's blockId)
+  -y, --yes[=true|false]    skip the live-listing revision confirmation
 
 Global Flags:
-      --color             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
-      --no-color          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
-      --no-update-check   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
+      --color[=true|false]             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
+      --no-color[=true|false]          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
+      --no-update-check[=true|false]   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
 ===CMD complete app listing set-cover===
 :0
 ===CMD app listing add-screenshot===
@@ -1119,17 +1117,17 @@ Examples:
   civitai app listing add-screenshot ./shot.png --slug my-app
 
 Flags:
-      --caption string     optional one-line caption for the screenshot
-      --changelog string   changelog for the moderator review (used only when the listing is already live)
-      --dir string         app directory holding block.manifest.json (when --slug is not given) (default ".")
-  -h, --help               help for add-screenshot
-      --slug string        app slug (defaults to block.manifest.json's blockId)
-  -y, --yes                skip the live-listing revision confirmation
+      --caption string      optional one-line caption for the screenshot
+      --changelog string    changelog for the moderator review (used only when the listing is already live)
+      --dir string          app directory holding block.manifest.json (when --slug is not given) (default ".")
+  -h, --help[=true|false]   help for add-screenshot
+      --slug string         app slug (defaults to block.manifest.json's blockId)
+  -y, --yes[=true|false]    skip the live-listing revision confirmation
 
 Global Flags:
-      --color             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
-      --no-color          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
-      --no-update-check   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
+      --color[=true|false]             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
+      --no-color[=true|false]          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
+      --no-update-check[=true|false]   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
 ===CMD complete app listing add-screenshot===
 :0
 ===CMD app listing rm-screenshot===
@@ -1151,14 +1149,14 @@ Examples:
   civitai app listing rm-screenshot alsc_01H8XYZ --slug my-app
 
 Flags:
-      --dir string    app directory holding block.manifest.json (when --slug is not given) (default ".")
-  -h, --help          help for rm-screenshot
-      --slug string   app slug (defaults to block.manifest.json's blockId)
+      --dir string          app directory holding block.manifest.json (when --slug is not given) (default ".")
+  -h, --help[=true|false]   help for rm-screenshot
+      --slug string         app slug (defaults to block.manifest.json's blockId)
 
 Global Flags:
-      --color             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
-      --no-color          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
-      --no-update-check   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
+      --color[=true|false]             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
+      --no-color[=true|false]          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
+      --no-update-check[=true|false]   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
 ===CMD complete app listing rm-screenshot===
 :0
 ===CMD app listing reorder===
@@ -1183,15 +1181,15 @@ Examples:
   civitai app listing reorder alsc_02 alsc_01 --slug my-app
 
 Flags:
-      --changelog string   changelog for the moderator review (used only when the listing is already live)
-      --dir string         app directory holding block.manifest.json (when --slug is not given) (default ".")
-  -h, --help               help for reorder
-      --slug string        app slug (defaults to block.manifest.json's blockId)
+      --changelog string    changelog for the moderator review (used only when the listing is already live)
+      --dir string          app directory holding block.manifest.json (when --slug is not given) (default ".")
+  -h, --help[=true|false]   help for reorder
+      --slug string         app slug (defaults to block.manifest.json's blockId)
 
 Global Flags:
-      --color             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
-      --no-color          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
-      --no-update-check   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
+      --color[=true|false]             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
+      --no-color[=true|false]          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
+      --no-update-check[=true|false]   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
 ===CMD complete app listing reorder===
 :0
 ===CMD app listing status===
@@ -1229,15 +1227,15 @@ Examples:
   civitai app listing status --json | jq -r .shadowId
 
 Flags:
-      --dir string    app directory holding block.manifest.json (when --slug is not given) (default ".")
-  -h, --help          help for status
-      --json          emit the listing as JSON (scriptable) — includes the parent and shadow listing ids (see the note in --help)
-      --slug string   app slug (defaults to block.manifest.json's blockId)
+      --dir string          app directory holding block.manifest.json (when --slug is not given) (default ".")
+  -h, --help[=true|false]   help for status
+      --json[=true|false]   emit the listing as JSON (scriptable) — includes the parent and shadow listing ids (see the note in --help)
+      --slug string         app slug (defaults to block.manifest.json's blockId)
 
 Global Flags:
-      --color             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
-      --no-color          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
-      --no-update-check   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
+      --color[=true|false]             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
+      --no-color[=true|false]          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
+      --no-update-check[=true|false]   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
 ===CMD complete app listing status===
 :0
 ===CMD app listing clear-red===
@@ -1258,14 +1256,14 @@ Examples:
   civitai app listing clear-red cover --slug my-app
 
 Flags:
-      --dir string    app directory holding block.manifest.json (when --slug is not given) (default ".")
-  -h, --help          help for clear-red
-      --slug string   app slug (defaults to block.manifest.json's blockId)
+      --dir string          app directory holding block.manifest.json (when --slug is not given) (default ".")
+  -h, --help[=true|false]   help for clear-red
+      --slug string         app slug (defaults to block.manifest.json's blockId)
 
 Global Flags:
-      --color             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
-      --no-color          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
-      --no-update-check   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
+      --color[=true|false]             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
+      --no-color[=true|false]          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
+      --no-update-check[=true|false]   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
 ===CMD complete app listing clear-red===
 icon
 cover
@@ -1303,16 +1301,16 @@ Examples:
   civitai app listing set-source-repo https://github.com/me/my-app --json
 
 Flags:
-      --clear         remove the source-repository link (sends an explicit null) instead of setting one
-      --dir string    app directory holding block.manifest.json (when --slug is not given) (default ".")
-  -h, --help          help for set-source-repo
-      --json          emit the result as JSON (scriptable) — what was sent, and the server's own branch
-      --slug string   app slug (defaults to block.manifest.json's blockId)
+      --clear[=true|false]   remove the source-repository link (sends an explicit null) instead of setting one
+      --dir string           app directory holding block.manifest.json (when --slug is not given) (default ".")
+  -h, --help[=true|false]    help for set-source-repo
+      --json[=true|false]    emit the result as JSON (scriptable) — what was sent, and the server's own branch
+      --slug string          app slug (defaults to block.manifest.json's blockId)
 
 Global Flags:
-      --color             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
-      --no-color          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
-      --no-update-check   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
+      --color[=true|false]             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
+      --no-color[=true|false]          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
+      --no-update-check[=true|false]   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
 ===CMD complete app listing set-source-repo===
 :0
 ===CMD app listing set-text===
@@ -1358,16 +1356,16 @@ Flags:
       --clear strings        clear a field to null instead of setting it: tagline, description, category (comma-separated)
       --description string   set the long description (max 2000 characters)
       --dir string           app directory holding block.manifest.json (when --slug is not given) (default ".")
-  -h, --help                 help for set-text
-      --json                 emit the result as JSON (scriptable) — what was sent, and the server's own branch
+  -h, --help[=true|false]    help for set-text
+      --json[=true|false]    emit the result as JSON (scriptable) — what was sent, and the server's own branch
       --slug string          app slug (defaults to block.manifest.json's blockId)
       --tagline string       set the short tagline (max 140 characters)
-  -y, --yes                  permit a blank value for --tagline/--description/--category; blanks are refused without it (the check is on the VALUE you passed, not on the field's current contents)
+  -y, --yes[=true|false]     permit a blank value for --tagline/--description/--category; blanks are refused without it (the check is on the VALUE you passed, not on the field's current contents)
 
 Global Flags:
-      --color             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
-      --no-color          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
-      --no-update-check   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
+      --color[=true|false]             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
+      --no-color[=true|false]          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
+      --no-update-check[=true|false]   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
 ===CMD complete app listing set-text===
 :0
 ===CMD app listing submit-revision===
@@ -1393,15 +1391,15 @@ Examples:
   civitai app listing submit-revision --slug my-app
 
 Flags:
-      --changelog string   changelog for the moderator review
-      --dir string         app directory holding block.manifest.json (when --slug is not given) (default ".")
-  -h, --help               help for submit-revision
-      --slug string        app slug (defaults to block.manifest.json's blockId)
+      --changelog string    changelog for the moderator review
+      --dir string          app directory holding block.manifest.json (when --slug is not given) (default ".")
+  -h, --help[=true|false]   help for submit-revision
+      --slug string         app slug (defaults to block.manifest.json's blockId)
 
 Global Flags:
-      --color             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
-      --no-color          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
-      --no-update-check   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
+      --color[=true|false]             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
+      --no-color[=true|false]          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
+      --no-update-check[=true|false]   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
 ===CMD complete app listing submit-revision===
 :0
 ===CMD app list===
@@ -1433,18 +1431,18 @@ Examples:
   civitai app list --cursor '<next-cursor-from-a-previous-page>'
 
 Flags:
-      --category string   filter by marketplace category (generation, games, utility, discovery, moderation, analytics, other)
-      --cursor string     pagination cursor from a previous response
-  -h, --help              help for list
-      --json              print the raw API JSON response (for scripting)
-      --kind string       filter by kind (all, onsite, offsite)
-      --limit int         results per page (1-50)
-      --sort string       sort order (top-rated, popular, newest, name)
+      --category string     filter by marketplace category (generation, games, utility, discovery, moderation, analytics, other)
+      --cursor string       pagination cursor from a previous response
+  -h, --help[=true|false]   help for list
+      --json[=true|false]   print the raw API JSON response (for scripting)
+      --kind string         filter by kind (all, onsite, offsite)
+      --limit int           results per page (1-50)
+      --sort string         sort order (top-rated, popular, newest, name)
 
 Global Flags:
-      --color             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
-      --no-color          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
-      --no-update-check   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
+      --color[=true|false]             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
+      --no-color[=true|false]          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
+      --no-update-check[=true|false]   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
 ===CMD complete app list===
 :0
 ===CMD app view===
@@ -1469,13 +1467,13 @@ Examples:
   civitai app view my-cool-app --json
 
 Flags:
-  -h, --help   help for view
-      --json   print the raw API JSON response (for scripting)
+  -h, --help[=true|false]   help for view
+      --json[=true|false]   print the raw API JSON response (for scripting)
 
 Global Flags:
-      --color             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
-      --no-color          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
-      --no-update-check   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
+      --color[=true|false]             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
+      --no-color[=true|false]          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
+      --no-update-check[=true|false]   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
 ===CMD complete app view===
 :0
 ===CMD app metrics===
@@ -1513,15 +1511,15 @@ Examples:
   civitai app metrics my-block --json
 
 Flags:
-      --from string   window start: YYYY-MM-DD (midnight UTC) or RFC3339 (default: 30 days ago, server-side)
-  -h, --help          help for metrics
-      --json          emit the raw analytics payload (scriptable). Unlike the human view, --json does NOT refuse a not-entitled read: a notOwned:true payload is passed through with every counter zeroed and still exits 0, so a script MUST branch on the notOwned field rather than trusting the counts
-      --to string     window end: YYYY-MM-DD (midnight UTC) or RFC3339 (default: now, server-side)
+      --from string         window start: YYYY-MM-DD (midnight UTC) or RFC3339 (default: 30 days ago, server-side)
+  -h, --help[=true|false]   help for metrics
+      --json[=true|false]   emit the raw analytics payload (scriptable). Unlike the human view, --json does NOT refuse a not-entitled read: a notOwned:true payload is passed through with every counter zeroed and still exits 0, so a script MUST branch on the notOwned field rather than trusting the counts
+      --to string           window end: YYYY-MM-DD (midnight UTC) or RFC3339 (default: now, server-side)
 
 Global Flags:
-      --color             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
-      --no-color          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
-      --no-update-check   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
+      --color[=true|false]             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
+      --no-color[=true|false]          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
+      --no-update-check[=true|false]   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
 ===CMD complete app metrics===
 :0
 ===CMD app dev-token===
@@ -1604,15 +1602,15 @@ Examples:
   civitai app dev-token my-block --env >> .env.development.local
 
 Flags:
-      --budget int   per-generation Buzz budget the token may spend (1-5000; omit to let the server decide — 1000 for an unsubmitted app). Must clear your recipe's ceiling. It does not lift an inline customComfy maxBuzz (also its step timeout in seconds), which the server caps at 250
-      --env          print VITE_LIVE_BLOCK_TOKEN=<token> (paste-ready into .env.development.local)
-  -h, --help         help for dev-token
-      --spend        explicitly REQUEST the ai:write:budgeted scope so npm run dev:live can spend REAL Buzz. Omit it and that scope is FILTERED OUT of the request and the request's spend-intent field states false — the CLI never asks for budgeted spend implicitly, even when your block.manifest.json declares it
+      --budget int           per-generation Buzz budget the token may spend (1-5000; omit to let the server decide — 1000 for an unsubmitted app). Must clear your recipe's ceiling. It does not lift an inline customComfy maxBuzz (also its step timeout in seconds), which the server caps at 250
+      --env[=true|false]     print VITE_LIVE_BLOCK_TOKEN=<token> (paste-ready into .env.development.local)
+  -h, --help[=true|false]    help for dev-token
+      --spend[=true|false]   explicitly REQUEST the ai:write:budgeted scope so npm run dev:live can spend REAL Buzz. Omit it and that scope is FILTERED OUT of the request and the request's spend-intent field states false — the CLI never asks for budgeted spend implicitly, even when your block.manifest.json declares it
 
 Global Flags:
-      --color             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
-      --no-color          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
-      --no-update-check   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
+      --color[=true|false]             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
+      --no-color[=true|false]          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
+      --no-update-check[=true|false]   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
 ===CMD complete app dev-token===
 :0
 ===CMD app dev-tunnel===
@@ -1658,18 +1656,18 @@ Examples:
 
 Flags:
       --block string             the blockId (app slug) to tunnel (or pass it positionally; defaults to the blockId in block.manifest.json in the CWD)
-  -h, --help                     help for dev-tunnel
+  -h, --help[=true|false]        help for dev-tunnel
       --idle-timeout duration    tear the tunnel down after this much inactivity (default 30m0s)
       --local-host string        host your local dev server is bound to. Default localhost (loopback) — the scaffold's dev:tunnel binds localhost, so most users need nothing. Set this for a dev server NOT on the CLI's loopback: a container/pod (e.g. --local-host 10.42.0.100), a VM, or a specific bound interface (default "localhost")
-      --no-wait                  skip the readiness wait and print the URL immediately (it may 404/NXDOMAIN for a few minutes while DNS/route propagate)
+      --no-wait[=true|false]     skip the readiness wait and print the URL immediately (it may 404/NXDOMAIN for a few minutes while DNS/route propagate)
       --port int                 local dev-server port to tunnel (matches the scaffold's dev:tunnel) (default 5186)
       --ready-timeout duration   cap the wait for the public host to start serving (0 = wait indefinitely until ready or Ctrl-C; a positive value warns + prints the URL anyway on expiry)
       --tunnel-endpoint string   sish SSH endpoint host:port (default sish.civitai.com:2224, or $CIVITAI_DEV_TUNNEL_ENDPOINT)
 
 Global Flags:
-      --color             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
-      --no-color          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
-      --no-update-check   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
+      --color[=true|false]             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
+      --no-color[=true|false]          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
+      --no-update-check[=true|false]   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
 ===CMD complete app dev-tunnel===
 :0
 ===CMD app pull===
@@ -1755,13 +1753,13 @@ Examples:
   civitai app pull . --app my-block             # sync the current directory
 
 Flags:
-      --app string   the app slug (repo name) or appBlockId to pull (required)
-  -h, --help         help for pull
+      --app string          the app slug (repo name) or appBlockId to pull (required)
+  -h, --help[=true|false]   help for pull
 
 Global Flags:
-      --color             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
-      --no-color          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
-      --no-update-check   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
+      --color[=true|false]             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
+      --no-color[=true|false]          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
+      --no-update-check[=true|false]   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
 ===CMD complete app pull===
 --app	the app slug (repo name) or appBlockId to pull (required)
 :0
@@ -1835,13 +1833,13 @@ Examples:
   civitai app doctor my-app || echo "not ready to publish"
 
 Flags:
-  -h, --help   help for doctor
-      --json   emit the findings as JSON (scriptable); the exit code is unchanged — 1 when anything is blocking
+  -h, --help[=true|false]   help for doctor
+      --json[=true|false]   emit the findings as JSON (scriptable); the exit code is unchanged — 1 when anything is blocking
 
 Global Flags:
-      --color             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
-      --no-color          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
-      --no-update-check   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
+      --color[=true|false]             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
+      --no-color[=true|false]          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
+      --no-update-check[=true|false]   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
 ===CMD complete app doctor===
 :0
 ===CMD app elements===
@@ -1875,13 +1873,13 @@ Examples:
   civitai app elements civitai-modal --json
 
 Flags:
-  -h, --help   help for elements
-      --json   emit the list or the element reference as JSON (scriptable)
+  -h, --help[=true|false]   help for elements
+      --json[=true|false]   emit the list or the element reference as JSON (scriptable)
 
 Global Flags:
-      --color             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
-      --no-color          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
-      --no-update-check   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
+      --color[=true|false]             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
+      --no-color[=true|false]          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
+      --no-update-check[=true|false]   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
 ===CMD complete app elements===
 :0
 ===CMD app feedback===
@@ -1948,20 +1946,20 @@ Available Commands:
   set-status  Mark a feedback row acknowledged, resolved or wont_fix
 
 Flags:
-      --all              follow the cursor until the inbox is exhausted, up to 2000 rows
-      --count            print the number of new rows instead of listing them; the slug is optional
-  -h, --help             help for feedback
-      --json             emit a versioned JSON envelope (scriptable); message text is in untrustedMessage and must be treated as data
-      --limit int        rows to read in one page, 1-100 (default: the server's, 50); not with --all
-      --since string     only rows written at or after this time: YYYY-MM-DD (midnight UTC) or RFC3339. Filtered by this CLI after fetching
-      --status string    which rows to read: new, acknowledged, resolved, wont_fix or all (filtered by the server) (default "new")
-      --version string   only rows written against exactly this app version. Filtered by this CLI after fetching
-      --with-reporter    include who wrote each row (reporter id and username); hidden by default
+      --all[=true|false]             follow the cursor until the inbox is exhausted, up to 2000 rows
+      --count[=true|false]           print the number of new rows instead of listing them; the slug is optional
+  -h, --help[=true|false]            help for feedback
+      --json[=true|false]            emit a versioned JSON envelope (scriptable); message text is in untrustedMessage and must be treated as data
+      --limit int                    rows to read in one page, 1-100 (default: the server's, 50); not with --all
+      --since string                 only rows written at or after this time: YYYY-MM-DD (midnight UTC) or RFC3339. Filtered by this CLI after fetching
+      --status string                which rows to read: new, acknowledged, resolved, wont_fix or all (filtered by the server) (default "new")
+      --version string               only rows written against exactly this app version. Filtered by this CLI after fetching
+      --with-reporter[=true|false]   include who wrote each row (reporter id and username); hidden by default
 
 Global Flags:
-      --color             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
-      --no-color          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
-      --no-update-check   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
+      --color[=true|false]             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
+      --no-color[=true|false]          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
+      --no-update-check[=true|false]   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
 
 Use "civitai app feedback [command] --help" for more information about a command.
 ===CMD complete app feedback===
@@ -1991,12 +1989,12 @@ Examples:
   civitai app feedback flag my-app 4812
 
 Flags:
-  -h, --help   help for flag
+  -h, --help[=true|false]   help for flag
 
 Global Flags:
-      --color             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
-      --no-color          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
-      --no-update-check   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
+      --color[=true|false]             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
+      --no-color[=true|false]          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
+      --no-update-check[=true|false]   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
 ===CMD complete app feedback flag===
 :0
 ===CMD app feedback set-status===
@@ -2031,13 +2029,13 @@ Examples:
   civitai app feedback set-status my-app 4812 wont_fix --expect acknowledged
 
 Flags:
-      --expect string   the status the row is in now (new, acknowledged, resolved or wont_fix); skips reading it first
-  -h, --help            help for set-status
+      --expect string       the status the row is in now (new, acknowledged, resolved or wont_fix); skips reading it first
+  -h, --help[=true|false]   help for set-status
 
 Global Flags:
-      --color             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
-      --no-color          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
-      --no-update-check   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
+      --color[=true|false]             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
+      --no-color[=true|false]          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
+      --no-update-check[=true|false]   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
 ===CMD complete app feedback set-status===
 :0
 ===CMD app platform-updates===
@@ -2075,13 +2073,13 @@ Examples:
   civitai app platform-updates ./my-app --json
 
 Flags:
-  -h, --help   help for platform-updates
-      --json   print the outcome as one JSON document on stdout (the human report goes to stderr)
+  -h, --help[=true|false]   help for platform-updates
+      --json[=true|false]   print the outcome as one JSON document on stdout (the human report goes to stderr)
 
 Global Flags:
-      --color             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
-      --no-color          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
-      --no-update-check   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
+      --color[=true|false]             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
+      --no-color[=true|false]          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
+      --no-update-check[=true|false]   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
 ===CMD complete app platform-updates===
 :0
 ===CMD app search===
@@ -2111,17 +2109,17 @@ Examples:
   civitai app search zacx --verbose
 
 Flags:
-      --category string   only apps of this marketplace category (generation, games, utility, discovery, moderation, analytics, other)
-  -h, --help              help for search
-      --json              print the raw service JSON response (for scripting)
-      --kind string       only apps of this kind (onsite, offsite); both unless given
-      --limit int         results at most (1-50); 20 unless given
-      --verbose           print the endpoint used, and whether it came from the registry, the cache or the fallback, to stderr
+      --category string        only apps of this marketplace category (generation, games, utility, discovery, moderation, analytics, other)
+  -h, --help[=true|false]      help for search
+      --json[=true|false]      print the raw service JSON response (for scripting)
+      --kind string            only apps of this kind (onsite, offsite); both unless given
+      --limit int              results at most (1-50); 20 unless given
+      --verbose[=true|false]   print the endpoint used, and whether it came from the registry, the cache or the fallback, to stderr
 
 Global Flags:
-      --color             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
-      --no-color          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
-      --no-update-check   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
+      --color[=true|false]             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
+      --no-color[=true|false]          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
+      --no-update-check[=true|false]   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
 ===CMD complete app search===
 :0
 ===CMD agent-setup===
@@ -2288,19 +2286,19 @@ Examples:
   civitai agent-setup --check --json        # verify a setup (scriptable)
 
 Flags:
-      --agent string   the coding agent to configure (claude, codex, cursor, opencode, other, vscode, windsurf, zed); detected when omitted
-      --check          verify an existing setup and report each check; writes nothing, exits 1 when a check failed
-      --dir string     the project directory that receives AGENTS.md (default ".")
-      --dry-run        print every path that would be written and why; write nothing
-      --fix-path       also add this CLI's directory to your shell startup files, so a NEW shell can run civitai; idempotent, marker-guarded, and it prints every file it writes
-  -h, --help           help for agent-setup
-      --json           emit the result as JSON (scriptable); the exit code is unchanged
-      --track string   which onboarding track: app (the only one implemented) or api (default "app")
+      --agent string            the coding agent to configure (claude, codex, cursor, opencode, other, vscode, windsurf, zed); detected when omitted
+      --check[=true|false]      verify an existing setup and report each check; writes nothing, exits 1 when a check failed
+      --dir string              the project directory that receives AGENTS.md (default ".")
+      --dry-run[=true|false]    print every path that would be written and why; write nothing
+      --fix-path[=true|false]   also add this CLI's directory to your shell startup files, so a NEW shell can run civitai; idempotent, marker-guarded, and it prints every file it writes
+  -h, --help[=true|false]       help for agent-setup
+      --json[=true|false]       emit the result as JSON (scriptable); the exit code is unchanged
+      --track string            which onboarding track: app (the only one implemented) or api (default "app")
 
 Global Flags:
-      --color             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
-      --no-color          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
-      --no-update-check   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
+      --color[=true|false]             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
+      --no-color[=true|false]          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
+      --no-update-check[=true|false]   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
 ===CMD complete agent-setup===
 :0
 ===CMD articles===
@@ -2339,12 +2337,12 @@ Available Commands:
   search      Search articles (GET /api/v1/articles)
 
 Flags:
-  -h, --help   help for articles
+  -h, --help[=true|false]   help for articles
 
 Global Flags:
-      --color             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
-      --no-color          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
-      --no-update-check   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
+      --color[=true|false]             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
+      --no-color[=true|false]          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
+      --no-update-check[=true|false]   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
 
 Use "civitai articles [command] --help" for more information about a command.
 ===CMD complete articles===
@@ -2372,15 +2370,15 @@ Examples:
   civitai articles get 1234 --json
 
 Flags:
-      --anon      force an anonymous request (ignore any stored login token)
-      --content   also render the article body as readable text/markdown (ignored with --json, which returns raw)
-  -h, --help      help for get
-      --json      print the raw API JSON response (for scripting)
+      --anon[=true|false]      force an anonymous request (ignore any stored login token)
+      --content[=true|false]   also render the article body as readable text/markdown (ignored with --json, which returns raw)
+  -h, --help[=true|false]      help for get
+      --json[=true|false]      print the raw API JSON response (for scripting)
 
 Global Flags:
-      --color             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
-      --no-color          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
-      --no-update-check   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
+      --color[=true|false]             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
+      --no-color[=true|false]          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
+      --no-update-check[=true|false]   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
 ===CMD complete articles get===
 :0
 ===CMD articles search===
@@ -2416,21 +2414,21 @@ Examples:
   civitai articles search --username some-creator --cursor '<cursor>'
 
 Flags:
-      --anon              force an anonymous request (ignore any stored login token)
-      --cursor string     pagination cursor from a previous response
-  -h, --help              help for search
-      --json              print the raw API JSON response (for scripting)
-      --limit int         results per page (1-100)
-      --nsfw              include NSFW results
-      --query string      text search query (matches the article title)
-      --sort string       sort order (Newest, "Recently Updated", "Most Reactions", "Most Comments", "Most Bookmarks", "Most Collected")
-      --tags string       filter by tag ids (comma-separated, e.g. 5,12)
-      --username string   filter by author username
+      --anon[=true|false]   force an anonymous request (ignore any stored login token)
+      --cursor string       pagination cursor from a previous response
+  -h, --help[=true|false]   help for search
+      --json[=true|false]   print the raw API JSON response (for scripting)
+      --limit int           results per page (1-100)
+      --nsfw[=true|false]   include NSFW results
+      --query string        text search query (matches the article title)
+      --sort string         sort order (Newest, "Recently Updated", "Most Reactions", "Most Comments", "Most Bookmarks", "Most Collected")
+      --tags string         filter by tag ids (comma-separated, e.g. 5,12)
+      --username string     filter by author username
 
 Global Flags:
-      --color             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
-      --no-color          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
-      --no-update-check   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
+      --color[=true|false]             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
+      --no-color[=true|false]          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
+      --no-update-check[=true|false]   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
 ===CMD complete articles search===
 :0
 ===CMD buzz===
@@ -2451,13 +2449,13 @@ Examples:
   civitai buzz --json   # raw JSON (scriptable)
 
 Flags:
-  -h, --help   help for buzz
-      --json   emit raw JSON (scriptable)
+  -h, --help[=true|false]   help for buzz
+      --json[=true|false]   emit raw JSON (scriptable)
 
 Global Flags:
-      --color             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
-      --no-color          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
-      --no-update-check   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
+      --color[=true|false]             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
+      --no-color[=true|false]          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
+      --no-update-check[=true|false]   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
 ===CMD complete buzz===
 :0
 ===CMD collections===
@@ -2499,12 +2497,12 @@ Available Commands:
   search      Search collections (GET /api/v1/collections)
 
 Flags:
-  -h, --help   help for collections
+  -h, --help[=true|false]   help for collections
 
 Global Flags:
-      --color             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
-      --no-color          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
-      --no-update-check   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
+      --color[=true|false]             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
+      --no-color[=true|false]          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
+      --no-update-check[=true|false]   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
 
 Use "civitai collections [command] --help" for more information about a command.
 ===CMD complete collections===
@@ -2536,14 +2534,14 @@ Examples:
   civitai collections get 1234 --json
 
 Flags:
-      --anon   force an anonymous request (ignore any stored login token)
-  -h, --help   help for get
-      --json   print the raw API JSON response (for scripting)
+      --anon[=true|false]   force an anonymous request (ignore any stored login token)
+  -h, --help[=true|false]   help for get
+      --json[=true|false]   print the raw API JSON response (for scripting)
 
 Global Flags:
-      --color             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
-      --no-color          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
-      --no-update-check   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
+      --color[=true|false]             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
+      --no-color[=true|false]          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
+      --no-update-check[=true|false]   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
 ===CMD complete collections get===
 :0
 ===CMD collections search===
@@ -2570,19 +2568,19 @@ Examples:
   civitai collections search --sort Newest --cursor <cursor>
 
 Flags:
-      --anon            force an anonymous request (ignore any stored login token)
-      --cursor string   pagination cursor from a previous response (Newest sort only)
-  -h, --help            help for search
-      --json            print the raw API JSON response (for scripting)
-      --limit int       results per page (1-100)
-      --nsfw            include NSFW results
-      --query string    text search query (matches the collection name)
-      --sort string     sort order (Newest, "Most Followers")
+      --anon[=true|false]   force an anonymous request (ignore any stored login token)
+      --cursor string       pagination cursor from a previous response (Newest sort only)
+  -h, --help[=true|false]   help for search
+      --json[=true|false]   print the raw API JSON response (for scripting)
+      --limit int           results per page (1-100)
+      --nsfw[=true|false]   include NSFW results
+      --query string        text search query (matches the collection name)
+      --sort string         sort order (Newest, "Most Followers")
 
 Global Flags:
-      --color             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
-      --no-color          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
-      --no-update-check   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
+      --color[=true|false]             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
+      --no-color[=true|false]          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
+      --no-update-check[=true|false]   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
 ===CMD complete collections search===
 :0
 ===CMD creators===
@@ -2619,12 +2617,12 @@ Available Commands:
   search      Search creators (GET /api/v1/creators)
 
 Flags:
-  -h, --help   help for creators
+  -h, --help[=true|false]   help for creators
 
 Global Flags:
-      --color             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
-      --no-color          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
-      --no-update-check   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
+      --color[=true|false]             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
+      --no-color[=true|false]          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
+      --no-update-check[=true|false]   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
 
 Use "civitai creators [command] --help" for more information about a command.
 ===CMD complete creators===
@@ -2633,12 +2631,15 @@ search	Search creators (GET /api/v1/creators)
 ===CMD creators search===
 Search creators via GET /api/v1/creators.
 
---query matches the username; omit it to page the whole creator list.
+--query matches any part of the username; omit it to page the whole list.
 --limit takes 1–200; omit it for the server's default page size.
 
-Paging is --page only. This endpoint answers with the classic page envelope
-(total items, current page, total pages) and no cursor, so there is no --cursor
-here. The footer prints the next --page while the response says there is one.
+Paging is --page only; there is no --cursor here. --page reaches the first
+10,000 results: past that the API answers 400 and names the last page you can
+request. To read the full list, call the API directly: start with
+GET /api/v1/creators?cursor=0 and follow metadata.nextPage.
+
+The footer prints the next --page while the response says there is one.
 
 Each row is USERNAME, MODELS (that creator's published model count) and LINK
 (the equivalent models query on the website). To list the models themselves,
@@ -2655,17 +2656,17 @@ Examples:
   civitai creators search --limit 50 --page 2
 
 Flags:
-      --anon           force an anonymous request (ignore any stored login token)
-  -h, --help           help for search
-      --json           print the raw API JSON response (for scripting)
-      --limit int      results per page (1-200)
-      --page int       page number
-      --query string   text search query
+      --anon[=true|false]   force an anonymous request (ignore any stored login token)
+  -h, --help[=true|false]   help for search
+      --json[=true|false]   print the raw API JSON response (for scripting)
+      --limit int           results per page (1-200)
+      --page int            page number
+      --query string        text search query
 
 Global Flags:
-      --color             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
-      --no-color          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
-      --no-update-check   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
+      --color[=true|false]             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
+      --no-color[=true|false]          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
+      --no-update-check[=true|false]   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
 ===CMD complete creators search===
 :0
 ===CMD download===
@@ -2701,10 +2702,11 @@ Use --dry-run to print the resolved plan (files, file ids, sizes, SHA256,
 target paths, and whether a token will be sent) without transferring anything.
 It creates no file at all — not even a ".part". Whether a file actually needs a
 token is decided by the server, so the plan does not claim it. A dry run whose
-target cannot be resolved, or whose output directory the real run could not
-create (a path component is a regular file or a dangling symlink, or the
-nearest existing directory is not writable), fails with the real run's exit
-code and an error naming the directory. Not checked: whether an output
+target cannot be resolved, whose target is an existing directory (not a
+symlink to one), or whose output directory the real run could not create (a
+path component is a regular file or a dangling symlink, or the nearest existing
+directory is not writable), fails with the real run's exit code and an error
+naming the target or directory. Not checked: whether an output
 directory that ALREADY exists is writable — the real run fails that after
 the transfer starts.
 A target the real run would skip as already present is planned as "would skip"
@@ -2836,26 +2838,26 @@ Examples:
   civitai download 691639 --layout a1111 --for-base "SDXL 1.0"
 
 Flags:
-      --all               download every file in the version (refuses if two files would overwrite the same path — pick one with --file <id>)
-      --anon              force an anonymous request (ignore any stored login token); NOTE: most downloads 401 without a token — --anon is meaningful for read commands, not downloads
-      --dry-run           print the resolved download plan (files, sizes, hashes, targets) and exit without downloading anything
-      --file string       select one file by numeric file id, or by name (exact, else a unique case-insensitive substring); use the id to pick one of two same-named files
-      --for-base string   warn if the version's base model is a confidently different family than this target (e.g. "SDXL 1.0")
-      --force             re-download even if the target file already exists
-  -h, --help              help for download
-      --layout string     route each file into its type's subfolder for an app (a1111|comfyui); mutually exclusive with --out/--out-dir
-      --model string      resolve+download a MODEL's default version (the first the API lists: the creator's top version, not the first published) instead of a version id
-      --no-verify         skip SHA256 verification of the downloaded bytes
-      --out string        target file path (single-file only; mutually exclusive with --all/--out-dir)
-      --out-dir string    directory to write server-named file(s) into (created if needed)
-      --root string       base directory for --layout routing (default "."; only applies with --layout)
-      --version string    download this model-VERSION id explicitly (skips the ambiguous model-id safety stop the bare positional id triggers)
-      --yes               proceed past the ambiguous-id safety stop (a bare id that is BOTH a model id and a version id): download the version as typed
+      --all[=true|false]         download every file in the version (refuses if two files would overwrite the same path — pick one with --file <id>)
+      --anon[=true|false]        force an anonymous request (ignore any stored login token); NOTE: most downloads 401 without a token — --anon is meaningful for read commands, not downloads
+      --dry-run[=true|false]     print the resolved download plan (files, sizes, hashes, targets) and exit without downloading anything
+      --file string              select one file by numeric file id, or by name (exact, else a unique case-insensitive substring); use the id to pick one of two same-named files
+      --for-base string          warn if the version's base model is a confidently different family than this target (e.g. "SDXL 1.0")
+      --force[=true|false]       re-download even if the target file already exists
+  -h, --help[=true|false]        help for download
+      --layout string            route each file into its type's subfolder for an app (a1111|comfyui); mutually exclusive with --out/--out-dir
+      --model string             resolve+download a MODEL's default version (the first the API lists: the creator's top version, not the first published) instead of a version id
+      --no-verify[=true|false]   skip SHA256 verification of the downloaded bytes
+      --out string               target file path (single-file only; mutually exclusive with --all/--out-dir)
+      --out-dir string           directory to write server-named file(s) into (created if needed)
+      --root string              base directory for --layout routing (default "."; only applies with --layout)
+      --version string           download this model-VERSION id explicitly (skips the ambiguous model-id safety stop the bare positional id triggers)
+      --yes[=true|false]         proceed past the ambiguous-id safety stop (a bare id that is BOTH a model id and a version id): download the version as typed
 
 Global Flags:
-      --color             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
-      --no-color          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
-      --no-update-check   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
+      --color[=true|false]             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
+      --no-color[=true|false]          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
+      --no-update-check[=true|false]   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
 ===CMD complete download===
 :0
 ===CMD feedback===
@@ -2891,12 +2893,12 @@ Available Commands:
   status      Check whether Civitai has acknowledged or fixed a report you sent
 
 Flags:
-  -h, --help   help for feedback
+  -h, --help[=true|false]   help for feedback
 
 Global Flags:
-      --color             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
-      --no-color          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
-      --no-update-check   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
+      --color[=true|false]             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
+      --no-color[=true|false]          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
+      --no-update-check[=true|false]   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
 
 Use "civitai feedback [command] --help" for more information about a command.
 ===CMD complete feedback===
@@ -2954,21 +2956,21 @@ Examples:
   npm run build 2>&1 | civitai feedback send --about sandbox --error - --dry-run "the build passes locally and fails in review"
 
 Flags:
-      --about string        which part of the platform this is about (required): cli, sdk, docs, review, sandbox, scopes, mcp, other
-      --app string          the app slug this concerns; sent only when given
-      --doc string          the docs page this is about; must start with https://developer.civitai.com/
-      --dry-run             print the exact request that would be sent, and send nothing
-      --error string        attach an error excerpt read from stdin; the only accepted value is - (for a file use --error-file)
-      --error-file string   attach an error excerpt read from this file (redacted, then cut to 500 characters)
-  -h, --help                help for send
-      --json                emit a versioned JSON envelope (scriptable)
-      --kind string         what sort of friction: bug, confusing, missing, request (default "bug")
-      --ref string          a short site key naming where it happened, e.g. submit.server-refused (a-z, 0-9, '.', '_', '-')
+      --about string           which part of the platform this is about (required): cli, sdk, docs, review, sandbox, scopes, mcp, other
+      --app string             the app slug this concerns; sent only when given
+      --doc string             the docs page this is about; must start with https://developer.civitai.com/
+      --dry-run[=true|false]   print the exact request that would be sent, and send nothing
+      --error string           attach an error excerpt read from stdin; the only accepted value is - (for a file use --error-file)
+      --error-file string      attach an error excerpt read from this file (redacted, then cut to 500 characters)
+  -h, --help[=true|false]      help for send
+      --json[=true|false]      emit a versioned JSON envelope (scriptable)
+      --kind string            what sort of friction: bug, confusing, missing, request (default "bug")
+      --ref string             a short site key naming where it happened, e.g. submit.server-refused (a-z, 0-9, '.', '_', '-')
 
 Global Flags:
-      --color             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
-      --no-color          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
-      --no-update-check   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
+      --color[=true|false]             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
+      --no-color[=true|false]          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
+      --no-update-check[=true|false]   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
 ===CMD complete feedback send===
 :0
 ===CMD feedback status===
@@ -2999,13 +3001,13 @@ Examples:
   civitai feedback status 5123-3f9a01bc 5130-77c0de12 --json
 
 Flags:
-  -h, --help   help for status
-      --json   emit a versioned JSON envelope (scriptable)
+  -h, --help[=true|false]   help for status
+      --json[=true|false]   emit a versioned JSON envelope (scriptable)
 
 Global Flags:
-      --color             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
-      --no-color          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
-      --no-update-check   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
+      --color[=true|false]             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
+      --no-color[=true|false]          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
+      --no-update-check[=true|false]   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
 ===CMD complete feedback status===
 :0
 ===CMD generate===
@@ -3295,39 +3297,39 @@ Examples:
   jq '.seed = 12345' graph.json | civitai generate --input - --yes
 
 Flags:
-      --allow-not-ready          submit even when the estimate reports ready: false (the default refuses). The site's own generator does the same: it shows a 'Potentially slow generation' notice and lets you generate. ready: false means the server cannot start the job right away, and it can also mean the job will never run; like any submit, it is charged when the server accepts it
-      --aspect-ratio string      aspect ratio bucket, e.g. 1:1 (width/height derive from it)
-      --buzz-type string         which Buzz account pays: blue, yellow or green — the same choice as the site generator's 'Pay with' menu. Unset, the server picks (blue first, then the site's own Buzz). A type the site does not offer is NOT refused by the server: it falls back to that default. Applied at submit only; --dry-run's estimate does not take it
-      --checkpoint int           checkpoint model-VERSION id (not a model id) — resolved before submitting
-      --dry-run                  print the cost estimate and exit without submitting (spends nothing)
-      --duration int             image-to-video and music only: the clip or song length in seconds. Unset, the ecosystem's default applies. Checked locally against what the chosen video ecosystem accepts, because the server would snap or drop an unaccepted value and still charge
-      --ecosystem string         model family to generate with, e.g. Qwen or Flux1Kontext. Sent to the server verbatim; required with --image because the server only promotes a job to image-to-image when the ecosystem is stated. A VIDEO ecosystem (GeminiOmni, HappyHorse, Kling, MiniMaxH3, Seedance, Veo3, Vidu) makes the run image-to-video, and Ace makes it music; those two ARE checked locally
-      --external-id string       re-attach to an earlier submit by reusing its idempotency key (the orchestrator dedupes on it and returns the PRE-EXISTING workflow rather than charging again). Use the key recorded before the lost submit
-      --fail-on-substitution     refuse to submit if the server REPORTS it substituted a different checkpoint for the one you asked for. Checked against the ESTIMATE, so nothing is spent when it refuses. Off by default: the server substitutes deliberately so that a script pinned to a retired version keeps working. NOT A GUARANTEE: a server that does not report substitutions makes this flag silently inert, so it cannot be relied on as a spend guard against an older deployment. With --input it stays live but its COVERAGE is unknown to this CLI: a raw graph is not interpreted, so a silent run means 'nothing was reported', never 'nothing was substituted'
-      --force                    overwrite existing output files instead of refusing
-  -h, --help                     help for generate
-      --image stringArray        reference image for image-to-image: a local file (png or jpeg, uploaded) or an https URL (passed through). Repeatable. Requires --ecosystem, and only some ecosystems accept reference images at all
-      --input string             read the generation graph from a JSON file ('-' for stdin) and send it as-is, instead of building one from flags. txt2img only. Cannot be combined with the content flags above
-      --instrumental             music only, with --music: no vocals — the song is sent with no lyrics
-      --json                     emit the raw server payload on stdout (scriptable)
-      --lora stringArray         LoRA model-version id, optionally :strength (e.g. 250712:0.8). Repeatable
-      --lyrics string            music only, with --music: a text file holding the lyrics to sing
-      --max-cost int             refuse to submit if the ESTIMATE exceeds this many Buzz. This is an estimate check, NOT a spending cap: the estimate is not binding, the server enforces no ceiling, and the realized charge can be higher — this flag cannot claw that back
-      --music string             music only (--ecosystem Ace): describe the music — genre, instruments, mood. Selects ACE's custom mode, so no prompt argument; pair it with --instrumental or --lyrics. Without --music the prompt argument is used and the server writes the lyrics
-      --negative-prompt string   negative prompt
-      --no-download              wait for the result and print the output URLs, but write no files
-      --no-wait                  submit, print the workflow id and exit without waiting; collect the results later with 'civitai workflows get <id>'
-      --out-dir string           directory to write the generated files into (created if needed); named <workflow-id>-<n>.<ext> unless --out-name says otherwise (default ".")
-      --out-name string          template for each output's file name inside --out-dir, e.g. 'img-{n}{ext}'. Placeholders: {workflow} (the workflow id), {n} (1-based output number), {ext} (the extension, WITH its leading dot); everything else is literal. Default '{workflow}-{n}{ext}'. It names a plain file: a path separator or '..' is REFUSED, not stripped, and the template is checked before anything is submitted. A template that would name two outputs the same is refused before anything is downloaded, so include {n} for a batch
-      --print-input              print the exact generation graph that would be sent and exit without submitting. Redirect it to a file, edit it, and feed it back with --input
-      --quantity int             number of images to generate (server default when unset; no -n shorthand, it reads as "no")
-      --timeout duration         how long to WAIT for the generation to finish (e.g. 5m, 0 waits indefinitely). This stops the CLI waiting; it does NOT stop the generation and does NOT stop the charge — the job continues server-side to completion (default 30m0s)
-  -y, --yes                      skip the confirmation and submit (required in a non-interactive shell)
+      --allow-not-ready[=true|false]        submit even when the estimate reports ready: false (the default refuses). The site's own generator does the same: it shows a 'Potentially slow generation' notice and lets you generate. ready: false means the server cannot start the job right away, and it can also mean the job will never run; like any submit, it is charged when the server accepts it
+      --aspect-ratio string                 aspect ratio bucket, e.g. 1:1 (width/height derive from it)
+      --buzz-type string                    which Buzz account pays: blue, yellow or green — the same choice as the site generator's 'Pay with' menu. Unset, the server picks (blue first, then the site's own Buzz). A type the site does not offer is NOT refused by the server: it falls back to that default. Applied at submit only; --dry-run's estimate does not take it
+      --checkpoint int                      checkpoint model-VERSION id (not a model id) — resolved before submitting
+      --dry-run[=true|false]                print the cost estimate and exit without submitting (spends nothing)
+      --duration int                        image-to-video and music only: the clip or song length in seconds. Unset, the ecosystem's default applies. Checked locally against what the chosen video ecosystem accepts, because the server would snap or drop an unaccepted value and still charge
+      --ecosystem string                    model family to generate with, e.g. Qwen or Flux1Kontext. Sent to the server verbatim; required with --image because the server only promotes a job to image-to-image when the ecosystem is stated. A VIDEO ecosystem (GeminiOmni, HappyHorse, Kling, MiniMaxH3, Seedance, Veo3, Vidu) makes the run image-to-video, and Ace makes it music; those two ARE checked locally
+      --external-id string                  re-attach to an earlier submit by reusing its idempotency key (the orchestrator dedupes on it and returns the PRE-EXISTING workflow rather than charging again). Use the key recorded before the lost submit
+      --fail-on-substitution[=true|false]   refuse to submit if the server REPORTS it substituted a different checkpoint for the one you asked for. Checked against the ESTIMATE, so nothing is spent when it refuses. Off by default: the server substitutes deliberately so that a script pinned to a retired version keeps working. NOT A GUARANTEE: a server that does not report substitutions makes this flag silently inert, so it cannot be relied on as a spend guard against an older deployment. With --input it stays live but its COVERAGE is unknown to this CLI: a raw graph is not interpreted, so a silent run means 'nothing was reported', never 'nothing was substituted'
+      --force[=true|false]                  overwrite existing output files instead of refusing
+  -h, --help[=true|false]                   help for generate
+      --image stringArray                   reference image for image-to-image: a local file (png or jpeg, uploaded) or an https URL (passed through). Repeatable. Requires --ecosystem, and only some ecosystems accept reference images at all
+      --input string                        read the generation graph from a JSON file ('-' for stdin) and send it as-is, instead of building one from flags. txt2img only. Cannot be combined with the content flags above
+      --instrumental[=true|false]           music only, with --music: no vocals — the song is sent with no lyrics
+      --json[=true|false]                   emit the raw server payload on stdout (scriptable)
+      --lora stringArray                    LoRA model-version id, optionally :strength (e.g. 250712:0.8). Repeatable
+      --lyrics string                       music only, with --music: a text file holding the lyrics to sing
+      --max-cost int                        refuse to submit if the ESTIMATE exceeds this many Buzz. This is an estimate check, NOT a spending cap: the estimate is not binding, the server enforces no ceiling, and the realized charge can be higher — this flag cannot claw that back
+      --music string                        music only (--ecosystem Ace): describe the music — genre, instruments, mood. Selects ACE's custom mode, so no prompt argument; pair it with --instrumental or --lyrics. Without --music the prompt argument is used and the server writes the lyrics
+      --negative-prompt string              negative prompt
+      --no-download[=true|false]            wait for the result and print the output URLs, but write no files
+      --no-wait[=true|false]                submit, print the workflow id and exit without waiting; collect the results later with 'civitai workflows get <id>'
+      --out-dir string                      directory to write the generated files into (created if needed); named <workflow-id>-<n>.<ext> unless --out-name says otherwise (default ".")
+      --out-name string                     template for each output's file name inside --out-dir, e.g. 'img-{n}{ext}'. Placeholders: {workflow} (the workflow id), {n} (1-based output number), {ext} (the extension, WITH its leading dot); everything else is literal. Default '{workflow}-{n}{ext}'. It names a plain file: a path separator or '..' is REFUSED, not stripped, and the template is checked before anything is submitted. A template that would name two outputs the same is refused before anything is downloaded, so include {n} for a batch
+      --print-input[=true|false]            print the exact generation graph that would be sent and exit without submitting. Redirect it to a file, edit it, and feed it back with --input
+      --quantity int                        number of images to generate (server default when unset; no -n shorthand, it reads as "no")
+      --timeout duration                    how long to WAIT for the generation to finish (e.g. 5m, 0 waits indefinitely). This stops the CLI waiting; it does NOT stop the generation and does NOT stop the charge — the job continues server-side to completion (default 30m0s)
+  -y, --yes[=true|false]                    skip the confirmation and submit (required in a non-interactive shell)
 
 Global Flags:
-      --color             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
-      --no-color          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
-      --no-update-check   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
+      --color[=true|false]             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
+      --no-color[=true|false]          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
+      --no-update-check[=true|false]   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
 ===CMD complete generate===
 :0
 ===CMD images===
@@ -3373,12 +3375,12 @@ Available Commands:
   search      Search images (GET /api/v1/images)
 
 Flags:
-  -h, --help   help for images
+  -h, --help[=true|false]   help for images
 
 Global Flags:
-      --color             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
-      --no-color          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
-      --no-update-check   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
+      --color[=true|false]             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
+      --no-color[=true|false]          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
+      --no-update-check[=true|false]   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
 
 Use "civitai images [command] --help" for more information about a command.
 ===CMD complete images===
@@ -3414,14 +3416,14 @@ Examples:
   civitai images get 136456589 --json
 
 Flags:
-      --anon   force an anonymous request (ignore any stored login token)
-  -h, --help   help for get
-      --json   print the raw API JSON response (for scripting)
+      --anon[=true|false]   force an anonymous request (ignore any stored login token)
+  -h, --help[=true|false]   help for get
+      --json[=true|false]   print the raw API JSON response (for scripting)
 
 Global Flags:
-      --color             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
-      --no-color          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
-      --no-update-check   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
+      --color[=true|false]             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
+      --no-color[=true|false]          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
+      --no-update-check[=true|false]   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
 ===CMD complete images get===
 :0
 ===CMD images search===
@@ -3465,16 +3467,16 @@ Examples:
   civitai images search --username some-user --cursor <cursor>
 
 Flags:
-      --anon                   force an anonymous request (ignore any stored login token)
+      --anon[=true|false]      force an anonymous request (ignore any stored login token)
       --base-model strings     filter by base model; repeatable (e.g. --base-model "Krea 2" --base-model Flux). The API OR-combines the given values
       --cursor string          pagination cursor from a previous response
-  -h, --help                   help for search
-      --json                   print the raw API JSON response (for scripting)
+  -h, --help[=true|false]      help for search
+      --json[=true|false]      print the raw API JSON response (for scripting)
       --limit int              results per page (1-200)
-      --meta                   include generation metadata (prompt, sampler, seed, etc.)
+      --meta[=true|false]      include generation metadata (prompt, sampler, seed, etc.)
       --model-id int           filter by model id
       --model-version-id int   filter by model version id
-      --nsfw                   FILTER to NSFW (mature-rated) images only — it does not add them to the default mix; --nsfw=false filters to safe-for-work only
+      --nsfw[=true|false]      FILTER to NSFW (mature-rated) images only — it does not add them to the default mix; --nsfw=false filters to safe-for-work only
       --page int               page number (shallow paging; prefer --cursor)
       --period string          time period (AllTime, Year, Month, Week, Day)
       --post-id int            filter by post id
@@ -3483,9 +3485,9 @@ Flags:
       --username string        filter by uploader username
 
 Global Flags:
-      --color             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
-      --no-color          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
-      --no-update-check   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
+      --color[=true|false]             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
+      --no-color[=true|false]          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
+      --no-update-check[=true|false]   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
 ===CMD complete images search===
 :0
 ===CMD login===
@@ -3537,15 +3539,15 @@ Examples:
   civitai login                    # run again to SWITCH the active account (overwrites the stored credential)
 
 Flags:
-  -h, --help                          help for login
-      --no-browser                    do not attempt to open a browser for device login
+  -h, --help[=true|false]             help for login
+      --no-browser[=true|false]       do not attempt to open a browser for device login
       --scopes strings                extra scope sets to request on a browser device login, additive on top of the default (valid: generate). --scopes generate grants generation AND Buzz-SPEND authority; omit it and this login cannot spend your Buzz. Not valid with --token
       --token string[="(no value)"]   store a personal API key instead of the browser device login (pass with no value to print where to create one)
 
 Global Flags:
-      --color             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
-      --no-color          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
-      --no-update-check   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
+      --color[=true|false]             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
+      --no-color[=true|false]          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
+      --no-update-check[=true|false]   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
 ===CMD complete login===
 :0
 ===CMD model-versions===
@@ -3589,12 +3591,12 @@ Available Commands:
   get         Get a model version by id (GET /api/v1/model-versions/{id})
 
 Flags:
-  -h, --help   help for model-versions
+  -h, --help[=true|false]   help for model-versions
 
 Global Flags:
-      --color             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
-      --no-color          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
-      --no-update-check   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
+      --color[=true|false]             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
+      --no-color[=true|false]          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
+      --no-update-check[=true|false]   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
 
 Use "civitai model-versions [command] --help" for more information about a command.
 ===CMD complete model-versions===
@@ -3629,14 +3631,14 @@ Examples:
   civitai mv by-hash 879DB523C3 --json
 
 Flags:
-      --anon   force an anonymous request (ignore any stored login token)
-  -h, --help   help for by-hash
-      --json   print the raw API JSON response (for scripting)
+      --anon[=true|false]   force an anonymous request (ignore any stored login token)
+  -h, --help[=true|false]   help for by-hash
+      --json[=true|false]   print the raw API JSON response (for scripting)
 
 Global Flags:
-      --color             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
-      --no-color          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
-      --no-update-check   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
+      --color[=true|false]             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
+      --no-color[=true|false]          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
+      --no-update-check[=true|false]   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
 ===CMD complete model-versions by-hash===
 :0
 ===CMD model-versions get===
@@ -3667,14 +3669,14 @@ Examples:
   civitai mv get 128713 --json
 
 Flags:
-      --anon   force an anonymous request (ignore any stored login token)
-  -h, --help   help for get
-      --json   print the raw API JSON response (for scripting)
+      --anon[=true|false]   force an anonymous request (ignore any stored login token)
+  -h, --help[=true|false]   help for get
+      --json[=true|false]   print the raw API JSON response (for scripting)
 
 Global Flags:
-      --color             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
-      --no-color          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
-      --no-update-check   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
+      --color[=true|false]             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
+      --no-color[=true|false]          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
+      --no-update-check[=true|false]   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
 ===CMD complete model-versions get===
 :0
 ===CMD models===
@@ -3715,12 +3717,12 @@ Available Commands:
   search      Search models (GET /api/v1/models)
 
 Flags:
-  -h, --help   help for models
+  -h, --help[=true|false]   help for models
 
 Global Flags:
-      --color             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
-      --no-color          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
-      --no-update-check   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
+      --color[=true|false]             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
+      --no-color[=true|false]          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
+      --no-update-check[=true|false]   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
 
 Use "civitai models [command] --help" for more information about a command.
 ===CMD complete models===
@@ -3753,14 +3755,14 @@ Examples:
   civitai models get 4384 --json
 
 Flags:
-      --anon   force an anonymous request (ignore any stored login token)
-  -h, --help   help for get
-      --json   print the raw API JSON response (for scripting)
+      --anon[=true|false]   force an anonymous request (ignore any stored login token)
+  -h, --help[=true|false]   help for get
+      --json[=true|false]   print the raw API JSON response (for scripting)
 
 Global Flags:
-      --color             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
-      --no-color          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
-      --no-update-check   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
+      --color[=true|false]             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
+      --no-color[=true|false]          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
+      --no-update-check[=true|false]   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
 ===CMD complete models get===
 :0
 ===CMD models search===
@@ -3798,13 +3800,13 @@ Examples:
   civitai models search --username some-creator --cursor '<cursor>'
 
 Flags:
-      --anon                 force an anonymous request (ignore any stored login token)
+      --anon[=true|false]    force an anonymous request (ignore any stored login token)
       --base-model strings   filter by base model; repeatable (e.g. --base-model Pony --base-model "Illustrious"). Distinguishes video checkpoints ("Wan Video 2.2 T2V-A14B") that all share --type Checkpoint
       --cursor string        pagination cursor from a previous response
-  -h, --help                 help for search
-      --json                 print the raw API JSON response (for scripting)
+  -h, --help[=true|false]    help for search
+      --json[=true|false]    print the raw API JSON response (for scripting)
       --limit int            results per page (1-100)
-      --nsfw                 include NSFW results
+      --nsfw[=true|false]    include NSFW results
       --page int             page number (shallow paging; prefer --cursor for deep paging)
       --period string        time period (AllTime, Year, Month, Week, Day)
       --query string         text search query
@@ -3814,9 +3816,9 @@ Flags:
       --username string      filter by creator username
 
 Global Flags:
-      --color             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
-      --no-color          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
-      --no-update-check   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
+      --color[=true|false]             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
+      --no-color[=true|false]          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
+      --no-update-check[=true|false]   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
 ===CMD complete models search===
 :0
 ===CMD tags===
@@ -3855,12 +3857,12 @@ Available Commands:
   search      Search tags (GET /api/v1/tags)
 
 Flags:
-  -h, --help   help for tags
+  -h, --help[=true|false]   help for tags
 
 Global Flags:
-      --color             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
-      --no-color          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
-      --no-update-check   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
+      --color[=true|false]             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
+      --no-color[=true|false]          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
+      --no-update-check[=true|false]   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
 
 Use "civitai tags [command] --help" for more information about a command.
 ===CMD complete tags===
@@ -3869,12 +3871,16 @@ search	Search tags (GET /api/v1/tags)
 ===CMD tags search===
 Search model tags via GET /api/v1/tags.
 
---query matches the tag name; omit it to page the whole tag list.
+--query matches the start of the tag name; omit it to page the whole tag list.
 --limit takes 1–200; omit it for the server's default page size.
 
-Paging is --page only. This endpoint answers with the classic page envelope
-(total items, current page, total pages) and no cursor, so there is no --cursor
-here. The footer prints the next --page while the response says there is one.
+Paging is --page only; there is no --cursor here. --page reaches the first
+10,000 results: past that the API answers 400 and names the last page you can
+request. To read the full list, call the API directly: start with
+GET /api/v1/tags?cursor=0 and follow metadata.nextPage.
+
+The API reports no real totals for tags, so the footer cannot tell you there is
+a next page: raise --page until a page holds fewer rows than --limit.
 
 Each row is a tag NAME and a LINK. The name is what
 `civitai models search --tag <name>` takes — that is the follow-up this
@@ -3892,17 +3898,17 @@ Examples:
   civitai tags search --limit 50 --page 2
 
 Flags:
-      --anon           force an anonymous request (ignore any stored login token)
-  -h, --help           help for search
-      --json           print the raw API JSON response (for scripting)
-      --limit int      results per page (1-200)
-      --page int       page number
-      --query string   text search query
+      --anon[=true|false]   force an anonymous request (ignore any stored login token)
+  -h, --help[=true|false]   help for search
+      --json[=true|false]   print the raw API JSON response (for scripting)
+      --limit int           results per page (1-200)
+      --page int            page number
+      --query string        text search query
 
 Global Flags:
-      --color             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
-      --no-color          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
-      --no-update-check   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
+      --color[=true|false]             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
+      --no-color[=true|false]          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
+      --no-update-check[=true|false]   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
 ===CMD complete tags search===
 :0
 ===CMD upgrade===
@@ -3928,13 +3934,13 @@ Examples:
   civitai upgrade --force
 
 Flags:
-      --force   reinstall even if already up to date, and self-replace a Homebrew install
-  -h, --help    help for upgrade
+      --force[=true|false]   reinstall even if already up to date, and self-replace a Homebrew install
+  -h, --help[=true|false]    help for upgrade
 
 Global Flags:
-      --color             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
-      --no-color          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
-      --no-update-check   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
+      --color[=true|false]             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
+      --no-color[=true|false]          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
+      --no-update-check[=true|false]   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
 ===CMD complete upgrade===
 :0
 ===CMD users===
@@ -3976,12 +3982,12 @@ Available Commands:
   get         Look up a user by username or id (public search: GET /api/v1/users)
 
 Flags:
-  -h, --help   help for users
+  -h, --help[=true|false]   help for users
 
 Global Flags:
-      --color             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
-      --no-color          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
-      --no-update-check   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
+      --color[=true|false]             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
+      --no-color[=true|false]          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
+      --no-update-check[=true|false]   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
 
 Use "civitai users [command] --help" for more information about a command.
 ===CMD complete users===
@@ -4017,14 +4023,14 @@ Examples:
   civitai users get 5 --json
 
 Flags:
-      --anon   force an anonymous request (ignore any stored login token)
-  -h, --help   help for get
-      --json   print the raw API JSON response (for scripting)
+      --anon[=true|false]   force an anonymous request (ignore any stored login token)
+  -h, --help[=true|false]   help for get
+      --json[=true|false]   print the raw API JSON response (for scripting)
 
 Global Flags:
-      --color             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
-      --no-color          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
-      --no-update-check   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
+      --color[=true|false]             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
+      --no-color[=true|false]          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
+      --no-update-check[=true|false]   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
 ===CMD complete users get===
 :0
 ===CMD version===
@@ -4047,12 +4053,12 @@ Examples:
   civitai version --no-update-check
 
 Flags:
-  -h, --help   help for version
+  -h, --help[=true|false]   help for version
 
 Global Flags:
-      --color             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
-      --no-color          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
-      --no-update-check   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
+      --color[=true|false]             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
+      --no-color[=true|false]          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
+      --no-update-check[=true|false]   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
 ===CMD complete version===
 :0
 ===CMD whoami===
@@ -4084,14 +4090,14 @@ Examples:
   civitai whoami --json     # a stable, curated identity object (scriptable)
 
 Flags:
-  -h, --help     help for whoami
-      --json     emit a stable, curated identity object (scriptable)
-      --scopes   also print the full decoded scope list
+  -h, --help[=true|false]     help for whoami
+      --json[=true|false]     emit a stable, curated identity object (scriptable)
+      --scopes[=true|false]   also print the full decoded scope list
 
 Global Flags:
-      --color             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
-      --no-color          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
-      --no-update-check   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
+      --color[=true|false]             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
+      --no-color[=true|false]          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
+      --no-update-check[=true|false]   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
 ===CMD complete whoami===
 :0
 ===CMD workflows===
@@ -4121,12 +4127,12 @@ Available Commands:
   list        List the generation workflows you have submitted
 
 Flags:
-  -h, --help   help for workflows
+  -h, --help[=true|false]   help for workflows
 
 Global Flags:
-      --color             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
-      --no-color          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
-      --no-update-check   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
+      --color[=true|false]             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
+      --no-color[=true|false]          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
+      --no-update-check[=true|false]   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
 
 Use "civitai workflows [command] --help" for more information about a command.
 ===CMD complete workflows===
@@ -4183,14 +4189,14 @@ Examples:
   civitai workflows cancel 01JABCXYZ --json --yes
 
 Flags:
-  -h, --help   help for cancel
-      --json   emit the raw server reply on stdout (scriptable)
-  -y, --yes    skip the confirmation prompt and cancel (for scripts/CI)
+  -h, --help[=true|false]   help for cancel
+      --json[=true|false]   emit the raw server reply on stdout (scriptable)
+  -y, --yes[=true|false]    skip the confirmation prompt and cancel (for scripts/CI)
 
 Global Flags:
-      --color             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
-      --no-color          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
-      --no-update-check   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
+      --color[=true|false]             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
+      --no-color[=true|false]          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
+      --no-update-check[=true|false]   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
 ===CMD complete workflows cancel===
 :0
 ===CMD workflows get===
@@ -4219,13 +4225,13 @@ Examples:
   civitai workflows get 01JABCXYZ --json
 
 Flags:
-  -h, --help   help for get
-      --json   emit the raw server payload on stdout (scriptable)
+  -h, --help[=true|false]   help for get
+      --json[=true|false]   emit the raw server payload on stdout (scriptable)
 
 Global Flags:
-      --color             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
-      --no-color          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
-      --no-update-check   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
+      --color[=true|false]             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
+      --no-color[=true|false]          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
+      --no-update-check[=true|false]   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
 ===CMD complete workflows get===
 :0
 ===CMD workflows list===
@@ -4263,15 +4269,15 @@ Examples:
   civitai workflows list --json
 
 Flags:
-      --cursor string     opaque cursor from a previous page's next-cursor line
-  -h, --help              help for list
-      --json              emit the raw server payload on stdout (scriptable)
-      --limit int         how many workflows to fetch in this page (server default when unset)
-      --tag stringArray   only list workflows carrying this orchestrator tag. Repeatable
+      --cursor string       opaque cursor from a previous page's next-cursor line
+  -h, --help[=true|false]   help for list
+      --json[=true|false]   emit the raw server payload on stdout (scriptable)
+      --limit int           how many workflows to fetch in this page (server default when unset)
+      --tag stringArray     only list workflows carrying this orchestrator tag. Repeatable
 
 Global Flags:
-      --color             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
-      --no-color          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
-      --no-update-check   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
+      --color[=true|false]             force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE)
+      --no-color[=true|false]          disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR)
+      --no-update-check[=true|false]   skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK)
 ===CMD complete workflows list===
 :0
