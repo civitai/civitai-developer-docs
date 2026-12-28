@@ -604,7 +604,10 @@ export function parseFlags(help) {
     if (isFlagStart(raw)) {
       // First line: "<flags+type><2+ spaces><description>".
       const m = raw.replace(/\s+$/, '').match(/^\s+(.+?)\s{2,}(.*)$/);
-      const flags = (m ? m[1] : raw.trim()).trim();
+      // pflag 1.1 prints every boolean as `--flag[=true|false]`. The reference
+      // documents the flag as it is typed, so drop exactly that suffix; other
+      // optional values (`--token string[="(no value)"]`) are informative.
+      const flags = (m ? m[1] : raw.trim()).trim().replace(/\[=true\|false\]$/, '');
       cur = { flags, description: m ? m[2].trim() : '' };
       entries.push(cur);
     } else if (cur) {

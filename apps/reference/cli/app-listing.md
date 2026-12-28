@@ -102,9 +102,9 @@ Run `civitai app listing status` to see what the publish floor still needs.
 |---|---|---|
 | `--changelog string` | changelog for the moderator review (used only when the listing is already live) | — |
 | `--dir string` | app directory holding block.manifest.json (when --slug is not given) | `.` |
-| `--red[=true\|false]` | set the civitai.red-only icon override instead of the listing's own icon | — |
+| `--red` | set the civitai.red-only icon override instead of the listing's own icon | — |
 | `--slug string` | app slug (defaults to block.manifest.json's blockId) | — |
-| `-y, --yes[=true\|false]` | skip the live-listing revision confirmation | — |
+| `-y, --yes` | skip the live-listing revision confirmation | — |
 
 **`civitai app listing set-cover <file>`**
 
@@ -147,9 +147,9 @@ Run `civitai app listing status` to see what the publish floor still needs.
 |---|---|---|
 | `--changelog string` | changelog for the moderator review (used only when the listing is already live) | — |
 | `--dir string` | app directory holding block.manifest.json (when --slug is not given) | `.` |
-| `--red[=true\|false]` | set the civitai.red-only cover override instead of the listing's own cover | — |
+| `--red` | set the civitai.red-only cover override instead of the listing's own cover | — |
 | `--slug string` | app slug (defaults to block.manifest.json's blockId) | — |
-| `-y, --yes[=true\|false]` | skip the live-listing revision confirmation | — |
+| `-y, --yes` | skip the live-listing revision confirmation | — |
 
 **`civitai app listing add-screenshot <file>`**
 
@@ -196,7 +196,7 @@ stages WITHOUT submitting, and exits 0. On a DRAFT listing it attaches directly.
 | `--changelog string` | changelog for the moderator review (used only when the listing is already live) | — |
 | `--dir string` | app directory holding block.manifest.json (when --slug is not given) | `.` |
 | `--slug string` | app slug (defaults to block.manifest.json's blockId) | — |
-| `-y, --yes[=true\|false]` | skip the live-listing revision confirmation | — |
+| `-y, --yes` | skip the live-listing revision confirmation | — |
 
 **`civitai app listing rm-screenshot <screenshotId>`**
 
@@ -294,7 +294,7 @@ Older servers ignore that and open the shadow revision on a successful call
 | Flag | Description | Default |
 |---|---|---|
 | `--dir string` | app directory holding block.manifest.json (when --slug is not given) | `.` |
-| `--json[=true\|false]` | emit the listing as JSON (scriptable) — includes the parent and shadow listing ids (see the note in --help) | — |
+| `--json` | emit the listing as JSON (scriptable) — includes the parent and shadow listing ids (see the note in --help) | — |
 | `--slug string` | app slug (defaults to block.manifest.json's blockId) | — |
 
 **`civitai app listing clear-red <icon|cover>`**
@@ -359,9 +359,9 @@ states that are refused outright.
 
 | Flag | Description | Default |
 |---|---|---|
-| `--clear[=true\|false]` | remove the source-repository link (sends an explicit null) instead of setting one | — |
+| `--clear` | remove the source-repository link (sends an explicit null) instead of setting one | — |
 | `--dir string` | app directory holding block.manifest.json (when --slug is not given) | `.` |
-| `--json[=true\|false]` | emit the result as JSON (scriptable) — what was sent, and the server's own branch | — |
+| `--json` | emit the result as JSON (scriptable) — what was sent, and the server's own branch | — |
 | `--slug string` | app slug (defaults to block.manifest.json's blockId) | — |
 
 **`civitai app listing set-text`**
@@ -411,10 +411,10 @@ these edits (roughly 30 an hour).
 | `--clear strings` | clear a field to null instead of setting it: tagline, description, category (comma-separated) | — |
 | `--description string` | set the long description (max 2000 characters) | — |
 | `--dir string` | app directory holding block.manifest.json (when --slug is not given) | `.` |
-| `--json[=true\|false]` | emit the result as JSON (scriptable) — what was sent, and the server's own branch | — |
+| `--json` | emit the result as JSON (scriptable) — what was sent, and the server's own branch | — |
 | `--slug string` | app slug (defaults to block.manifest.json's blockId) | — |
 | `--tagline string` | set the short tagline (max 140 characters) | — |
-| `-y, --yes[=true\|false]` | permit a blank value for --tagline/--description/--category; blanks are refused without it (the check is on the VALUE you passed, not on the field's current contents) | — |
+| `-y, --yes` | permit a blank value for --tagline/--description/--category; blanks are refused without it (the check is on the VALUE you passed, not on the field's current contents) | — |
 
 **`civitai app listing submit-revision`**
 

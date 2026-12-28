@@ -308,33 +308,33 @@ path that resolves model ids before anything is submitted.
 
 | Flag | Description | Default |
 |---|---|---|
-| `--allow-not-ready[=true\|false]` | submit even when the estimate reports ready: false (the default refuses). The site's own generator does the same: it shows a 'Potentially slow generation' notice and lets you generate. ready: false means the server cannot start the job right away, and it can also mean the job will never run; like any submit, it is charged when the server accepts it | — |
+| `--allow-not-ready` | submit even when the estimate reports ready: false (the default refuses). The site's own generator does the same: it shows a 'Potentially slow generation' notice and lets you generate. ready: false means the server cannot start the job right away, and it can also mean the job will never run; like any submit, it is charged when the server accepts it | — |
 | `--aspect-ratio string` | aspect ratio bucket, e.g. 1:1 (width/height derive from it) | — |
 | `--buzz-type string` | which Buzz account pays: blue, yellow or green — the same choice as the site generator's 'Pay with' menu. Unset, the server picks (blue first, then the site's own Buzz). A type the site does not offer is NOT refused by the server: it falls back to that default. Applied at submit only; --dry-run's estimate does not take it | — |
 | `--checkpoint int` | checkpoint model-VERSION id (not a model id) — resolved before submitting | — |
-| `--dry-run[=true\|false]` | print the cost estimate and exit without submitting (spends nothing) | — |
+| `--dry-run` | print the cost estimate and exit without submitting (spends nothing) | — |
 | `--duration int` | image-to-video and music only: the clip or song length in seconds. Unset, the ecosystem's default applies. Checked locally against what the chosen video ecosystem accepts, because the server would snap or drop an unaccepted value and still charge | — |
 | `--ecosystem string` | model family to generate with, e.g. Qwen or Flux1Kontext. Sent to the server verbatim; required with --image because the server only promotes a job to image-to-image when the ecosystem is stated. A VIDEO ecosystem (GeminiOmni, HappyHorse, Kling, MiniMaxH3, Seedance, Veo3, Vidu) makes the run image-to-video, and Ace makes it music; those two ARE checked locally | — |
 | `--external-id string` | re-attach to an earlier submit by reusing its idempotency key (the orchestrator dedupes on it and returns the PRE-EXISTING workflow rather than charging again). Use the key recorded before the lost submit | — |
-| `--fail-on-substitution[=true\|false]` | refuse to submit if the server REPORTS it substituted a different checkpoint for the one you asked for. Checked against the ESTIMATE, so nothing is spent when it refuses. Off by default: the server substitutes deliberately so that a script pinned to a retired version keeps working. NOT A GUARANTEE: a server that does not report substitutions makes this flag silently inert, so it cannot be relied on as a spend guard against an older deployment. With --input it stays live but its COVERAGE is unknown to this CLI: a raw graph is not interpreted, so a silent run means 'nothing was reported', never 'nothing was substituted' | — |
-| `--force[=true\|false]` | overwrite existing output files instead of refusing | — |
+| `--fail-on-substitution` | refuse to submit if the server REPORTS it substituted a different checkpoint for the one you asked for. Checked against the ESTIMATE, so nothing is spent when it refuses. Off by default: the server substitutes deliberately so that a script pinned to a retired version keeps working. NOT A GUARANTEE: a server that does not report substitutions makes this flag silently inert, so it cannot be relied on as a spend guard against an older deployment. With --input it stays live but its COVERAGE is unknown to this CLI: a raw graph is not interpreted, so a silent run means 'nothing was reported', never 'nothing was substituted' | — |
+| `--force` | overwrite existing output files instead of refusing | — |
 | `--image stringArray` | reference image for image-to-image: a local file (png or jpeg, uploaded) or an https URL (passed through). Repeatable. Requires --ecosystem, and only some ecosystems accept reference images at all | — |
 | `--input string` | read the generation graph from a JSON file ('-' for stdin) and send it as-is, instead of building one from flags. txt2img only. Cannot be combined with the content flags above | — |
-| `--instrumental[=true\|false]` | music only, with --music: no vocals — the song is sent with no lyrics | — |
-| `--json[=true\|false]` | emit the raw server payload on stdout (scriptable) | — |
+| `--instrumental` | music only, with --music: no vocals — the song is sent with no lyrics | — |
+| `--json` | emit the raw server payload on stdout (scriptable) | — |
 | `--lora stringArray` | LoRA model-version id, optionally :strength (e.g. 250712:0.8). Repeatable | — |
 | `--lyrics string` | music only, with --music: a text file holding the lyrics to sing | — |
 | `--max-cost int` | refuse to submit if the ESTIMATE exceeds this many Buzz. This is an estimate check, NOT a spending cap: the estimate is not binding, the server enforces no ceiling, and the realized charge can be higher — this flag cannot claw that back | — |
 | `--music string` | music only (--ecosystem Ace): describe the music — genre, instruments, mood. Selects ACE's custom mode, so no prompt argument; pair it with --instrumental or --lyrics. Without --music the prompt argument is used and the server writes the lyrics | — |
 | `--negative-prompt string` | negative prompt | — |
-| `--no-download[=true\|false]` | wait for the result and print the output URLs, but write no files | — |
-| `--no-wait[=true\|false]` | submit, print the workflow id and exit without waiting; collect the results later with 'civitai workflows get \<id>' | — |
+| `--no-download` | wait for the result and print the output URLs, but write no files | — |
+| `--no-wait` | submit, print the workflow id and exit without waiting; collect the results later with 'civitai workflows get \<id>' | — |
 | `--out-dir string` | directory to write the generated files into (created if needed); named \<workflow-id>-\<n>.\<ext> unless --out-name says otherwise | `.` |
 | `--out-name string` | template for each output's file name inside --out-dir, e.g. 'img-{n}{ext}'. Placeholders: {workflow} (the workflow id), {n} (1-based output number), {ext} (the extension, WITH its leading dot); everything else is literal. Default '{workflow}-{n}{ext}'. It names a plain file: a path separator or '..' is REFUSED, not stripped, and the template is checked before anything is submitted. A template that would name two outputs the same is refused before anything is downloaded, so include {n} for a batch | — |
-| `--print-input[=true\|false]` | print the exact generation graph that would be sent and exit without submitting. Redirect it to a file, edit it, and feed it back with --input | — |
+| `--print-input` | print the exact generation graph that would be sent and exit without submitting. Redirect it to a file, edit it, and feed it back with --input | — |
 | `--quantity int` | number of images to generate (server default when unset; no -n shorthand, it reads as "no") | — |
 | `--timeout duration` | how long to WAIT for the generation to finish (e.g. 5m, 0 waits indefinitely). This stops the CLI waiting; it does NOT stop the generation and does NOT stop the charge — the job continues server-side to completion | `30m0s` |
-| `-y, --yes[=true\|false]` | skip the confirmation and submit (required in a non-interactive shell) | — |
+| `-y, --yes` | skip the confirmation and submit (required in a non-interactive shell) | — |
 
 **`civitai workflows`**
 
@@ -412,8 +412,8 @@ must never be what stops you halting a job that is spending your Buzz.
 
 | Flag | Description | Default |
 |---|---|---|
-| `--json[=true\|false]` | emit the raw server reply on stdout (scriptable) | — |
-| `-y, --yes[=true\|false]` | skip the confirmation prompt and cancel (for scripts/CI) | — |
+| `--json` | emit the raw server reply on stdout (scriptable) | — |
+| `-y, --yes` | skip the confirmation prompt and cancel (for scripts/CI) | — |
 
 **`civitai workflows get <workflow-id>`**
 
@@ -445,7 +445,7 @@ Reading a workflow SPENDS NOTHING. It needs the same AI Services scopes that
 
 | Flag | Description | Default |
 |---|---|---|
-| `--json[=true\|false]` | emit the raw server payload on stdout (scriptable) | — |
+| `--json` | emit the raw server payload on stdout (scriptable) | — |
 
 **`civitai workflows list`**
 
@@ -487,7 +487,7 @@ Reading SPENDS NOTHING. It needs the same AI Services scopes that
 | Flag | Description | Default |
 |---|---|---|
 | `--cursor string` | opaque cursor from a previous page's next-cursor line | — |
-| `--json[=true\|false]` | emit the raw server payload on stdout (scriptable) | — |
+| `--json` | emit the raw server payload on stdout (scriptable) | — |
 | `--limit int` | how many workflows to fetch in this page (server default when unset) | — |
 | `--tag stringArray` | only list workflows carrying this orchestrator tag. Repeatable | — |
 

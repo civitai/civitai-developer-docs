@@ -1621,6 +1621,21 @@ check('GENUINE cobra annotations ARE extracted (the guard is not "never extract"
   assert(extracted >= 13, `only ${extracted} flags carry an extracted default — the extractor stopped working`);
 });
 
+check('BOOLEAN flags drop the `[=true|false]` suffix pflag 1.1 prints, and nothing else does', () => {
+  const one = (line) => parseFlags(['Flags:', line].join('\n'))[0];
+  assertEqual(one('      --color[=true|false]     force color').flags, '--color', 'long-only boolean');
+  assertEqual(one('  -y, --yes[=true|false]       skip prompts').flags, '-y, --yes', 'boolean with shorthand');
+  assertEqual(one('      --yes                    skip prompts').flags, '--yes', 'boolean from an older pflag');
+  assertEqual(one('      --f[=true|false]   x (default true)').default, 'true', 'default still extracted');
+  // Any other optional value tells the reader something, so it stays.
+  assertEqual(one('      --token string[="(no value)"]   a key').flags, '--token string[="(no value)"]', 'optional string');
+  assertEqual(parseFlags('Flags:\n  -h, --help[=true|false]   help for x').length, 0, '--help is still filtered');
+  const leaked = [...artifact.program.globalOptions, ...artifact.commands.flatMap((c) => c.options)]
+    .filter((o) => o.flags.includes('[=true|false]'))
+    .map((o) => o.flags);
+  assertEqual(leaked.length, 0, `the artifact still carries the suffix: ${JSON.stringify(leaked.slice(0, 5))}`);
+});
+
 check('SYNTHETIC control — every shape cobra emits, and every shape it does not', () => {
   // Driven through parseFlags directly so the rule is pinned independently of
   // whichever flags this particular binary happens to ship.

@@ -75,9 +75,9 @@ when you are logged in.
 
 | Flag | Description | Default |
 |---|---|---|
-| `--anon[=true\|false]` | force an anonymous request (ignore any stored login token) | — |
-| `--content[=true\|false]` | also render the article body as readable text/markdown (ignored with --json, which returns raw) | — |
-| `--json[=true\|false]` | print the raw API JSON response (for scripting) | — |
+| `--anon` | force an anonymous request (ignore any stored login token) | — |
+| `--content` | also render the article body as readable text/markdown (ignored with --json, which returns raw) | — |
+| `--json` | print the raw API JSON response (for scripting) | — |
 
 **`civitai articles search`**
 
@@ -116,11 +116,11 @@ when you are logged in.
 
 | Flag | Description | Default |
 |---|---|---|
-| `--anon[=true\|false]` | force an anonymous request (ignore any stored login token) | — |
+| `--anon` | force an anonymous request (ignore any stored login token) | — |
 | `--cursor string` | pagination cursor from a previous response | — |
-| `--json[=true\|false]` | print the raw API JSON response (for scripting) | — |
+| `--json` | print the raw API JSON response (for scripting) | — |
 | `--limit int` | results per page (1-100) | — |
-| `--nsfw[=true\|false]` | include NSFW results | — |
+| `--nsfw` | include NSFW results | — |
 | `--query string` | text search query (matches the article title) | — |
 | `--sort string` | sort order (Newest, "Recently Updated", "Most Reactions", "Most Comments", "Most Bookmarks", "Most Collected") | — |
 | `--tags string` | filter by tag ids (comma-separated, e.g. 5,12) | — |
@@ -191,8 +191,8 @@ when you are logged in.
 
 | Flag | Description | Default |
 |---|---|---|
-| `--anon[=true\|false]` | force an anonymous request (ignore any stored login token) | — |
-| `--json[=true\|false]` | print the raw API JSON response (for scripting) | — |
+| `--anon` | force an anonymous request (ignore any stored login token) | — |
+| `--json` | print the raw API JSON response (for scripting) | — |
 
 **`civitai collections search`**
 
@@ -222,11 +222,11 @@ when you are logged in.
 
 | Flag | Description | Default |
 |---|---|---|
-| `--anon[=true\|false]` | force an anonymous request (ignore any stored login token) | — |
+| `--anon` | force an anonymous request (ignore any stored login token) | — |
 | `--cursor string` | pagination cursor from a previous response (Newest sort only) | — |
-| `--json[=true\|false]` | print the raw API JSON response (for scripting) | — |
+| `--json` | print the raw API JSON response (for scripting) | — |
 | `--limit int` | results per page (1-100) | — |
-| `--nsfw[=true\|false]` | include NSFW results | — |
+| `--nsfw` | include NSFW results | — |
 | `--query string` | text search query (matches the collection name) | — |
 | `--sort string` | sort order (Newest, "Most Followers") | — |
 
@@ -294,8 +294,8 @@ when you are logged in.
 
 | Flag | Description | Default |
 |---|---|---|
-| `--anon[=true\|false]` | force an anonymous request (ignore any stored login token) | — |
-| `--json[=true\|false]` | print the raw API JSON response (for scripting) | — |
+| `--anon` | force an anonymous request (ignore any stored login token) | — |
+| `--json` | print the raw API JSON response (for scripting) | — |
 | `--limit int` | results per page (1-200) | — |
 | `--page int` | page number | — |
 | `--query string` | text search query | — |
@@ -473,20 +473,20 @@ the CLI notes this on stderr. Only download models from creators you trust.
 
 | Flag | Description | Default |
 |---|---|---|
-| `--all[=true\|false]` | download every file in the version (refuses if two files would overwrite the same path — pick one with --file \<id>) | — |
-| `--anon[=true\|false]` | force an anonymous request (ignore any stored login token); NOTE: most downloads 401 without a token — --anon is meaningful for read commands, not downloads | — |
-| `--dry-run[=true\|false]` | print the resolved download plan (files, sizes, hashes, targets) and exit without downloading anything | — |
+| `--all` | download every file in the version (refuses if two files would overwrite the same path — pick one with --file \<id>) | — |
+| `--anon` | force an anonymous request (ignore any stored login token); NOTE: most downloads 401 without a token — --anon is meaningful for read commands, not downloads | — |
+| `--dry-run` | print the resolved download plan (files, sizes, hashes, targets) and exit without downloading anything | — |
 | `--file string` | select one file by numeric file id, or by name (exact, else a unique case-insensitive substring); use the id to pick one of two same-named files | — |
 | `--for-base string` | warn if the version's base model is a confidently different family than this target (e.g. "SDXL 1.0") | — |
-| `--force[=true\|false]` | re-download even if the target file already exists | — |
+| `--force` | re-download even if the target file already exists | — |
 | `--layout string` | route each file into its type's subfolder for an app (a1111\|comfyui); mutually exclusive with --out/--out-dir | — |
 | `--model string` | resolve+download a MODEL's default version (the first the API lists: the creator's top version, not the first published) instead of a version id | — |
-| `--no-verify[=true\|false]` | skip SHA256 verification of the downloaded bytes | — |
+| `--no-verify` | skip SHA256 verification of the downloaded bytes | — |
 | `--out string` | target file path (single-file only; mutually exclusive with --all/--out-dir) | — |
 | `--out-dir string` | directory to write server-named file(s) into (created if needed) | — |
 | `--root string` | base directory for --layout routing (default "."; only applies with --layout) | — |
 | `--version string` | download this model-VERSION id explicitly (skips the ambiguous model-id safety stop the bare positional id triggers) | — |
-| `--yes[=true\|false]` | proceed past the ambiguous-id safety stop (a bare id that is BOTH a model id and a version id): download the version as typed | — |
+| `--yes` | proceed past the ambiguous-id safety stop (a bare id that is BOTH a model id and a version id): download the version as typed | — |
 
 **`civitai images`**
 
@@ -561,8 +561,8 @@ when you are logged in.
 
 | Flag | Description | Default |
 |---|---|---|
-| `--anon[=true\|false]` | force an anonymous request (ignore any stored login token) | — |
-| `--json[=true\|false]` | print the raw API JSON response (for scripting) | — |
+| `--anon` | force an anonymous request (ignore any stored login token) | — |
+| `--json` | print the raw API JSON response (for scripting) | — |
 
 **`civitai images search`**
 
@@ -609,15 +609,15 @@ when you are logged in.
 
 | Flag | Description | Default |
 |---|---|---|
-| `--anon[=true\|false]` | force an anonymous request (ignore any stored login token) | — |
+| `--anon` | force an anonymous request (ignore any stored login token) | — |
 | `--base-model strings` | filter by base model; repeatable (e.g. --base-model "Krea 2" --base-model Flux). The API OR-combines the given values | — |
 | `--cursor string` | pagination cursor from a previous response | — |
-| `--json[=true\|false]` | print the raw API JSON response (for scripting) | — |
+| `--json` | print the raw API JSON response (for scripting) | — |
 | `--limit int` | results per page (1-200) | — |
-| `--meta[=true\|false]` | include generation metadata (prompt, sampler, seed, etc.) | — |
+| `--meta` | include generation metadata (prompt, sampler, seed, etc.) | — |
 | `--model-id int` | filter by model id | — |
 | `--model-version-id int` | filter by model version id | — |
-| `--nsfw[=true\|false]` | FILTER to NSFW (mature-rated) images only — it does not add them to the default mix; --nsfw=false filters to safe-for-work only | — |
+| `--nsfw` | FILTER to NSFW (mature-rated) images only — it does not add them to the default mix; --nsfw=false filters to safe-for-work only | — |
 | `--page int` | page number (shallow paging; prefer --cursor) | — |
 | `--period string` | time period (AllTime, Year, Month, Week, Day) | — |
 | `--post-id int` | filter by post id | — |
@@ -692,8 +692,8 @@ when you are logged in.
 
 | Flag | Description | Default |
 |---|---|---|
-| `--anon[=true\|false]` | force an anonymous request (ignore any stored login token) | — |
-| `--json[=true\|false]` | print the raw API JSON response (for scripting) | — |
+| `--anon` | force an anonymous request (ignore any stored login token) | — |
+| `--json` | print the raw API JSON response (for scripting) | — |
 
 **`civitai model-versions get <id>`**
 
@@ -727,8 +727,8 @@ when you are logged in.
 
 | Flag | Description | Default |
 |---|---|---|
-| `--anon[=true\|false]` | force an anonymous request (ignore any stored login token) | — |
-| `--json[=true\|false]` | print the raw API JSON response (for scripting) | — |
+| `--anon` | force an anonymous request (ignore any stored login token) | — |
+| `--json` | print the raw API JSON response (for scripting) | — |
 
 **`civitai models`**
 
@@ -795,8 +795,8 @@ when you are logged in.
 
 | Flag | Description | Default |
 |---|---|---|
-| `--anon[=true\|false]` | force an anonymous request (ignore any stored login token) | — |
-| `--json[=true\|false]` | print the raw API JSON response (for scripting) | — |
+| `--anon` | force an anonymous request (ignore any stored login token) | — |
+| `--json` | print the raw API JSON response (for scripting) | — |
 
 **`civitai models search`**
 
@@ -837,12 +837,12 @@ when you are logged in.
 
 | Flag | Description | Default |
 |---|---|---|
-| `--anon[=true\|false]` | force an anonymous request (ignore any stored login token) | — |
+| `--anon` | force an anonymous request (ignore any stored login token) | — |
 | `--base-model strings` | filter by base model; repeatable (e.g. --base-model Pony --base-model "Illustrious"). Distinguishes video checkpoints ("Wan Video 2.2 T2V-A14B") that all share --type Checkpoint | — |
 | `--cursor string` | pagination cursor from a previous response | — |
-| `--json[=true\|false]` | print the raw API JSON response (for scripting) | — |
+| `--json` | print the raw API JSON response (for scripting) | — |
 | `--limit int` | results per page (1-100) | — |
-| `--nsfw[=true\|false]` | include NSFW results | — |
+| `--nsfw` | include NSFW results | — |
 | `--page int` | page number (shallow paging; prefer --cursor for deep paging) | — |
 | `--period string` | time period (AllTime, Year, Month, Week, Day) | — |
 | `--query string` | text search query | — |
@@ -919,8 +919,8 @@ when you are logged in.
 
 | Flag | Description | Default |
 |---|---|---|
-| `--anon[=true\|false]` | force an anonymous request (ignore any stored login token) | — |
-| `--json[=true\|false]` | print the raw API JSON response (for scripting) | — |
+| `--anon` | force an anonymous request (ignore any stored login token) | — |
+| `--json` | print the raw API JSON response (for scripting) | — |
 | `--limit int` | results per page (1-200) | — |
 | `--page int` | page number | — |
 | `--query string` | text search query | — |
@@ -996,8 +996,8 @@ when you are logged in.
 
 | Flag | Description | Default |
 |---|---|---|
-| `--anon[=true\|false]` | force an anonymous request (ignore any stored login token) | — |
-| `--json[=true\|false]` | print the raw API JSON response (for scripting) | — |
+| `--anon` | force an anonymous request (ignore any stored login token) | — |
+| `--json` | print the raw API JSON response (for scripting) | — |
 
 <!-- END GENERATED: cli/catalog -->
 </CliReference>

@@ -186,11 +186,11 @@ some other reason, which exits 1 and gets the 'error' envelope.
 | Flag | Description | Default |
 |---|---|---|
 | `--agent string` | the coding agent to configure (claude, codex, cursor, opencode, other, vscode, windsurf, zed); detected when omitted | — |
-| `--check[=true\|false]` | verify an existing setup and report each check; writes nothing, exits 1 when a check failed | — |
+| `--check` | verify an existing setup and report each check; writes nothing, exits 1 when a check failed | — |
 | `--dir string` | the project directory that receives AGENTS.md | `.` |
-| `--dry-run[=true\|false]` | print every path that would be written and why; write nothing | — |
-| `--fix-path[=true\|false]` | also add this CLI's directory to your shell startup files, so a NEW shell can run civitai; idempotent, marker-guarded, and it prints every file it writes | — |
-| `--json[=true\|false]` | emit the result as JSON (scriptable); the exit code is unchanged | — |
+| `--dry-run` | print every path that would be written and why; write nothing | — |
+| `--fix-path` | also add this CLI's directory to your shell startup files, so a NEW shell can run civitai; idempotent, marker-guarded, and it prints every file it writes | — |
+| `--json` | emit the result as JSON (scriptable); the exit code is unchanged | — |
 | `--track string` | which onboarding track: app (the only one implemented) or api | `app` |
 
 **`civitai buzz`**
@@ -215,7 +215,7 @@ in that case this prints both ways to fix it.
 
 | Flag | Description | Default |
 |---|---|---|
-| `--json[=true\|false]` | emit raw JSON (scriptable) | — |
+| `--json` | emit raw JSON (scriptable) | — |
 
 **`civitai feedback`**
 
@@ -305,10 +305,10 @@ scope, which a default login grants.
 | `--about string` | which part of the platform this is about (required): cli, sdk, docs, review, sandbox, scopes, mcp, other | — |
 | `--app string` | the app slug this concerns; sent only when given | — |
 | `--doc string` | the docs page this is about; must start with https://developer.civitai.com/ | — |
-| `--dry-run[=true\|false]` | print the exact request that would be sent, and send nothing | — |
+| `--dry-run` | print the exact request that would be sent, and send nothing | — |
 | `--error string` | attach an error excerpt read from stdin; the only accepted value is - (for a file use --error-file) | — |
 | `--error-file string` | attach an error excerpt read from this file (redacted, then cut to 500 characters) | — |
-| `--json[=true\|false]` | emit a versioned JSON envelope (scriptable) | — |
+| `--json` | emit a versioned JSON envelope (scriptable) | — |
 | `--kind string` | what sort of friction: bug, confusing, missing, request | `bug` |
 | `--ref string` | a short site key naming where it happened, e.g. submit.server-refused (a-z, 0-9, '.', '_', '-') | — |
 
@@ -344,7 +344,7 @@ named is not found, the command exits 4.
 
 | Flag | Description | Default |
 |---|---|---|
-| `--json[=true\|false]` | emit a versioned JSON envelope (scriptable) | — |
+| `--json` | emit a versioned JSON envelope (scriptable) | — |
 
 **`civitai login`**
 
@@ -399,7 +399,7 @@ account with `civitai whoami`.)
 
 | Flag | Description | Default |
 |---|---|---|
-| `--no-browser[=true\|false]` | do not attempt to open a browser for device login | — |
+| `--no-browser` | do not attempt to open a browser for device login | — |
 | `--scopes strings` | extra scope sets to request on a browser device login, additive on top of the default (valid: generate). --scopes generate grants generation AND Buzz-SPEND authority; omit it and this login cannot spend your Buzz. Not valid with --token | — |
 | `--token string[="(no value)"]` | store a personal API key instead of the browser device login (pass with no value to print where to create one) | — |
 
@@ -430,7 +430,7 @@ and exits without downloading anything, so Homebrew keeps owning the file.
 
 | Flag | Description | Default |
 |---|---|---|
-| `--force[=true\|false]` | reinstall even if already up to date, and self-replace a Homebrew install | — |
+| `--force` | reinstall even if already up to date, and self-replace a Homebrew install | — |
 
 **`civitai version`**
 
@@ -487,8 +487,8 @@ Reads the token from config or CIVITAI_TOKEN.
 
 | Flag | Description | Default |
 |---|---|---|
-| `--json[=true\|false]` | emit a stable, curated identity object (scriptable) | — |
-| `--scopes[=true\|false]` | also print the full decoded scope list | — |
+| `--json` | emit a stable, curated identity object (scriptable) | — |
+| `--scopes` | also print the full decoded scope list | — |
 
 <!-- END GENERATED: cli/account-and-setup -->
 </CliReference>

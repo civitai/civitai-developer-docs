@@ -222,10 +222,10 @@ Accepted by every `civitai` command, in addition to the flags listed with it.
 
 | Flag | Description | Default |
 |---|---|---|
-| `--color[=true\|false]` | force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE) | — |
-| `--no-color[=true\|false]` | disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR) | — |
-| `--no-update-check[=true\|false]` | skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK) | — |
-| `-v, --version[=true\|false]` | version for civitai | — |
+| `--color` | force colored output even when stdout is not a TTY (also via CLICOLOR_FORCE) | — |
+| `--no-color` | disable colored/styled output (also via NO_COLOR or CIVITAI_NO_COLOR) | — |
+| `--no-update-check` | skip the background check for a newer release (also via CIVITAI_NO_UPDATE_CHECK) | — |
+| `-v, --version` | version for civitai | — |
 
 <!-- END GENERATED: cli-index -->
 </ReferenceIndex>
