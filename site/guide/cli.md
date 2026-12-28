@@ -103,6 +103,8 @@ repeated per command; the per-command flag lists live in the
 
 Search commands paginate with `--limit` and either `--page` (shallow) or
 `--cursor` (deep paging — copy `metadata.nextCursor` from a previous response).
+`creators search` and `tags search` take `--page` only; to read either list in
+full, call the API with `cursor`.
 See [Pagination](./pagination).
 
 ## Read commands
