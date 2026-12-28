@@ -132,7 +132,7 @@ documented here; run `civitai completion --help` for it.
 <ReferenceIndex kind="cli">
 <!-- BEGIN GENERATED: cli-index — markdown fallback for the .md/LLM channel. Do not edit by hand; run `npm run gen:appblocks:md`. -->
 
-65 commands across 5 pages. Each link goes to the page that documents the command; fetch that page's `.md` for the full entry.
+67 commands across 5 pages. Each link goes to the page that documents the command; fetch that page's `.md` for the full entry.
 
 **[civitai app — authoring commands](./cli/app)** — Scaffold, validate, submit and operate an App: every `civitai app` command except the listing group.
 
@@ -154,12 +154,14 @@ documented here; run `civitai completion --help` for it.
 - [`civitai app feedback`](./cli/app#cli-app-feedback) — Your app's inbox: read what YOUR APP'S USERS wrote (to report a platform problem: civitai feedback)
 - [`civitai app feedback flag`](./cli/app#cli-app-feedback-flag) — Flag a feedback row as abusive, for moderator review
 - [`civitai app feedback set-status`](./cli/app#cli-app-feedback-set-status) — Mark a feedback row acknowledged, resolved or wont_fix
+- [`civitai app platform-updates`](./cli/app#cli-app-platform-updates) — Apply pending platform updates from Civitai staff to your app
+- [`civitai app search`](./cli/app#cli-app-search) — Search published Apps by name, slug, tagline or creator
 
 **[civitai app listing — store listing commands](./cli/app-listing)** — Edit an App's store listing: icon, cover, screenshots, text, source repo and revisions.
 
 - [`civitai app listing`](./cli/app-listing#cli-app-listing) — Manage your App store-listing media (icon, cover, screenshots)
 - [`civitai app listing set-icon`](./cli/app-listing#cli-app-listing-set-icon) — Set the listing icon (png, jpeg or webp, at most 2.0 MiB)
-- [`civitai app listing set-cover`](./cli/app-listing#cli-app-listing-set-cover) — Set the listing cover (png, jpeg or webp, at most 4.0 MiB)
+- [`civitai app listing set-cover`](./cli/app-listing#cli-app-listing-set-cover) — Set the listing cover (png, jpeg or webp, at most 4.0 MiB; or a short mp4 or webm video, at most 8.0 MiB)
 - [`civitai app listing add-screenshot`](./cli/app-listing#cli-app-listing-add-screenshot) — Add a screenshot (up to 8) with an optional caption
 - [`civitai app listing rm-screenshot`](./cli/app-listing#cli-app-listing-rm-screenshot) — Remove a screenshot by its id (see `app listing status`)
 - [`civitai app listing reorder`](./cli/app-listing#cli-app-listing-reorder) — Reorder screenshots (pass ALL current screenshot ids in the new order)

@@ -10,7 +10,7 @@ outline: [2, 4]
 
 Browse and search the public catalog, and download model files.
 
-This page documents 22 of the 65 commands in the [CLI reference](../cli), which indexes every command by name. Generated from the `civitai` binary's own help output.
+This page documents 22 of the 67 commands in the [CLI reference](../cli), which indexes every command by name. Generated from the `civitai` binary's own help output.
 
 Other pages: [civitai app — authoring commands](./app) · [civitai app listing — store listing commands](./app-listing) · [Generation commands](./generation) · [Account, setup and utility commands](./account-and-setup)
 
@@ -269,12 +269,15 @@ Search creators (GET /api/v1/creators)
 ```text
 Search creators via GET /api/v1/creators.
 
---query matches the username; omit it to page the whole creator list.
+--query matches any part of the username; omit it to page the whole list.
 --limit takes 1–200; omit it for the server's default page size.
 
-Paging is --page only. This endpoint answers with the classic page envelope
-(total items, current page, total pages) and no cursor, so there is no --cursor
-here. The footer prints the next --page while the response says there is one.
+Paging is --page only; there is no --cursor here. --page reaches the first
+10,000 results: past that the API answers 400 and names the last page you can
+request. To read the full list, call the API directly: start with
+GET /api/v1/creators?cursor=0 and follow metadata.nextPage.
+
+The footer prints the next --page while the response says there is one.
 
 Each row is USERNAME, MODELS (that creator's published model count) and LINK
 (the equivalent models query on the website). To list the models themselves,
@@ -334,10 +337,11 @@ Use --dry-run to print the resolved plan (files, file ids, sizes, SHA256,
 target paths, and whether a token will be sent) without transferring anything.
 It creates no file at all — not even a ".part". Whether a file actually needs a
 token is decided by the server, so the plan does not claim it. A dry run whose
-target cannot be resolved, or whose output directory the real run could not
-create (a path component is a regular file or a dangling symlink, or the
-nearest existing directory is not writable), fails with the real run's exit
-code and an error naming the directory. Not checked: whether an output
+target cannot be resolved, whose target is an existing directory (not a
+symlink to one), or whose output directory the real run could not create (a
+path component is a regular file or a dangling symlink, or the nearest existing
+directory is not writable), fails with the real run's exit code and an error
+naming the target or directory. Not checked: whether an output
 directory that ALREADY exists is writable — the real run fails that after
 the transfer starts.
 A target the real run would skip as already present is planned as "would skip"
@@ -888,12 +892,16 @@ Search tags (GET /api/v1/tags)
 ```text
 Search model tags via GET /api/v1/tags.
 
---query matches the tag name; omit it to page the whole tag list.
+--query matches the start of the tag name; omit it to page the whole tag list.
 --limit takes 1–200; omit it for the server's default page size.
 
-Paging is --page only. This endpoint answers with the classic page envelope
-(total items, current page, total pages) and no cursor, so there is no --cursor
-here. The footer prints the next --page while the response says there is one.
+Paging is --page only; there is no --cursor here. --page reaches the first
+10,000 results: past that the API answers 400 and names the last page you can
+request. To read the full list, call the API directly: start with
+GET /api/v1/tags?cursor=0 and follow metadata.nextPage.
+
+The API reports no real totals for tags, so the footer cannot tell you there is
+a next page: raise --page until a page holds fewer rows than --limit.
 
 Each row is a tag NAME and a LINK. The name is what
 `civitai models search --tag <name>` takes — that is the follow-up this

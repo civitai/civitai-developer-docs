@@ -10,7 +10,7 @@ outline: [2, 4]
 
 Run generations and manage workflows. These spend Buzz.
 
-This page documents 5 of the 65 commands in the [CLI reference](../cli), which indexes every command by name. Generated from the `civitai` binary's own help output.
+This page documents 5 of the 67 commands in the [CLI reference](../cli), which indexes every command by name. Generated from the `civitai` binary's own help output.
 
 Other pages: [civitai app — authoring commands](./app) · [civitai app listing — store listing commands](./app-listing) · [Catalog and download commands](./catalog) · [Account, setup and utility commands](./account-and-setup)
 
@@ -100,8 +100,14 @@ checkpoint, name the --ecosystem it belongs to as well.
 server's `ready` flag, which reports only that the resources this job needs are
 currently available — nothing about moderation, and nothing about whether the
 job will actually produce an image. A run that reports resources ready can still
-be charged and return nothing. Treat `ready: false` as "do not submit"; do not
-read `ready: true` as a green light.
+be charged and return nothing; do not read `ready: true` as a green light. By
+default this CLI refuses a `ready: false` job. --allow-not-ready submits it
+anyway, as the site's own generator does (it shows a "Potentially slow
+generation" notice and lets you generate); the job may start late or never
+produce an output, and like any submit it is charged when the server accepts
+it. Image edits
+on the OpenAI ecosystem (--image) were measured reporting `ready: false` on
+every estimate while the same job ran from the site.
 
 WAITING AND DOWNLOADING: by default the command waits for the job to finish and
 writes every deliverable output into --out-dir as <workflow-id>-<n>.<ext>.
@@ -148,6 +154,47 @@ identically with and without images. Name an ecosystem you know supports editing
 run from 1 to 7 and are not knowable from here; over the limit the extras are
 dropped with no error and the truncated job is billed. The CLI refuses more than
 7 (no ecosystem accepts more) and warns for anything above 1.
+
+IMAGE-TO-VIDEO: name a video --ecosystem and exactly one --image, and the run
+becomes an image-to-video job — the image is the clip's first frame, and the
+clip is saved like any other output (an .mp4, named by --out-name). Each
+ecosystem runs its DEFAULT model, and what that model accepts is CHECKED LOCALLY,
+because the server does not refuse what it cannot use: it deletes an option the
+ecosystem does not take, snaps an out-of-range length to the nearest bound, and
+swaps an unoffered ratio for its default — and charges for the result.
+  GeminiOmni  --duration 3 to 15 s; image must be 16:9|9:16
+  HappyHorse  --duration 3 to 15 s; image sent as given
+  Kling       --duration one of 5, 10 s; image sent as given; --negative-prompt
+  MiniMaxH3   --duration 4 to 15 s; image must be 16:9|4:3|1:1|3:4|9:16
+  Seedance    --duration 4 to 15 s; --aspect-ratio 21:9|16:9|4:3|1:1|3:4|9:16 REQUIRED, matching the image
+  Veo3        --duration one of 4, 6, 8 s; image must be 16:9|9:16; --negative-prompt
+  Vidu        no --duration (the model picks the length); image sent as given
+THE CLIP'S SHAPE IS DECIDED PER ECOSYSTEM, by one of three rules. "Image must be
+R" means the server snaps the first frame to the
+nearest ratio it supports and sends THAT, so a still that is not already R is
+refused (crop it first — a 4:5 still on Veo3 went out as 1:1 and failed);
+"--aspect-ratio … REQUIRED" means the image is never consulted and the server
+would otherwise send its default; "image sent as given" means no ratio is sent
+and the provider decides. For a vertical clip, crop the still to 9:16.
+Measured once: Seedance refused a still of a photoreal person (2026-12-04).
+--checkpoint, --lora and --quantity are refused on a video run, and so is
+--negative-prompt where the list above does not name it.
+Pricing, confirmation, --max-cost and --yes work exactly as for images. Other
+video ecosystems (Wan, LTXV, Flux3Video, HyV1) are refused rather than sent.
+--print-input prints the video graph, but --input refuses it (txt2img only).
+
+MUSIC: --ecosystem Ace generates a song with ACE Audio (workflow txt2music),
+saved as audio (an .mp3 unless the server's file names another extension).
+Two modes, as on the site. With a prompt argument the server's simple mode
+writes the lyrics, tempo and key from it with a chat model and sings them. With
+--music "<description>" instead (no prompt argument) it uses custom mode, and
+you choose the words: --lyrics <file> to sing them, or --instrumental for none.
+--duration sets the length in seconds (the server takes 1-190, default 60, and
+refuses anything else at the estimate). --image, --checkpoint, --lora,
+--quantity, --negative-prompt and --aspect-ratio are refused on a music run, and
+so are the other music engines (MiniMaxMusic3, YuE2, Sonilo, SeedAudio).
+Pricing, confirmation, --max-cost and --yes work exactly as for images.
+--print-input prints the music graph, but --input refuses it (txt2img only).
 
 RAW GRAPHS: --input <file> (or --input -) sends a generation-graph JSON document
 exactly as written, instead of building one from the flags above. It is how you
@@ -206,6 +253,22 @@ path that resolves model ids before anything is submitted.
   civitai generate "combine these" --ecosystem Seedream \
     --image https://example.com/a.jpg --image ./b.png --yes
 
+  # Image-to-video: a 5-second clip whose first frame is ./still.png
+  civitai generate "she raises the phone and smiles" --ecosystem Kling \
+    --image ./still.png --duration 5 --dry-run
+
+  # …submitted unattended, saved as ./clips/clip-1.mp4, the workflow on stdout
+  civitai generate "she raises the phone and smiles" --ecosystem Kling \
+    --image ./still.png --duration 5 --out-dir ./clips --out-name 'clip-{n}{ext}' --yes --json
+
+  # Music: a 40-second instrumental, priced first
+  civitai generate --ecosystem Ace --music "light jazz, brushed drums, upright bass" \
+    --instrumental --duration 40 --dry-run
+
+  # …with your own lyrics, saved as ./songs/track-1.mp3
+  civitai generate --ecosystem Ace --music "synth pop, female vocals" --lyrics ./lyrics.txt \
+    --out-dir ./songs --out-name 'track-{n}{ext}' --yes
+
   # Your own checkpoint (a VERSION id) plus a LoRA at 0.8 strength. A checkpoint
   # does NOT bring its settings with it — steps, cfg scale and sampler follow the
   # ecosystem — so name the ecosystem that checkpoint belongs to. Which one that
@@ -245,19 +308,24 @@ path that resolves model ids before anything is submitted.
 
 | Flag | Description | Default |
 |---|---|---|
+| `--allow-not-ready` | submit even when the estimate reports ready: false (the default refuses). The site's own generator does the same: it shows a 'Potentially slow generation' notice and lets you generate. ready: false means the server cannot start the job right away, and it can also mean the job will never run; like any submit, it is charged when the server accepts it | — |
 | `--aspect-ratio string` | aspect ratio bucket, e.g. 1:1 (width/height derive from it) | — |
 | `--buzz-type string` | which Buzz account pays: blue, yellow or green — the same choice as the site generator's 'Pay with' menu. Unset, the server picks (blue first, then the site's own Buzz). A type the site does not offer is NOT refused by the server: it falls back to that default. Applied at submit only; --dry-run's estimate does not take it | — |
 | `--checkpoint int` | checkpoint model-VERSION id (not a model id) — resolved before submitting | — |
 | `--dry-run` | print the cost estimate and exit without submitting (spends nothing) | — |
-| `--ecosystem string` | model family to generate with, e.g. Qwen or Flux1Kontext. Sent to the server verbatim and NOT checked locally; required with --image because the server only promotes a job to image-to-image when the ecosystem is stated | — |
+| `--duration int` | image-to-video and music only: the clip or song length in seconds. Unset, the ecosystem's default applies. Checked locally against what the chosen video ecosystem accepts, because the server would snap or drop an unaccepted value and still charge | — |
+| `--ecosystem string` | model family to generate with, e.g. Qwen or Flux1Kontext. Sent to the server verbatim; required with --image because the server only promotes a job to image-to-image when the ecosystem is stated. A VIDEO ecosystem (GeminiOmni, HappyHorse, Kling, MiniMaxH3, Seedance, Veo3, Vidu) makes the run image-to-video, and Ace makes it music; those two ARE checked locally | — |
 | `--external-id string` | re-attach to an earlier submit by reusing its idempotency key (the orchestrator dedupes on it and returns the PRE-EXISTING workflow rather than charging again). Use the key recorded before the lost submit | — |
 | `--fail-on-substitution` | refuse to submit if the server REPORTS it substituted a different checkpoint for the one you asked for. Checked against the ESTIMATE, so nothing is spent when it refuses. Off by default: the server substitutes deliberately so that a script pinned to a retired version keeps working. NOT A GUARANTEE: a server that does not report substitutions makes this flag silently inert, so it cannot be relied on as a spend guard against an older deployment. With --input it stays live but its COVERAGE is unknown to this CLI: a raw graph is not interpreted, so a silent run means 'nothing was reported', never 'nothing was substituted' | — |
 | `--force` | overwrite existing output files instead of refusing | — |
 | `--image stringArray` | reference image for image-to-image: a local file (png or jpeg, uploaded) or an https URL (passed through). Repeatable. Requires --ecosystem, and only some ecosystems accept reference images at all | — |
 | `--input string` | read the generation graph from a JSON file ('-' for stdin) and send it as-is, instead of building one from flags. txt2img only. Cannot be combined with the content flags above | — |
+| `--instrumental` | music only, with --music: no vocals — the song is sent with no lyrics | — |
 | `--json` | emit the raw server payload on stdout (scriptable) | — |
 | `--lora stringArray` | LoRA model-version id, optionally :strength (e.g. 250712:0.8). Repeatable | — |
+| `--lyrics string` | music only, with --music: a text file holding the lyrics to sing | — |
 | `--max-cost int` | refuse to submit if the ESTIMATE exceeds this many Buzz. This is an estimate check, NOT a spending cap: the estimate is not binding, the server enforces no ceiling, and the realized charge can be higher — this flag cannot claw that back | — |
+| `--music string` | music only (--ecosystem Ace): describe the music — genre, instruments, mood. Selects ACE's custom mode, so no prompt argument; pair it with --instrumental or --lyrics. Without --music the prompt argument is used and the server writes the lyrics | — |
 | `--negative-prompt string` | negative prompt | — |
 | `--no-download` | wait for the result and print the output URLs, but write no files | — |
 | `--no-wait` | submit, print the workflow id and exit without waiting; collect the results later with 'civitai workflows get \<id>' | — |
