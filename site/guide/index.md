@@ -14,7 +14,7 @@ handling errors, and working with AIR identifiers. It is also where the
 
 - [Getting started](./getting-started) — create a token and make your first call.
 - [Authentication](./authentication) — how bearer tokens work and when they're required.
-- [Pagination](./pagination) — `page` vs. `cursor` and the 1000-offset cap.
+- [Pagination](./pagination) — `page` vs. `cursor`, and how deep `page` can go.
 - [Errors](./errors) — response shape and HTTP status codes.
 - [AIR identifiers](./air) — the canonical URN format for Civitai resources.
 
