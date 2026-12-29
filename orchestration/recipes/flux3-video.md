@@ -408,7 +408,7 @@ Shared across operations unless noted. The per-operation schema in the [API refe
 | `sourceVideo` | — ✅ | `extendVideo` | MP4 url, under 15 s and 50 MB. |
 | `draftCache` | — ✅ | `draftEnhance` | `output.draftCache.url` from a prior draft. |
 
-The original `v3.0` inputs have no `seed`. Identical requests therefore resolve to the same cached result; vary the prompt if you want a different take. Max accepts a seed and chooses one randomly when omitted.
+The original `v3.0` inputs have no `seed`, so every request generates and charges for a new video, even when it is identical to an earlier one. Max accepts a seed and chooses one randomly when omitted.
 
 ## Cost
 
