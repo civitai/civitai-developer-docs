@@ -295,7 +295,7 @@ Timeouts, moderation blocks and expired blob URLs: see [Common troubleshooting](
 | Output has duplicated subjects / Frankenstein anatomy | Dimensions too far from SD1's native 512×512 | Generate at 512 / 768 max; upscale with [`imageUpscaler`](./image-upscaler) if you need more resolution. |
 | Output looks flat / low-contrast on SD1 | `clipSkip` at model default where the checkpoint expects `2` | Try `clipSkip: 2` — the convention for many SD1 community checkpoints. |
 | Prompts feel ignored on SD1 | Missing quality boosters, or `cfgScale` too low | Lead the prompt with `masterpiece, best quality, …` tags; bump `cfgScale` toward `8`. |
-| LoRA has no visible effect | Wrong AIR URN, model private / not published, or ecosystem mismatch | Verify the URN on the LoRA's Civitai page; only SD1-tagged LoRAs work on the `sd1` ecosystem. |
+| LoRA has no visible effect | Wrong AIR URN, model not published, someone else's private model, or ecosystem mismatch | Verify the URN on the LoRA's Civitai page; only SD1-tagged LoRAs work on the `sd1` ecosystem. Your own private models work with your own API key. |
 
 ## Related
 
