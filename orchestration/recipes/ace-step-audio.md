@@ -204,7 +204,7 @@ The split-file XL checkpoints require the worker to download them on first use, 
 | `musicDescription` | ✅ | — | Style / genre description. Prefix with a genre label (`"Neo-Soul:"`, `"Jazz:"`) for best results. |
 | `lyrics` | ✅ | — | Structured lyrics with `[Verse]`, `[Chorus]`, `[Bridge]` markers. Use `""` for pure instrumentals. |
 | `seed` | ✅ | — | Any `int32`. Same inputs + same seed reproduce the track. |
-| `duration` | | `60` | Seconds, range `1`–`190`. Longer durations increase Buzz linearly — see [Cost](#cost). |
+| `duration` | | `60` | Seconds, range `1`–`300`. Longer durations increase Buzz linearly — see [Cost](#cost). |
 | `bpm` | | `120` | Beats per minute, range `40`–`200`. |
 | `timeSignature` | | `"4"` | Beats per measure. `"3"` / `"4"` / `"6"` common. |
 | `language` | | `"en"` | Language code — `en`, `zh`, `ja`, `ko`, … |
@@ -269,7 +269,7 @@ Typical end-to-end times:
 | `duration: 30`, 2B turbo, with cover image | ~13 s (job itself ~7 s) |
 | `duration: 30`, XL turbo (4B) cold worker | >60 s (needs `wait=60` resume loop; worker had to pull split files) |
 
-The 2B turbo default finishes well inside a `wait=60` long-poll for every duration up to the 190-s cap, so **submit with `wait=60` and expect the POST itself to return terminal state**. If it doesn't (cold XL variant, capacity pressure), the response comes back non-terminal when the 60-s wait expires — re-issue `GET /v2/consumer/workflows/{id}?wait=60` in a loop until the response is terminal. See [Results & webhooks](/orchestration/guide/results-and-webhooks) for the resume pattern.
+The 2B turbo default finishes well inside a `wait=60` long-poll for every duration up to the 300-s cap, so **submit with `wait=60` and expect the POST itself to return terminal state**. If it doesn't (cold XL variant, capacity pressure), the response comes back non-terminal when the 60-s wait expires — re-issue `GET /v2/consumer/workflows/{id}?wait=60` in a loop until the response is terminal. See [Results & webhooks](/orchestration/guide/results-and-webhooks) for the resume pattern.
 
 For backend integrations that can't hold a connection, register a webhook URL and submit with `wait=0` (fire-and-forget).
 
@@ -299,12 +299,12 @@ Timeouts, moderation blocks and expired blob URLs: see [Common troubleshooting](
 
 | Symptom | Likely cause | Fix |
 |---|---|---|
-| `400` with `"duration must be between 1 and 190"` (or similar range complaint) | `duration` outside `[1, 190]`, `bpm` outside `[40, 200]`, or a weight outside `[0.0, 1.0]` | Clamp the field to the range in the parameters table. |
+| `400` with `"duration must be between 1 and 300"` (or similar range complaint) | `duration` outside `[1, 300]`, `bpm` outside `[40, 200]`, or a weight outside `[0.0, 1.0]` | Clamp the field to the range in the parameters table. |
 | `400` with `"musicDescription is required"` / `"lyrics is required"` / `"seed is required"` | Missing one of the three required fields. `lyrics: ""` is valid; the field itself must still be present. | Include every required field explicitly. |
 | `400` with `"Unable to analyze … file"` on the cover image | `cover.imageUrl` pointed at a host that rejected the orchestrator's fetch (range requests, UA block, ALB cookie gating) | Use a Civitai CDN URL, or generate the cover with an `imageGen` step and `$ref` its output. |
 | Output has scat-like placeholder vocals on an "instrumental" track | `lyrics: ""` but `vocalWeight` left at default `0.9` | Set `vocalWeight: 0.0` (and ideally `instrumentalWeight: 1.0`) whenever `lyrics` is empty. |
 | Workflow stuck in `scheduled` for >60 s on an XL `diffusionModel` override | No warm worker has the split-file checkpoint yet; the first submission of a given XL variant triggers a download | Keep polling with `?wait=60`; subsequent submissions in the same hour land on the now-warm worker in ~15 s. |
-| Request timed out (`wait=60` returned non-terminal) | Cold XL variant, capacity pressure, or `duration` near 190 s on a busy shard | Re-issue `GET /v2/consumer/workflows/{id}?wait=60` until the response is terminal. |
+| Request timed out (`wait=60` returned non-terminal) | Cold XL variant, capacity pressure, or `duration` near 300 s on a busy shard | Re-issue `GET /v2/consumer/workflows/{id}?wait=60` until the response is terminal. |
 
 ## Related
 
