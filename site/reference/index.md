@@ -19,6 +19,7 @@ All endpoints below live under `https://civitai.com/api/v1/`.
 | [Model version gifts](./model-version-gifts) | `POST /model-versions/gifts/claim`, `GET`/`POST /model-versions/{id}/gifts`, `POST /model-versions/{id}/gifts/link`, `DELETE /model-versions/{id}/gifts/{giftId}`, `DELETE /model-versions/{id}/gifts/batch/{batchId}` |
 | [Creators](./creators) | `GET /creators` |
 | [Creator engagement](./creator-engagement) | `GET /creator/engagement` |
+| [Creator collection followers](./creator-collection-followers) | `GET /creator/collections/{id}/followers` |
 | [Tags](./tags) | `GET /tags` |
 | [Users](./users) | `GET /me`, `GET /me/limits`, `GET /users` |
 | [Permissions](./permissions) | `GET /permissions/check` |
